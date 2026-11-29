@@ -25,7 +25,7 @@ var css=''
 +'#fx-dates{display:grid;gap:10px;margin:4px 0 16px}'
 +'.fx-date{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid #E2DDD1;border-radius:14px;padding:13px 14px;font:inherit;font-size:17.5px;font-weight:700;color:#1F2433;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s;font-variant-numeric:tabular-nums}'
 +'.fx-date>span{min-width:0}'
-+'.fx-date .fx-d,.fx-date .fx-t{white-space:nowrap;font-weight:700}'
++'.fx-date .fx-d,.fx-date .fx-t{white-space:nowrap;font-weight:700;display:block}.fx-date em.fx-s{color:#A8521F;background:#FCEFE3;border-color:#E9B48A}.fx-date em.fx-x{color:#8A8F9C}'
 +'.fx-date i{width:22px;height:22px;border-radius:50%;border:2px solid #B9C9CB;background:#fff;position:relative;display:block}'
 +'.fx-date.on{border-color:#2B3553;background:#F4F1EA;box-shadow:0 0 0 3px rgba(43,53,83,.14)}'
 +'.fx-date.on i{border-color:#2B3553}.fx-date.on i:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#2B3553}'
@@ -72,10 +72,10 @@ var css=''
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function fmt(t){ /* 10月21日(水) 20:00〜21:30 → 10月21日（水）/ 20:00〜21:30 */
+/* 2026-11-30 回ごとの長さ：90分枠の回（12/1・12/2）は「本編60分＋質疑30分」、60分枠の回（12/17〜）は「60分で終わります」 */ function fxDur(s){var m=String(s||'').match(/(\d{1,2}):(\d{2})\D+(\d{1,2}):(\d{2})/);if(!m)return '60分';var d=(+m[3]*60+ +m[4])-(+m[1]*60+ +m[2]);return d>=90?'本編60分＋質疑30分':'60分で終わります';} function fmt(t){ /* 10月21日(水) 20:00〜21:30 → 10月21日（水）/ 20:00〜21:30 */
   var m=t.match(/^(.+?)\s*(\d{1,2}:\d{2}.*)$/); return m?[m[1].replace('(','（').replace(')','）'),m[2]]:[t,''];
 }
-/* 後半の日程は前半の締切（11/15 12:00）まで隠す（2026-10-29）→2026-11-14 後半版の広告に合わせて解除（untilを11/14に）。UTAGEの日程には非公開の設定がないため。確認は ?fx_now=2026-11-15T13:00:00%2B09:00 */
+/* 後半の日程は前半の締切（11/15 12:00）まで隠す（2026-10-29）。UTAGEの日程には非公開の設定がないため。確認は ?fx_now=2026-11-15T13:00:00%2B09:00 */
 var HOLD=[{d:/^(11月29日|12月1日|12月2日)/,until:'2026-11-14T00:00:00+09:00'}];
 var NOW=Date.now();try{var qn=new URLSearchParams(location.search).get('fx_now');if(qn)NOW=Date.parse(qn)}catch(e){}
 function held(t){return HOLD.some(function(h){return h.d.test(t)&&NOW<Date.parse(h.until)})}
@@ -91,7 +91,7 @@ function buildDates(){
     if(held(txt))return;
     var f=fmt(txt),full=r.disabled||/満席|0$/.test(rest)&&rest==='0';
     var b=document.createElement('button');b.type='button';b.className='fx-date'+(full?' full':'')+(r.checked?' on':'');
-    b.innerHTML='<i></i><span><span class="fx-d">'+esc(f[0])+'</span>'+(f[1]?' <b class="fx-t">'+esc(f[1])+'</b>':'')+'<small>'+esc(place||'オンライン（Zoom）')+'・本編60分＋質疑30分</small></span>'+(rest&&!full?'<em>残り'+esc(rest)+'席</em>':(full?'<em>満席</em>':''));
+    b.innerHTML='<i></i><span><span class="fx-d">'+esc(f[0])+'</span>'+(f[1]?' <b class="fx-t">'+esc(f[1])+'</b>':'')+'<small>'+esc(place||'オンライン（Zoom）')+'・<span style="white-space:nowrap">'+fxDur(f[1])+'</span></small></span>'+(full?(rest==='0'?'<em class="fx-m fx-x">× 満席</em>':'<em class="fx-m fx-x">受付終了</em>'):(rest!==''?(+rest<=10?'<em class="fx-m fx-s">残りわずか '+esc(rest)+'席</em>':'<em class="fx-m fx-o">残り'+esc(rest)+'席</em>'):'<em class="fx-m fx-o">受付中</em>'));
     if(!full)b.addEventListener('click',function(){r.click();r.dispatchEvent(new Event('change',{bubbles:true}));[].forEach.call(box.children,function(c){c.classList.remove('on')});b.classList.add('on')});
     box.appendChild(b);
   });
@@ -110,7 +110,7 @@ function boot(){
   var h4s=document.querySelectorAll('.fx-root .card-body h4');
   if(h4s[0]&&!document.getElementById('fx-h1')){h4s[0].textContent='参加日程';h4s[0].insertAdjacentHTML('afterend','<p class="fx-h" id="fx-h1">ご都合のよい日を、ひとつ選んでください。</p>');
     [].forEach.call(document.querySelectorAll('.fx-root .card-body p'),function(p){if(/選択してください/.test(p.textContent))p.textContent='内容はどの回も同じです。あとから別の日に振り替えることもできます。'})}
-  if(h4s[1]&&!document.getElementById('fx-h2')){h4s[1].textContent='お客様情報';h4s[1].insertAdjacentHTML('afterend','<p class="fx-h" id="fx-h2">お名前とメールアドレスを入れてください。</p><div id="fx-trust"><span>売り込みなし</span><span>ZoomのURLは前日にメール</span><span>90分で終わります</span></div>')}
+  if(h4s[1]&&!document.getElementById('fx-h2')){h4s[1].textContent='お客様情報';h4s[1].insertAdjacentHTML('afterend','<p class="fx-h" id="fx-h2">お名前とメールアドレスを入れてください。</p><div id="fx-trust"><span>売り込みなし</span><span>ZoomのURLは前日にメール</span><span>本編は60分</span></div>')}
   buildDates();
   /* 選んだ日程の表に見出し */
   var bts=[].filter.call(document.querySelectorAll('.fx-root table.table-bordered'),function(t){return !t.closest('.detail')&&!t.closest('.d-md-none')}),bt=bts[bts.length-1];if(bt&&!document.getElementById('fx-pick')){bt.insertAdjacentHTML('beforebegin','<p id="fx-pick">選んだ日程</p>')}
