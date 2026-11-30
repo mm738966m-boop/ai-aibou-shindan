@@ -425,23 +425,52 @@ summary:before{background:var(--deep)}summary:after{border-color:var(--deep)}det
 @media (prefers-reduced-motion:reduce){.wk-go .hero .trust span,.wk-point.rv{opacity:1;animation:none;transform:none;transition:none}.wk-go .hero .date,.wk-gift .pic img,.wk-inv,.wk-cta i,.steps .step.rv.in .no{animation:none}.wk-card.rv,.steps .step.rv,.stats .stat.rv{transform:none}}
 </style>
 <style>
-/* ===== 2026-11-30 ほかのAI研修との違い（外すときはこの style と wk-vs の section を消す） ===== */
-.wk-vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 20px}
-.wk-vsc{border-radius:16px;padding:14px 14px 12px;line-height:1.6}
-.wk-vsc .lb{display:block;font-size:14.5px;font-weight:900;letter-spacing:.06em;margin-bottom:8px}
-.wk-vsc ol{list-style:none;margin:0;padding:0;counter-reset:v}
-.wk-vsc li{counter-increment:v;position:relative;padding:8px 0 8px 32px;font-size:16.5px;font-weight:700;border-top:1px dashed rgba(255,255,255,.22)}
-.wk-vsc li:first-child{border-top:0}
-.wk-vsc li:before{content:counter(v);position:absolute;left:0;top:10px;width:23px;height:23px;border-radius:50%;font-size:13.5px;font-weight:900;display:grid;place-items:center;line-height:1}
-.wk-vsc .ft{margin:10px 0 0;font-size:16px;font-weight:900}
-.wk-vsc.a{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:#D5D9E4}
-.wk-vsc.a .lb{color:#BFC5D6}.wk-vsc.a li:before{background:rgba(255,255,255,.16);color:#fff}.wk-vsc.a .ft{color:#F0B9AC}
-.wk-vsc.b{background:#fff;color:var(--ink);border-top:4px solid var(--goldfill);box-shadow:0 12px 28px rgba(0,0,0,.28)}
-.wk-vsc.b .lb{color:var(--gold)}.wk-vsc.b li{border-top-color:var(--line)}.wk-vsc.b li:before{background:var(--deep);color:#fff}.wk-vsc.b .ft{color:var(--accent)}
-.wk-vsc.rv{transform:translateY(18px) scale(.92)}
-.wk-vsc.rv.in{transform:none;transition:opacity .45s ease,transform .6s cubic-bezier(.2,1.6,.4,1);transition-delay:var(--d,0s)}
-@media (max-width:560px){.wk-vs{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.wk-vsc.rv{transform:none}}
+/* ===== 2026-11-30 ほかのAI研修との違い v2（だれがやるかを札で見せる＋階段。外すときはこの style と #chigai の section を消す） ===== */
+#chigai .lead2{font-size:17px;line-height:1.9;margin:0 0 18px}
+#chigai .scene{display:inline-block;margin:6px 0 30px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(241,215,154,.5);font-size:16.5px;font-weight:700;color:#fff}
+#chigai .scene b{color:var(--goldl);font-weight:900}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 34px;align-items:start}
+.vsc{position:relative;border-radius:18px;background:#fff;color:var(--ink);padding:0 0 14px;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.vsc .hd{border-radius:18px 18px 0 0;padding:12px 16px 11px;line-height:1.5}
+.vsc .hd .k{display:block;font-size:14.5px;font-weight:900;letter-spacing:.04em}
+.vsc .hd b{display:block;font-size:19px;font-weight:900;letter-spacing:.01em}
+.vsc.a{background:#F1F2F6}
+.vsc.a .hd{background:#DADDE6;color:#4A5268}
+.vsc.b .hd{background:var(--goldbg);color:var(--deep);border-top:4px solid var(--goldfill);padding-right:74px}
+.vsc.b .hd .k{color:var(--gold)}
+.vsc ol{list-style:none;margin:0;padding:6px 14px 0}
+.vsc li{display:grid;grid-template-columns:50px 1fr;gap:10px;align-items:center;padding:9px 0;font-size:16.5px;font-weight:700;line-height:1.5;border-top:1px dashed #D5D8E0}
+.vsc li:first-child{border-top:0}
+#chigai .nb{display:inline-block}
+.vsc li i{font-style:normal;display:block;text-align:center;font-size:14px;font-weight:900;border-radius:8px;padding:5px 0;line-height:1.2;letter-spacing:.02em}
+.vsc li.me i{background:#FBE3DC;color:#A8432C}
+.vsc li.ai i{background:#D9F0EE;color:#0B6770}
+.vsc.b li.ai{background:#F1FAF9;margin:0 -8px;padding-left:8px;padding-right:8px;border-radius:10px;border-top-color:transparent}
+.vsc.b li.ai + li{border-top-color:transparent}
+.vsc .ft{margin:8px 16px 0;font-size:16.5px;font-weight:900;line-height:1.6}
+.vsc.a .ft{color:#A8432C}
+.vsc.b .ft{color:var(--accent)}
+.vsc .rb{position:absolute;right:12px;top:-30px;width:60px;height:auto;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.vsc.rv{transform:translateY(18px) scale(.94)}
+.vsc.rv.in{transform:none;transition:opacity .45s ease,transform .6s cubic-bezier(.2,1.6,.4,1);transition-delay:var(--d,0s)}
+.wk-go .vsc.rv .rb{opacity:0}
+.wk-go .vsc.rv.in .rb{animation:wkPop .6s cubic-bezier(.2,1.5,.4,1) .55s forwards}
+.wk-go .vsc.rv li i{transform:scale(.4);opacity:0}
+.wk-go .vsc.rv.in li i{transform:none;opacity:1;transition:transform .45s cubic-bezier(.2,1.7,.4,1),opacity .3s ease;transition-delay:calc(var(--d,0s) + .25s + var(--n,0) * .13s)}
+#chigai h3{font-size:clamp(21px,5.6vw,26px);line-height:1.5;margin:0 0 6px;font-weight:900}
+#chigai .sub3{font-size:16.5px;margin:0 0 16px;color:#D5D9E4}
+.stairs{list-style:none;margin:0 0 16px;padding:0}
+.stairs li{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:11px 14px;margin:0 0 10px;line-height:1.6;font-size:16px}
+.stairs li:nth-child(1){margin-right:14%}
+.stairs li:nth-child(2){margin-left:7%;margin-right:7%}
+.stairs li:nth-child(3){margin-left:14%;background:#fff;color:var(--ink);border:0;border-top:4px solid var(--goldfill);box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.stairs .st{font-size:14.5px;font-weight:900;color:var(--goldl);text-align:center;line-height:1.3;white-space:nowrap}
+.stairs li:nth-child(3) .st{color:var(--gold)}
+.stairs b{display:block;font-size:17px;font-weight:900}
+.stairs em{display:inline-block;font-style:normal;font-size:14px;font-weight:900;margin-top:5px;padding:1px 10px;border-radius:999px;background:var(--goldfill);color:var(--deep)}
+#chigai .fine{font-size:14.5px;color:#BFC5D6;line-height:1.7;margin:0}
+@media (max-width:640px){.vs{grid-template-columns:1fr;gap:38px}.stairs li{grid-template-columns:1fr;gap:3px;padding:12px 14px}.stairs .st{text-align:left}.stairs li:nth-child(1){margin-right:8%}.stairs li:nth-child(2){margin-left:4%;margin-right:4%}.stairs li:nth-child(3){margin-left:8%}}
+@media (prefers-reduced-motion:reduce){.vsc.rv{transform:none}.wk-go .vsc.rv .rb,.wk-go .vsc.rv li i{opacity:1;transform:none;animation:none;transition:none}}
 </style>
 </head>
 <body class="dots">
@@ -549,13 +578,40 @@ summary:before{background:var(--deep)}summary:after{border-color:var(--deep)}det
 <section class="dark" id="chigai">
  <div class="wrap">
   <div class="eyebrow rv">ほかのAI研修との違い</div>
-  <h2 class="rv">聞いたら答えるだけのAIは、<br>結局、コピペが残ります。</h2>
-  <p class="rv">AIの研修やセミナーの多くで教わるのは、「上手な聞き方」です。<br>打ちこむと、答えが返ってくる。それを自分でコピーして、貼って、送る。手間は、思ったほど減りません。</p>
-  <div class="wk-vs">
-   <div class="wk-vsc a rv"><b class="lb">よくあるAIの使い方</b><ol><li>質問を打ちこむ</li><li>答えが返ってくる</li><li>自分でコピーして、貼って、送る</li></ol><p class="ft">毎回、ここで手が止まる</p></div>
-   <div class="wk-vsc b rv" style="--d:.15s"><b class="lb">この勉強会で見せる使い方</b><ol><li>最初に一度だけ、設定文を貼る</li><li>AIが、続きの作業まで進める</li><li>できあがったものが、手元に届く</li></ol><p class="ft">毎回のコピペが、いらなくなる</p></div>
+  <h2 class="rv">「答えるだけのAI」と、<br>「やっておいてくれるAI」。</h2>
+  <p class="lead2 rv"><span class="nb">カーナビは、</span><span class="nb">道を教えてくれます。</span><span class="nb">でも、</span><span class="nb">運転するのは自分です。</span><br><span class="nb">AIにも、</span><span class="nb">「教えてくれるだけ」の</span><span class="nb">使い方と、</span><span class="nb">「目的地まで運んでくれる」</span><span class="nb">使い方があります。</span></p>
+  <p class="scene rv">たとえば、<b>面談が終わったあと</b>。</p>
+  <div class="vs">
+   <div class="vsc a rv">
+    <div class="hd"><span class="k">よくあるAI研修・セミナー</span><b><span class="nb">入れたことを、</span><span class="nb">返してくるだけ。</span></b></div>
+    <ol>
+     <li class="me" style="--n:0"><i>自分</i><span class="tx">面談のメモを、<span class="nb">AIに打ちこむ</span></span></li>
+     <li class="ai" style="--n:1"><i>AI</i><span class="tx">文章が<span class="nb">返ってくる</span></span></li>
+     <li class="me" style="--n:2"><i>自分</i><span class="tx">コピーして、<span class="nb">貼りつける</span></span></li>
+     <li class="me" style="--n:3"><i>自分</i><span class="tx">形を整えて、<span class="nb">送る</span></span></li>
+    </ol>
+    <p class="ft">これを、毎回。<br><span class="nb">コピーして貼る仕事が、</span><span class="nb">残ります。</span></p>
+   </div>
+   <div class="vsc b rv" style="--d:.15s">
+    <img class="rb" src="../img/mascot_base.webp" alt="" width="321" height="440" loading="lazy">
+    <div class="hd"><span class="k">この勉強会で見せる形</span><b><span class="nb">話し終えたら、</span><span class="nb">あとはAIが。</span></b></div>
+    <ol>
+     <li class="me" style="--n:0"><i>自分</i><span class="tx">話し終えて、<span class="nb">AIに一言かける</span></span></li>
+     <li class="ai" style="--n:1"><i>AI</i><span class="tx"><span class="nb">面談の記録・</span><span class="nb">提案書の下書き・</span><span class="nb">お礼の文を作る</span></span></li>
+     <li class="ai" style="--n:2"><i>AI</i><span class="tx"><span class="nb">お客様に渡す資料を作り、</span><span class="nb">LINEで知らせる</span></span></li>
+     <li class="me" style="--n:3"><i>自分</i><span class="tx">確かめて、<span class="nb">送るだけ</span></span></li>
+    </ol>
+    <p class="ft"><span class="nb">コピーして貼る仕事ごと、</span><span class="nb">なくなります。</span></p>
+   </div>
   </div>
-  <p class="rv">この勉強会は、ここが違います。<br>お客様探し・提案書の準備・面談のあとのフォローを、AIが続きまで進める「完全自動化」の形を、当日、実物を動かして見せます。</p>
+  <h3 class="rv">完全自動化まで、<br>階段を1段ずつ登ります。</h3>
+  <p class="sub3 rv">いきなり全部、ではありません。</p>
+  <ol class="stairs">
+   <li class="rv"><span class="st">1段目</span><div><b><span class="nb">設定文を、</span><span class="nb">コピーして貼る</span></b><span class="nb">設定文は、</span><span class="nb">AIへのお願いの文です。</span><span class="nb">貼ると、</span><span class="nb">下書きが出てきます。</span><br><em>当日、全員にお渡しします</em></div></li>
+   <li class="rv" style="--d:.12s"><span class="st">その次</span><div><b><span class="nb">任せる仕事を、</span><span class="nb">1つずつ増やす</span></b><span class="nb">お客様探しと、</span><span class="nb">面談のあとの仕事を、</span><span class="nb">順番に。</span></div></li>
+   <li class="rv" style="--d:.24s"><span class="st">いちばん上</span><div><b><span class="nb">話し終えて、</span><span class="nb">一言かけるだけ</span></b><span class="nb">あとはAIがそろえます。</span><br><em>当日、実物を動かして見せます</em></div></li>
+  </ol>
+  <p class="fine rv">どの段でも、お客様への説明と最後の判断は、ご本人が行います。</p>
  </div>
 </section>
 
