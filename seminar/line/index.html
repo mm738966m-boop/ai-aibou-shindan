@@ -15,6 +15,30 @@ h1{font-size:25px;font-weight:900;color:#0A5A62;line-height:1.5;margin:8px 0 6px
 .btn{display:block;margin:22px 0 4px;background:#06C755;color:#fff;text-decoration:none;font-weight:900;font-size:21px;border-radius:999px;padding:16px 12px;box-shadow:0 5px 0 #049A42}
 .btn:focus-visible{outline:4px solid #D9A441;outline-offset:3px}
 </style>
+<!-- ===== 計測（Meta Pixel 1510200123755162）=====
+     全ページ共通。head の末尾に貼る。
+     window.fxTrack('EventName',{...}) でカスタムイベント。ref は ?ref=ig 等を自動で拾って全イベントに付与。 -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+(function(){
+  var KEY='fx_ref';
+  var q=new URLSearchParams(location.search);
+  var ref=q.get('ref')||(q.get('utm_source')?(q.get('utm_source')+(q.get('utm_content')?'_'+q.get('utm_content'):'')):'')||'';
+  try{ if(ref){sessionStorage.setItem(KEY,ref)} else {ref=sessionStorage.getItem(KEY)||'direct'} }catch(e){ ref=ref||'direct' }
+  window.fxRef=ref;
+  window.fxTrack=function(name,params){
+    try{ fbq('trackCustom',name,Object.assign({ref:window.fxRef,page:document.title},params||{})) }catch(e){}
+  };
+  fbq('init','1510200123755162');
+  fbq('track','PageView',{ref:ref});
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1510200123755162&ev=PageView&noscript=1"></noscript>
+
 </head>
 <body>
 <main class="card">
@@ -29,6 +53,7 @@ h1{font-size:25px;font-weight:900;color:#0A5A62;line-height:1.5;margin:8px 0 6px
   var r=(new URLSearchParams(location.search).get('r')||'').trim();
   var url=(r&&/^[A-Za-z0-9_-]+$/.test(r))?BASE+'?rid='+encodeURIComponent(r):BASE;
   document.getElementById('go').href=url;
+  try{window.fxTrack&&fxTrack('LineTap',{from:'seminar_mail',linked:r?1:0})}catch(e){}
   setTimeout(function(){location.replace(url)},400);
 })();
 </script>
