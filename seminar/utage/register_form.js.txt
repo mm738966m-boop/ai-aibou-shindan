@@ -54,6 +54,7 @@ var css=''
 +'.fx-root button[type=submit].btn-success:active{transform:scale(.985)}'
 +'#fx-foot{text-align:center;font-size:13.5px;color:#555E72;margin:14px 0 0;line-height:1.7}'
 +'#fx-foot a{color:#1B2238;font-weight:700}'
++'#fx-rule{font-size:14.5px;color:#1F2433;background:#FBF9F4;border:1px solid #E2DDD1;border-radius:12px;padding:10px 13px;line-height:1.7;margin:0 0 14px;text-align:left}#fx-rule b{display:block;font-size:13.5px;color:#8A6A1F;letter-spacing:.06em}'
 +'#fx-trust{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}'
 +'#fx-trust span{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#1B2238;background:#fff;border:1.5px solid #E2DDD1;border-radius:999px;padding:5px 11px 5px 9px}'
 +'#fx-trust span:before{content:"✓";color:#2B3553;font-weight:900}'
@@ -121,6 +122,7 @@ function boot(){
   [].forEach.call(document.querySelectorAll('.fx-root label'),function(lb){if(/携帯番号/.test(lb.textContent)&&!/任意/.test(lb.textContent))lb.insertAdjacentHTML('beforeend','<span style="font-size:13px;font-weight:700;color:#555E72;margin-left:6px">任意</span>')});
   /* ボタン */
   var sb=document.querySelector('.fx-root button[type=submit]');if(sb&&!sb.__fx){sb.__fx=true;sb.textContent='申し込み内容を確認する';
+    if(!document.getElementById('fx-rule'))sb.insertAdjacentHTML('beforebegin','<p id="fx-rule"><b>当日のお願い</b>お顔出し（カメラオン）は必須です。Zoomの表示名は、お申込みのときのお名前（フルネーム）にしてご入室ください。フルネームでない場合は、入室を許可していません。入室後にお声がけしても改善が見られない場合は、退室していただきます。</p>');
     if(!document.getElementById('fx-foot'))sb.insertAdjacentHTML('afterend','<p id="fx-foot">まだ申し込みは完了しません。次の画面で内容を確かめてから送れます。<br>金融AIカレッジ｜fulfull株式会社</p>')}
   try{hookConfirm()}catch(e){}
 }
