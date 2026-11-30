@@ -39,7 +39,7 @@
 
 <tr><td align="center" style="padding:22px 24px 6px;">
   <a href="https://utage-system.com/event/wQvZacCdkROE/register" style="display:block;background:#06C755;color:#ffffff;text-decoration:none;font-size:20px;font-weight:bold;border-radius:999px;padding:17px 10px;border-bottom:5px solid #049A41;">日にちを選んで予約する ›</a>
-  <span style="display:block;font-size:13px;color:#44605A;margin-top:8px;"><span style="display:block;">3分ワークで書いた仕事を、その場でAIに1回やらせてみます。</span><span style="display:block;">予約は、10日先の日まで選べます</span></span>
+  <span style="display:block;font-size:13px;color:#44605A;margin-top:8px;"><span style="display:block;">3分ワークで書いた仕事を、その場でAIに1回やらせてみます。</span><span style="display:block;">予約は、14日先の日まで選べます</span></span>
 </td></tr>
 
 <tr><td style="padding:24px 24px 26px;font-size:15px;line-height:1.8;">
