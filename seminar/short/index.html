@@ -370,6 +370,7 @@ summary:before{background:var(--deep)}summary:after{border-color:var(--deep)}det
 @media (prefers-reduced-motion:reduce){.btn:before{display:none}}
 </style>
 <style>/* 2026-11-14 日付の帯がスマホで見切れないように */.date{max-width:100%;box-sizing:border-box}.hero-grid>*{min-width:0}</style>
+<style>/* 2026-11-30 スマホでは、写真を金色の一文のすぐ下に（説明文より上）。外すときはこの style と h-after を消す */@media (max-width:899px){.hero-grid{display:flex;flex-direction:column;align-items:flex-start;gap:0}.hero-grid>div:first-child{display:contents}.hero-grid>div:first-child>*{min-width:0;max-width:100%}.hero-vis{order:1;align-self:stretch;padding:4px 0 26px}.hero .h-after{order:2}}</style>
 <style>
 /* ===== 2026-11-30 ワクワク版：ロボの案内役と、ポンと出る動き（外すときはこの style と wk- の付いた要素を消す） ===== */
 @keyframes wkPop{0%{opacity:0;transform:scale(.55)}60%{opacity:1;transform:scale(1.08)}80%{transform:scale(.97)}100%{opacity:1;transform:scale(1)}}
@@ -494,9 +495,9 @@ summary:before{background:var(--deep)}summary:after{border-color:var(--deep)}det
     <div class="date rv in" id="sem-hero-date">12/1（火）昼・12/2（水）夜・12/17（木）昼・12/18（金）夜　Zoom・参加無料</div>
     <h1>おじいちゃんでもできる<br>保険営業の<span class="g">AI完全自動化。</span></h1>
     <p class="lead" style="font-size:22px;font-weight:900;color:#F1D79A;line-height:1.6">この60分があなたの<br>この先、20年の営業を変える。</p>
-    <p class="lead">提案書作成はAIで2分。<br>フォロー連絡は面談のあとすぐお渡しできる。<br>新規のお客様は、向こうからやってくる。<br>移動時間ゼロで、オンラインで回っている自動営業を、Zoomの向こうで動かしてお見せします。</p>
-    <p class="btn-note" style="text-align:left;margin-top:0">見ているだけで大丈夫です。<br>使うかどうかは、見てから、一緒に決めていきましょう！</p>
-    <div class="trust"><span>パソコンが苦手でも</span><span>売り込みなし</span><span>会社にも堂々と言える</span></div>
+    <p class="lead h-after">提案書作成はAIで2分。<br>フォロー連絡は面談のあとすぐお渡しできる。<br>新規のお客様は、向こうからやってくる。<br>移動時間ゼロで、オンラインで回っている自動営業を、Zoomの向こうで動かしてお見せします。</p>
+    <p class="btn-note h-after" style="text-align:left;margin-top:0">見ているだけで大丈夫です。<br>使うかどうかは、見てから、一緒に決めていきましょう！</p>
+    <div class="trust h-after"><span>パソコンが苦手でも</span><span>売り込みなし</span><span>会社にも堂々と言える</span></div>
    </div>
    <div class="hero-vis">
     <div class="hero-img"><img src="../img/hero.jpg" alt="自宅の書斎でノートパソコンを開く保険営業の男性" width="928" height="1152" fetchpriority="high"></div>
