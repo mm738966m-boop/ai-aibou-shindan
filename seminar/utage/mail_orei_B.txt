@@ -23,13 +23,13 @@
 <tr><td style="padding:18px 24px 0;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#EAFBF1;border:3px solid #06C755;border-radius:16px;">
   <tr><td style="padding:18px 18px 20px;font-size:15px;line-height:1.8;">
-    <span style="display:inline-block;background:#06C755;color:#ffffff;font-size:13px;font-weight:bold;border-radius:999px;padding:2px 12px;">はじめに、1つだけお願いです</span>
-    <span style="display:block;margin-top:10px;font-size:19px;font-weight:bold;color:#05803A;line-height:1.5;">LINEを追加してください（30秒）</span>
-    <span style="display:block;margin-top:6px;">いまは、メールだけでご登録いただいています。このあとのご案内は、LINEでお届けします。</span>
-    <span style="display:block;margin-top:4px;"><span style="color:#06C755;font-weight:bold;">✔</span> 明日の朝：8本のうち「最初の1本」のおすすめ</span>
-    <span style="display:block;"><span style="color:#06C755;font-weight:bold;">✔</span> 個別相談の日にちを、LINEからすぐ選べる</span>
-    <a href="https://go.fulfull.jp/ai-aibou-shindan/seminar/line/?r=%reader_id%&amp;ref=mail_orei_mailonly" style="display:block;margin-top:14px;background:#06C755;color:#ffffff;text-decoration:none;font-size:19px;font-weight:bold;border-radius:999px;padding:15px 10px;text-align:center;border-bottom:5px solid #049A41;">LINEを追加する ›</a>
-    <span style="display:block;margin-top:8px;font-size:13px;color:#44605A;text-align:center;">押すとLINEが開きます。「追加」を押せば完了です。</span>
+    <span style="display:inline-block;background:#06C755;color:#ffffff;font-size:13px;font-weight:bold;border-radius:999px;padding:2px 12px;">📎 今日の設定文8本</span>
+    <span style="display:block;margin-top:10px;font-size:20px;font-weight:bold;color:#05803A;line-height:1.5;">設定文8本は、LINEでお渡ししています。</span>
+    <span style="display:block;margin-top:6px;">LINEを開いて「設定文」と送ると、8本がすぐ届きます。</span>
+    <span style="display:block;"><span style="color:#06C755;font-weight:bold;">✔</span> 明日の朝：8本のうち「最初の1本」のおすすめ</span>
+    <span style="display:block;"><span style="color:#06C755;font-weight:bold;">✔</span> 個別相談の日にちも、LINEからそのまま選べます</span>
+    <a href="https://go.fulfull.jp/ai-aibou-shindan/seminar/line/?r=%reader_id%&amp;ref=mail_orei_mailonly" style="display:block;margin-top:14px;background:#06C755;color:#ffffff;text-decoration:none;font-size:19px;font-weight:bold;border-radius:999px;padding:15px 10px;text-align:center;border-bottom:5px solid #049A41;">LINEで設定文8本を受け取る ›</a>
+    <span style="display:block;margin-top:8px;font-size:13px;color:#44605A;text-align:center;">LINEが開いたら「追加」→「設定文」と送るだけです。</span>
   </td></tr></table>
 </td></tr>
 
@@ -40,16 +40,6 @@
 <tr><td align="center" style="padding:22px 24px 6px;">
   <a href="https://utage-system.com/event/wQvZacCdkROE/register" style="display:block;background:#06C755;color:#ffffff;text-decoration:none;font-size:20px;font-weight:bold;border-radius:999px;padding:17px 10px;border-bottom:5px solid #049A41;">日にちを選んで予約する ›</a>
   <span style="display:block;font-size:13px;color:#44605A;margin-top:8px;"><span style="display:block;">3分ワークで書いた仕事を、その場でAIに1回やらせてみます。</span><span style="display:block;">予約は、10日先の日まで選べます</span></span>
-</td></tr>
-
-<tr><td style="padding:22px 24px 0;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:2px dashed #F0C45A;border-radius:14px;background:#FFFBEF;">
-  <tr><td style="padding:16px 18px;font-size:15px;line-height:1.8;">
-    <span style="display:block;font-size:17px;font-weight:bold;color:#7A4E00;">📎 今日の設定文8本</span>
-    <span style="display:block;margin-top:4px;">まずは1本だけで大丈夫です。コピーして、AIに貼るだけ。</span>
-    <a href="https://go.fulfull.jp/ai-aibou-shindan/seminar/kit/" style="display:block;margin-top:12px;background:#0E7C86;color:#ffffff;text-decoration:none;font-size:16px;font-weight:bold;border-radius:999px;padding:12px 10px;text-align:center;">設定文8本を開く ›</a>
-    <span style="display:block;margin-top:8px;font-size:13px;color:#44605A;">開けない方は、このメールに「設定文ほしい」とご返信ください。</span>
-  </td></tr></table>
 </td></tr>
 
 <tr><td style="padding:24px 24px 26px;font-size:15px;line-height:1.8;">
