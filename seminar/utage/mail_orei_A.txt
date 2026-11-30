@@ -1,0 +1,50 @@
+<div style="margin:0;padding:0;background:#EEF6F3;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#EEF6F3;">
+<tr><td align="center" style="padding:20px 10px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;max-width:560px;background:#ffffff;border-radius:18px;overflow:hidden;font-family:'Hiragino Maru Gothic ProN','Hiragino Sans','Yu Gothic','Meiryo',sans-serif;color:#1C3236;">
+
+<tr><td style="background:#0E7C86;padding:22px 24px 20px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+    <td style="vertical-align:middle;">
+      <span style="display:block;font-size:13px;font-weight:bold;color:#FFE27A;letter-spacing:2px;">AI仕事術勉強会｜金融AIカレッジ</span>
+      <span style="display:block;font-size:23px;font-weight:bold;color:#ffffff;line-height:1.45;margin-top:6px;">今日は、ありがとう<span style="white-space:nowrap;">ございました。</span></span>
+    </td>
+    <td width="72" style="vertical-align:bottom;text-align:right;"><img src="https://fulfull.jp/wp-content/uploads/2026/11/okoshi-robo-s.jpg" width="64" height="64" alt="" style="display:inline-block;width:64px;height:64px;border-radius:50%;border:3px solid #FFE27A;"></td>
+  </tr></table>
+</td></tr>
+
+<tr><td style="padding:24px 24px 6px;font-size:16px;line-height:1.9;">
+  <span style="display:block;">%name% 様</span>
+  <span style="display:block;margin-top:12px;">森川です。最後までご参加いただき、ありがとうございました。</span>
+  <span style="display:block;margin-top:12px;">今日お見せした<b style="color:#0E7C86;">「1回の面談から、提案書の下書きができる」</b>ところ。</span>
+  <span style="display:block;">あれを、<b style="background:#FFE27A;">あなたのお客さまで1回</b>、動かしてみませんか。</span>
+</td></tr>
+
+<tr><td style="padding:16px 24px 0;">
+  <a href="https://utage-system.com/event/wQvZacCdkROE/register" style="display:block;text-decoration:none;"><img src="https://go.fulfull.jp/onomichi-share/img/card_sekkeisho.jpg" alt="あなたの仕事に合わせた設計書の見本。森川と画面を見ながら30分。" style="display:block;width:100%;max-width:512px;height:auto;border-radius:14px;border:0;"></a>
+</td></tr>
+
+<tr><td align="center" style="padding:22px 24px 6px;">
+  <a href="https://utage-system.com/event/wQvZacCdkROE/register" style="display:block;background:#06C755;color:#ffffff;text-decoration:none;font-size:20px;font-weight:bold;border-radius:999px;padding:17px 10px;border-bottom:5px solid #049A41;">日にちを選んで予約する ›</a>
+  <span style="display:block;font-size:13px;color:#44605A;margin-top:8px;"><span style="display:block;">3分ワークで書いた仕事を、その場でAIに1回やらせてみます。</span><span style="display:block;">予約は、10日先の日まで選べます</span></span>
+</td></tr>
+
+<tr><td style="padding:22px 24px 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:2px dashed #F0C45A;border-radius:14px;background:#FFFBEF;">
+  <tr><td style="padding:16px 18px;font-size:15px;line-height:1.8;">
+    <span style="display:block;font-size:17px;font-weight:bold;color:#7A4E00;">📎 今日の設定文8本</span>
+    <span style="display:block;margin-top:4px;">まずは1本だけで大丈夫です。コピーして、AIに貼るだけ。</span>
+    <a href="https://go.fulfull.jp/ai-aibou-shindan/seminar/kit/" style="display:block;margin-top:12px;background:#0E7C86;color:#ffffff;text-decoration:none;font-size:16px;font-weight:bold;border-radius:999px;padding:12px 10px;text-align:center;">設定文8本を開く ›</a>
+    <span style="display:block;margin-top:8px;font-size:13px;color:#44605A;">開けない方は、このメールに「設定文ほしい」とご返信ください。</span>
+  </td></tr></table>
+</td></tr>
+
+<tr><td style="padding:24px 24px 26px;font-size:15px;line-height:1.8;">
+  <span style="display:block;">今日書いた1行が、あなたの最初の1本になります。</span>
+  <span style="display:block;margin-top:14px;font-weight:bold;">金融AIカレッジ　森川満章</span>
+  <span style="display:block;font-size:12px;color:#7A8F8A;">fulfull株式会社</span>
+</td></tr>
+
+</table>
+</td></tr></table>
+</div>
