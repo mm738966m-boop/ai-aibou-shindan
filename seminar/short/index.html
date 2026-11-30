@@ -424,6 +424,25 @@ summary:before{background:var(--deep)}summary:after{border-color:var(--deep)}det
 @media (min-width:860px){.wk-cards{grid-template-columns:repeat(4,minmax(0,1fr))}.wk-cards.one{grid-template-columns:minmax(0,320px)}}
 @media (prefers-reduced-motion:reduce){.wk-go .hero .trust span,.wk-point.rv{opacity:1;animation:none;transform:none;transition:none}.wk-go .hero .date,.wk-gift .pic img,.wk-inv,.wk-cta i,.steps .step.rv.in .no{animation:none}.wk-card.rv,.steps .step.rv,.stats .stat.rv{transform:none}}
 </style>
+<style>
+/* ===== 2026-11-30 ほかのAI研修との違い（外すときはこの style と wk-vs の section を消す） ===== */
+.wk-vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 20px}
+.wk-vsc{border-radius:16px;padding:14px 14px 12px;line-height:1.6}
+.wk-vsc .lb{display:block;font-size:14.5px;font-weight:900;letter-spacing:.06em;margin-bottom:8px}
+.wk-vsc ol{list-style:none;margin:0;padding:0;counter-reset:v}
+.wk-vsc li{counter-increment:v;position:relative;padding:8px 0 8px 32px;font-size:16.5px;font-weight:700;border-top:1px dashed rgba(255,255,255,.22)}
+.wk-vsc li:first-child{border-top:0}
+.wk-vsc li:before{content:counter(v);position:absolute;left:0;top:10px;width:23px;height:23px;border-radius:50%;font-size:13.5px;font-weight:900;display:grid;place-items:center;line-height:1}
+.wk-vsc .ft{margin:10px 0 0;font-size:16px;font-weight:900}
+.wk-vsc.a{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:#D5D9E4}
+.wk-vsc.a .lb{color:#BFC5D6}.wk-vsc.a li:before{background:rgba(255,255,255,.16);color:#fff}.wk-vsc.a .ft{color:#F0B9AC}
+.wk-vsc.b{background:#fff;color:var(--ink);border-top:4px solid var(--goldfill);box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.wk-vsc.b .lb{color:var(--gold)}.wk-vsc.b li{border-top-color:var(--line)}.wk-vsc.b li:before{background:var(--deep);color:#fff}.wk-vsc.b .ft{color:var(--accent)}
+.wk-vsc.rv{transform:translateY(18px) scale(.92)}
+.wk-vsc.rv.in{transform:none;transition:opacity .45s ease,transform .6s cubic-bezier(.2,1.6,.4,1);transition-delay:var(--d,0s)}
+@media (max-width:560px){.wk-vs{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.wk-vsc.rv{transform:none}}
+</style>
 </head>
 <body class="dots">
 <script>document.documentElement.className+=" wk-go"</script>
@@ -524,6 +543,19 @@ summary:before{background:var(--deep)}summary:after{border-color:var(--deep)}det
   </div>
   <p class="src rv" style="margin-top:12px">出典: fulfull株式会社 お金の相談・予約フォーム（STORES予約）のレビュー。原文のまま。お名前は伏せています。</p>
   <p class="rv" style="margin-top:14px">画面越しでも、信頼は作れます。<br>「押し売りされない」「落ち着いて話せる」と感じてもらいやすい。これが、オンラインに切り替えて分かったことです。</p>
+ </div>
+</section>
+
+<section class="dark" id="chigai">
+ <div class="wrap">
+  <div class="eyebrow rv">ほかのAI研修との違い</div>
+  <h2 class="rv">聞いたら答えるだけのAIは、<br>結局、コピペが残ります。</h2>
+  <p class="rv">AIの研修やセミナーの多くで教わるのは、「上手な聞き方」です。<br>打ちこむと、答えが返ってくる。それを自分でコピーして、貼って、送る。手間は、思ったほど減りません。</p>
+  <div class="wk-vs">
+   <div class="wk-vsc a rv"><b class="lb">よくあるAIの使い方</b><ol><li>質問を打ちこむ</li><li>答えが返ってくる</li><li>自分でコピーして、貼って、送る</li></ol><p class="ft">毎回、ここで手が止まる</p></div>
+   <div class="wk-vsc b rv" style="--d:.15s"><b class="lb">この勉強会で見せる使い方</b><ol><li>最初に一度だけ、設定文を貼る</li><li>AIが、続きの作業まで進める</li><li>できあがったものが、手元に届く</li></ol><p class="ft">毎回のコピペが、いらなくなる</p></div>
+  </div>
+  <p class="rv">この勉強会は、ここが違います。<br>お客様探し・提案書の準備・面談のあとのフォローを、AIが続きまで進める「完全自動化」の形を、当日、実物を動かして見せます。</p>
  </div>
 </section>
 
