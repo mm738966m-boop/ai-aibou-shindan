@@ -1,5 +1,5 @@
 <script>
-/* PREMIUM-SKIN v7 2026-12-02 個別実演会（AUVeapFQI1ai）だけの見た目：朝の光の仕事場の写真（明るい）・太めの明朝・生成り。
+/* PREMIUM-SKIN v8 2026-12-02 個別実演会（AUVeapFQI1ai）だけの見た目：朝の光の仕事場の写真（明るい）・太めの明朝・生成り。
    文字の決まり：本文18px・太さ500以上・注記13.5px以上・細い字は使わない（年配の方が読む）。戻すときは、この script を丸ごと消す */
 (function(){
 var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap';document.head.appendChild(l);
@@ -120,6 +120,12 @@ function head(){
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-fxgo]');if(!b)return;var t=document.getElementById('fxstart');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});}
  [].forEach.call(document.querySelectorAll('#app .card-body h4'),function(h){var n=NAMES[h.textContent.trim()];if(n)h.textContent=n});
 }
+/* 日にちを押したら「時間」の所へ、時間を押したら「選んだ日時」の所へ、画面を運ぶ（UTAGE標準の動きだと上や下に飛ぶため） */
+function goTo(el){if(!el)return;var y=el.getBoundingClientRect().top+window.scrollY-14;window.scrollTo(0,Math.max(0,y))}
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
+ if(t.closest('#app .calendar-day[data-fx="ok"]')){[120,450,900,1500].forEach(function(ms){setTimeout(function(){goTo(document.getElementById('fx-head'))},ms)})}
+ else if(t.closest('#fx-slots .fx-ok')){[350,900].forEach(function(ms){setTimeout(function(){var hs=document.querySelectorAll('#app .card-body h4');goTo(hs[1]||null)},ms)})}
+},true);
 head();new MutationObserver(head).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
