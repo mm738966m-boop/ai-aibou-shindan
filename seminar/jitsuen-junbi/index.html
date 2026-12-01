@@ -7,146 +7,86 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light only">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <script>
-/* Meta計測（登録完了）。勉強会の申込後のページ（seminar/thanks/）と同じ合図を送る。個別実演会ぶんは content_category で見分ける */
-window.SEM_EVENT_ID = 'jitsuen_reg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+/* このページ（LINEとメールから開く準備ページ）では、登録完了の合図は送らない。ページを見た、という記録だけ */
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1510200123755162');fbq('track','PageView');
-window.SEM_SRC='';try{var _s=JSON.parse(localStorage.getItem('sem_src')||'null');if(_s&&_s.t&&Date.now()-_s.t<7*24*3600*1000){window.SEM_SRC=String(_s.ref||'');}}catch(e){}
-/* 登録完了の合図は、予約の直後に1回だけ送る。メールから開いたとき（#m）・確認用（?notrack=1）・同じ画面の読み直しでは送らない */
-/* このページ（メールから開く準備ページ）では、登録完了の合図は送らない。中身は thanks-jitsuen/ と同じ。直すときは両方 */
-if(false){
-  if(/^chatgpt/.test(window.SEM_SRC)){fbq('trackCustom','GPT_Registered',{ref:window.SEM_SRC,kind:'jitsuen'});}
-  else{fbq('track','CompleteRegistration',{content_name:'seminar_0924',content_category:'jitsuen'},{eventID:window.SEM_EVENT_ID});}
-  /* 送ったら住所に #m の印を付ける＝読み直し・共有・別のブラウザで開き直しても、もう送らない */
-  try{history.replaceState(null,'',location.pathname+location.search+'#m')}catch(e){}
-}
 </script>
 <style>
-:root{--teal:#0E7C86;--deep:#0A5A62;--ink:#1C3236;--sub:#4A6468;--bg:#EEF6F7;--paper:#fff;--soft:#FBF4E3;--line:#D5E4E6;--gold:#D9A441;--gold-d:#8A6A1F}
+:root{--navy:#1B2238;--ink:#12151F;--sub:#2E3340;--bg:#F3EFE6;--line:#DDD6C6;--gold:#B8902F;--gold-l:#F1D79A}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-size:18px;font-weight:500;line-height:1.85;letter-spacing:.02em}
-.wrap{max-width:640px;margin:0 auto;padding:24px 16px 72px}
-.card{background:var(--paper);border-radius:22px;box-shadow:0 6px 24px rgba(10,90,98,.10);overflow:hidden}
-.head{position:relative;border-bottom:4px solid var(--gold);padding:22px 88px 20px 20px}
-.head img{position:absolute;right:12px;bottom:-4px;width:80px;height:auto}
-.ok{display:inline-block;color:var(--gold-d);font-weight:900;font-size:14px;letter-spacing:.14em}
-h1{font-size:clamp(20px,5.6vw,28px);line-height:1.5;margin:6px 0 0;font-weight:900;color:var(--deep)}
-.body{padding:20px 18px 24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-size:18px;font-weight:500;line-height:1.85;letter-spacing:.03em}
+.wrap{max-width:560px;margin:0 auto;padding:0 0 60px}
+.card{background:#fff;box-shadow:0 30px 80px rgba(15,20,36,.14);overflow:hidden}
+@media (min-width:600px){.wrap{padding:28px 0 60px}.card{border-radius:20px}}
+.head{padding:34px 24px 26px;border-bottom:4px solid #C9A24B;background:#FBF9F4}
+.k{font-size:16px;font-weight:700;color:#7A5C14;letter-spacing:.14em;margin:0 0 8px}
+h1{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-weight:800;font-size:clamp(27px,7.4vw,34px);line-height:1.5;letter-spacing:.05em;margin:0}
+.body{padding:8px 22px 36px}
+h2{display:flex;align-items:baseline;gap:12px;font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-weight:800;font-size:23px;letter-spacing:.06em;margin:34px 0 10px}
+h2 span{font-size:27px;color:var(--gold)}
 p{margin:0 0 14px}
-.next{background:var(--soft);border:2px solid var(--gold);border-radius:14px;padding:13px 15px;margin:0 0 18px;font-weight:700;font-size:17px;line-height:1.75}
-.next p{margin:0}
-h2{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900;color:var(--deep);margin:26px 0 8px}
-h2 span{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-size:16px}
-.lead{font-size:16.5px;color:var(--sub);margin:0 0 12px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
-.tabs button,.opts button{font:inherit;font-weight:900;cursor:pointer;border-radius:999px;min-height:52px;border:2px solid var(--teal);background:#fff;color:var(--deep);font-size:17px;padding:6px 10px}
-.tabs button[aria-pressed=true],.opts button[aria-pressed=true]{background:var(--teal);color:#fff}
-.q{font-weight:900;margin:0 0 8px}
-.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
-.res{display:none;background:var(--soft);border-radius:14px;padding:14px 15px;font-size:17px;line-height:1.85;margin:0 0 6px}
-.res b{color:var(--deep);font-weight:900;background:linear-gradient(transparent 62%,#F1D79A 62%)}
-.res .big{display:block;font-size:22px;font-weight:900;color:var(--deep);margin:4px 0}
-.res small{display:block;font-size:13.5px;color:var(--sub);margin-top:8px;line-height:1.6}
-.video{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#DCEBEC;margin:0 0 8px}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.cap{font-size:15px;color:var(--sub);margin:0 0 14px}
-pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:15.5px;line-height:1.75;background:#F7FBFB;border:2px dashed #CFE3E5;border-radius:14px;padding:13px 14px;margin:0 0 10px}
-.copy{display:block;width:100%;font:inherit;font-size:18px;font-weight:900;color:#fff;background:var(--teal);border:0;border-radius:999px;min-height:54px;cursor:pointer;box-shadow:0 5px 0 var(--deep);margin:0 0 14px}
-.link{display:block;text-align:center;font-weight:900;color:var(--deep);background:#fff;border:2px solid var(--teal);border-radius:999px;padding:11px 14px;text-decoration:none;margin:0 0 6px}
-.rule{background:#F7FBFB;border:2px solid var(--line);border-radius:14px;padding:13px 15px;font-weight:700;font-size:17px;line-height:1.8}
-.rule p{margin:0}
+.video{position:relative;width:100%;max-width:340px;margin:0 auto 10px;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#EFE8D8;box-shadow:0 16px 36px rgba(15,20,36,.18)}
+.video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#EFE8D8}
+.cap{font-size:15.5px;color:var(--sub);text-align:center;margin:0}
+.cards{display:grid;gap:10px;margin:0 0 6px}
+.cards div{border:1.5px solid var(--line);border-left:5px solid var(--navy);border-radius:12px;padding:13px 15px;font-weight:700;font-size:17.5px;line-height:1.6}
+.cards small{display:block;font-size:15px;font-weight:500;color:var(--sub)}
+.diff{background:#FBF9F4;border:1.5px solid var(--line);border-radius:14px;padding:16px 16px;margin:0 0 14px;font-size:17px;line-height:1.9}
+.diff b{font-weight:700;background:linear-gradient(transparent 68%,#F1E2B8 68%)}
+pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;font-weight:500;line-height:1.8;background:#fff;border:2px dashed #CFC7B3;border-radius:14px;padding:14px 15px;margin:0 0 12px}
+.copy{display:block;width:100%;font:inherit;font-size:19px;font-weight:700;letter-spacing:.1em;color:var(--gold-l);background:linear-gradient(135deg,#232B45,#0F1424);border:0;border-radius:14px;min-height:64px;cursor:pointer;box-shadow:0 14px 30px rgba(15,20,36,.26);margin:0 0 14px}
 .note{font-size:15.5px;color:var(--sub)}
-.foot{text-align:center;font-size:13.5px;color:var(--sub);margin:22px 0 0}
-@media (max-width:480px){.wrap{padding:0 0 56px}.card{border-radius:0;box-shadow:none}.body{padding:18px 15px 22px}.opts button{font-size:15.5px}}
+.rule{background:#FBF9F4;border:1.5px solid var(--line);border-radius:14px;padding:16px 16px;font-weight:700;font-size:17.5px;line-height:1.85}
+.rule p{margin:0}
+.foot{text-align:center;font-size:14px;color:var(--sub);margin:28px 0 0}
 </style>
 </head>
 <body>
 <div class="wrap">
  <div class="card">
-  <div class="head"><span class="ok">個別実演会</span><h1>当日までに、<br>3分だけ。</h1><img src="../img/mascot_point.webp" alt="" width="80" height="80"></div>
+  <div class="head"><p class="k">個別実演会</p><h1>当日までに、<br>3分だけ。</h1></div>
   <div class="body">
-  <div class="next"><p>日時とZoomの入口は、ご予約のときのメールに書いてあります。</p></div>
 
-  <h2><span>1</span>あなたの場合を、数えてみる</h2>
-  <p class="lead">当日は、ここで出た数字をもとにお見せします。押すだけで出ます。</p>
-  <div class="tabs" role="group" aria-label="手を付けたいこと">
-   <button type="button" id="tab-jimu" aria-pressed="true">事務作業</button>
-   <button type="button" id="tab-shu" aria-pressed="false">集客・新規</button>
-  </div>
-  <div id="pane-jimu">
-   <p class="q">月の面談は、何件くらいですか？</p>
-   <div class="opts" id="opts-jimu">
-    <button type="button" data-n="20" aria-pressed="false">20件くらい</button>
-    <button type="button" data-n="40" aria-pressed="false">40件くらい</button>
-    <button type="button" data-n="60" aria-pressed="false">60件以上</button>
-   </div>
-  </div>
-  <div id="pane-shu" hidden>
-   <p class="q">SNSの発信は、週に何本できていますか？</p>
-   <div class="opts" id="opts-shu">
-    <button type="button" data-k="0" aria-pressed="false">ほぼ0本</button>
-    <button type="button" data-k="1" aria-pressed="false">週1〜2本</button>
-    <button type="button" data-k="7" aria-pressed="false">ほぼ毎日</button>
-   </div>
-  </div>
-  <div class="res" id="res" aria-live="polite"></div>
+  <h2><span>01</span>まず、40秒の動画を</h2>
+  <div class="video"><video controls playsinline preload="metadata" poster="poster.jpg" src="jitsuen.mp4"></video></div>
+  <p class="cap">音が出ます。再生ボタンを押してください。</p>
 
-  <h2><span>2</span>当日までに、40秒だけ</h2>
-  <p class="lead">文字だけだと、どんな人が話すのか分かりにくいと思い、40秒ほど動画を撮りました。</p>
-  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/K0UDSxg1KC4?rel=0" title="当日お話しする森川です（40秒）" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-  <p class="cap">説明は短くして、僕が毎日使っている仕組みの実物をお見せします。</p>
+  <h2><span>02</span>当日、お見せできること</h2>
+  <div class="cards">
+   <div>AIで事務作業を減らす<small>面談の記録・提案書づくり</small></div>
+   <div>AIで新規の集客を増やす<small>SNSの発信の自動化</small></div>
+   <div>AIで既存のお客さまのフォローを楽にする</div>
+  </div>
+  <p class="note">ご予約のときに選んでいただいた内容に合わせて、お見せします。</p>
 
-  <h2><span>3</span>先にひとつ、使える文を</h2>
-  <p class="lead">お使いのAI（ChatGPTでもClaudeでも）に、下の文を丸ごと貼ってください。最後の「ここに書く」を、ご自身の仕事2〜3行に書きかえて送るだけです。</p>
-  <pre id="prompt">あなたは保険や資産づくりの営業を長く続けてきた人の「右腕」です。
-これから私の仕事の内容を書きます。
-それを読んで、次の3つを返してください。
-1. 私の強みだと思う点を3つ（理由つき）
-2. 私の話が一番響きそうなお客様像を1つ
-3. そのお客様に向けた、SNSの投稿ネタを5つ
-断定せず、私に確認したいことがあれば先に質問してください。
-私の仕事：ここに書く</pre>
+  <h2><span>03</span>先にひとつ、使える文を</h2>
+  <div class="diff">よくあるAI研修は「こう聞けば答えが返ってくる」まで。<br>僕がお見せするのは、その先の<b>「自動化」</b>です。<br>面談が終わると、記録もお礼文も、何もしなくてもそろっています。<br>下の文は、その「自分で貼る版」です。まずは一度、試してみてください。</div>
+  <pre id="prompt">あなたは保険営業の事務を手伝うアシスタントです。
+下の面談メモを読んで、次の3つを作ってください。
+1. 面談の記録（お客さまの状況／ご要望／次回までの宿題）
+2. お客さまに送るお礼のメッセージ（200字以内・やわらかい言葉で）
+3. 次回の面談で確認すること3つ
+メモに書いていないことは、足さないでください。
+面談メモ：ここに書く（お名前は「Aさん」にしてください）</pre>
   <button type="button" class="copy" id="copy">この文をコピーする</button>
-  <p class="note">返ってきたものを、そのまま信じなくて大丈夫です。「ちょっと違うな」と思った点が、当日いちばん役に立ちます。</p>
-  <a class="link" href="https://voicy.jp/channel/820898/8180027" target="_blank" rel="noopener">音声で聞く：作業が2時間から2分になった話（8分）</a>
+  <p class="note">お使いのAI（ChatGPTでもClaudeでも）に、丸ごと貼って送るだけです。<br>当日は、この「貼る」作業そのものが要らなくなる仕組みをお見せします。</p>
 
-  <h2><span>4</span>当日のお願い</h2>
+  <h2><span>04</span>当日のお願い</h2>
   <div class="rule"><p>カメラをオンにして、画面を見ながら一緒に進めます。<br>1組ずつの時間です。担当が準備してお待ちしています。</p></div>
-  <p class="note" style="margin-top:14px">ご都合が悪くなった場合は、受付メールへの返信で一言お知らせください。別の時間に振り替えます。</p>
+  <p class="note" style="margin-top:14px">日時とZoomの入口は、ご予約のときのメールに書いてあります。<br>ご都合が変わったときは、LINEかメールで一言お知らせください。</p>
   <p class="foot">金融AIカレッジ｜fulfull株式会社</p>
   </div>
  </div>
 </div>
 <script>
 (function(){
-  var res=document.getElementById('res');
-  function press(group,btn){[].forEach.call(group.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b===btn?'true':'false')})}
-  function show(html){res.innerHTML=html;res.style.display='block'}
-  var tj=document.getElementById('tab-jimu'),ts=document.getElementById('tab-shu'),pj=document.getElementById('pane-jimu'),ps=document.getElementById('pane-shu');
-  function tab(which){var j=which==='jimu';tj.setAttribute('aria-pressed',j?'true':'false');ts.setAttribute('aria-pressed',j?'false':'true');pj.hidden=!j;ps.hidden=j;res.style.display='none';
-    [].forEach.call(document.querySelectorAll('.opts button'),function(b){b.setAttribute('aria-pressed','false')})}
-  tj.addEventListener('click',function(){tab('jimu')});ts.addEventListener('click',function(){tab('shu')});
-  var oj=document.getElementById('opts-jimu');
-  oj.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;press(oj,b);
-    var n=parseInt(b.getAttribute('data-n'),10),m=n*15/60,y=m*12,y3=m*36,man=Math.round(y3*2500/10000);
-    show('面談1件の記録に15分とすると、月'+n+'件で<b>毎月'+m+'時間</b>。<br>1年で'+y+'時間。3年で<b>'+y3+'時間</b>。'
-      +'<span class="big">面談にすると、'+y3+'件ぶんの時間です。</span>'
-      +'時給2,500円で数えると、<b>'+man+'万円ぶん</b>。<br>当日は、あなたの場合でお見せします。'
-      +'<small>1件15分・面談1件1時間・時給2,500円で数えた目安です。</small>')});
-  var os=document.getElementById('opts-shu');
-  os.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;press(os,b);
-    var k=b.getAttribute('data-k'),t;
-    if(k==='0')t='毎日1本出している人との差は、<b>1年で365本</b>。<span class="big">365回、見込みのお客さまの目にふれる機会の差です。</span>';
-    else if(k==='1')t='毎日1本出している人との差は、<b>1年でおよそ260〜310本</b>。<span class="big">その回数ぶん、見込みのお客さまの目にふれる機会の差です。</span>';
-    else t='続けていること自体が、強みです。<span class="big">当日は、下書きづくりをAIに任せる形をお見せします。</span>';
-    show(t+'下書きはAIが用意し、あなたは直して出すだけ。<br>当日、その場でお見せします。')});
   var cp=document.getElementById('copy'),pr=document.getElementById('prompt');
   cp.addEventListener('click',function(){var txt=pr.textContent;
     function done(){cp.textContent='コピーしました';setTimeout(function(){cp.textContent='この文をコピーする'},2500)}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){sel()})}else sel();
-    function sel(){var r=document.createRange();r.selectNodeContents(pr);var s=window.getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done()}catch(e){}}});
+    function sel(){var r=document.createRange();r.selectNodeContents(pr);var s=window.getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done()}catch(e){}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){sel()})}else sel();});
 })();
 </script>
 </body>
