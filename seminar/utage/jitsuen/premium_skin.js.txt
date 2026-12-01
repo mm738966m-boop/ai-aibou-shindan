@@ -1,0 +1,46 @@
+<script>
+/* PREMIUM-SKIN 2026-12-02 個別実演会（AUVeapFQI1ai）だけの見た目：紺×金×生成り・明朝の見出し・角を立てる。戻すときは、この script を丸ごと消し、色を patch_form3.json の逆に戻す */
+(function(){
+var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap';document.head.appendChild(l);
+var MIN='"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif';
+var css=''
++'body{background:#F6F2E9!important;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif!important;letter-spacing:.02em}'
++'#app .card{border-radius:6px!important;box-shadow:0 18px 50px rgba(27,34,56,.14)!important;border:1px solid #E2DDD1!important}'
++'#app .card-header{background:linear-gradient(165deg,#2A3450 0%,#1B2238 60%,#10152A 100%)!important;border-bottom:1px solid #C9A24B!important;padding:34px 20px 30px!important;text-align:center}'
++'#fx-robo{display:none!important}'
++'#app .card-header h2{font-family:'+MIN+'!important;font-weight:800!important;font-size:clamp(28px,8vw,36px)!important;color:#fff!important;letter-spacing:.18em!important;margin:0!important;line-height:1.4!important;text-indent:.18em}'
++'.fxp-k{font-size:12px;letter-spacing:.34em;color:#D9BD7A;font-weight:700;margin:0 0 12px;text-indent:.34em}'
++'.fxp-rule{width:44px;height:1px;background:#C9A24B;margin:14px auto 12px}'
++'.fxp-s{font-family:'+MIN+';font-size:15px;color:#EDE8DA;letter-spacing:.1em;margin:0;line-height:1.8}'
++'.fxp-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:16px 0 0}'
++'.fxp-chips span{font-size:12px;color:#F1D79A;border:1px solid rgba(201,162,75,.6);border-radius:2px;padding:3px 10px;letter-spacing:.08em}'
++'#app .card-body{padding:24px 18px 26px!important}'
++'#fx-lead{background:#fff!important;border:1px solid #E2DDD1;border-top:2px solid #C9A24B;border-radius:4px!important;padding:18px 18px 16px!important;margin:0 0 20px!important}'
++'#fx-lead .fx-l1{font-family:'+MIN+';font-size:18.5px!important;font-weight:800!important;color:#1B2238!important;line-height:1.75;letter-spacing:.04em}'
++'#fx-lead .fx-l2{border-top:1px solid #EEE9DD;padding-top:8px;margin-top:8px!important}'
++'#fx-lead .fx-l3{color:#8A6A1F!important}'
++'#app h4{font-family:'+MIN+';font-weight:800!important;letter-spacing:.1em;border-left:3px solid #C9A24B;padding-left:12px}'
++'#app hr{border-top:1px solid #E2DDD1!important}'
++'#app .calendar-day-of-week-week{border-radius:4px 4px 0 0!important}'
++'#app .calendar-day{border-radius:4px!important}'
++'#app .calendar-day[data-fx="ok"]{box-shadow:inset 0 0 0 1px #C9A24B!important}'
++'#app .calendar-day.selected-day[data-fx="ok"]{background:#1B2238!important;box-shadow:none!important}'
++'#app .calendar-day.selected-day[data-fx="ok"] .font-weight-bold{color:#F1D79A!important}'
++'#app .schedule .btn-outline-secondary{border-width:1px!important;border-radius:2px!important}'
++'.fx-slot{border-radius:4px!important}.fx-ok{border-width:1px!important}.fx-ok span{background:#FBF4E3!important;color:#8A6A1F!important}.fx-on span{background:#F1D79A!important;color:#1B2238!important}'
++'#fx-note{background:transparent!important;border-top:1px solid #E2DDD1;border-radius:0!important;padding:10px 2px 0!important}'
++'#fx-head{font-family:'+MIN+';letter-spacing:.06em}'
++'#app .form-control{border-width:1px!important;border-radius:4px!important}'
++'#app .custom-control{border-width:1px!important;border-radius:4px!important}'
++'#app form button[type=submit]{background:#1B2238!important;border:1px solid #1B2238!important;color:#F1D79A!important;border-radius:4px!important;font-weight:700!important;letter-spacing:.2em;min-height:58px;box-shadow:0 10px 24px rgba(27,34,56,.22)!important}'
++'#fx-confirm .fxc h2{font-family:'+MIN+';letter-spacing:.06em}'
++'#fx-confirm .fx-go{background:#1B2238!important;color:#F1D79A!important;border-radius:4px!important;box-shadow:none!important;letter-spacing:.14em}'
+;
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+function head(){var ch=document.querySelector('#app .card-header');if(!ch||ch.getAttribute('data-fxp'))return;var h2=ch.querySelector('h2');if(!h2)return;ch.setAttribute('data-fxp','1');
+ h2.textContent='個別実演会';
+ h2.insertAdjacentHTML('beforebegin','<p class="fxp-k">完全予約制</p>');
+ h2.insertAdjacentHTML('afterend','<div class="fxp-rule"></div><p class="fxp-s">あなたの仕事に合わせた、<br>1組だけの30分。</p><div class="fxp-chips"><span>1組ずつ</span><span>30分</span><span>Zoom</span><span>無料</span></div>')}
+head();new MutationObserver(head).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
