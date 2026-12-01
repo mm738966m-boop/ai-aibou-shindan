@@ -35,6 +35,18 @@ p{margin:0 0 14px}
 .cards small{display:block;font-size:15px;font-weight:500;color:var(--sub)}
 .diff{background:#FBF9F4;border:1.5px solid var(--line);border-radius:14px;padding:16px 16px;margin:0 0 14px;font-size:17px;line-height:1.9}
 .diff b{font-weight:700;background:linear-gradient(transparent 68%,#F1E2B8 68%)}
+.vs{display:grid;gap:10px;margin:0 0 18px}
+.vs div{border-radius:14px;padding:15px 16px}
+.vs b{display:block;font-size:17.5px;font-weight:700;margin:0 0 4px}
+.vs p{margin:0;font-size:16.5px;line-height:1.85}
+.vs-a{background:#F4F1EA;border:1.5px solid var(--line);color:var(--sub)}
+.vs-b{background:var(--navy);color:#fff}
+.vs-b b{color:var(--gold-l);font-size:19px}
+.eg-t{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-weight:800;font-size:21px;margin:0 0 10px}
+.flow{list-style:none;padding:0;margin:0 0 18px;counter-reset:f}
+.flow li{position:relative;padding:13px 14px 13px 56px;margin:0 0 8px;border:1.5px solid var(--line);border-radius:12px;font-weight:700;font-size:17px;line-height:1.7}
+.flow li:before{counter-increment:f;content:counter(f);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--gold-l);font-weight:900;font-size:16px;line-height:30px;text-align:center}
+.flow li:last-child{border-color:#C9A24B;background:#FBF4E3}
 pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;font-weight:500;line-height:1.8;background:#fff;border:2px dashed #CFC7B3;border-radius:14px;padding:14px 15px;margin:0 0 12px}
 .copy{display:block;width:100%;font:inherit;font-size:19px;font-weight:700;letter-spacing:.1em;color:var(--gold-l);background:linear-gradient(135deg,#232B45,#0F1424);border:0;border-radius:14px;min-height:64px;cursor:pointer;box-shadow:0 14px 30px rgba(15,20,36,.26);margin:0 0 14px}
 .note{font-size:15.5px;color:var(--sub)}
@@ -61,17 +73,19 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;font-
   </div>
   <p class="note">ご予約のときに選んでいただいた内容に合わせて、お見せします。</p>
 
-  <h2><span>03</span>先にひとつ、使える文を</h2>
-  <div class="diff">よくあるAI研修は「こう聞けば答えが返ってくる」まで。<br>僕がお見せするのは、その先の<b>「自動化」</b>です。<br>面談が終わると、記録もお礼文も、何もしなくてもそろっています。<br>下の文は、その「自分で貼る版」です。まずは一度、試してみてください。</div>
-  <pre id="prompt">あなたは保険営業の事務を手伝うアシスタントです。
-下の面談メモを読んで、次の3つを作ってください。
-1. 面談の記録（お客さまの状況／ご要望／次回までの宿題）
-2. お客さまに送るお礼のメッセージ（200字以内・やわらかい言葉で）
-3. 次回の面談で確認すること3つ
-メモに書いていないことは、足さないでください。
-面談メモ：ここに書く（お名前は「Aさん」にしてください）</pre>
-  <button type="button" class="copy" id="copy">この文をコピーする</button>
-  <p class="note">お使いのAI（ChatGPTでもClaudeでも）に、丸ごと貼って送るだけです。<br>当日は、この「貼る」作業そのものが要らなくなる仕組みをお見せします。</p>
+  <h2><span>03</span>ふつうのAI研修との違い</h2>
+  <div class="vs">
+   <div class="vs-a"><b>よくあるAI研修</b><p>「こう聞けば、答えが返ってくる」まで。<br>毎回、自分でAIを開いて、文を貼って、聞く。<br>忙しい日は、結局やらなくなります。</p></div>
+   <div class="vs-b"><b>僕がお見せする「自動化」</b><p>聞かなくても、仕事が先に進んでいます。<br>やることは、ひとこと伝えるだけです。</p></div>
+  </div>
+  <p class="eg-t">たとえば、面談のあと。</p>
+  <ol class="flow">
+   <li>面談が終わる</li>
+   <li>AIに「◯◯さんのZoomが終わったよ」と、ひとこと</li>
+   <li>2分後、LINEに「すべてそろいました」と届く</li>
+   <li>議事録・顧客台帳・提案書の骨子が、もうできている</li>
+  </ol>
+  <div class="diff">これが、保険・金融の仕事のための<b>「AI完全自動化」</b>です。<br>使い方を覚える話ではありません。<br>仕事が勝手に片づく仕組みを、あなたの仕事に合わせてお見せします。</div>
 
   <h2><span>04</span>当日のお願い</h2>
   <div class="rule"><p>カメラをオンにして、画面を見ながら一緒に進めます。<br>1組ずつの時間です。担当が準備してお待ちしています。</p></div>
@@ -80,14 +94,5 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;font-
   </div>
  </div>
 </div>
-<script>
-(function(){
-  var cp=document.getElementById('copy'),pr=document.getElementById('prompt');
-  cp.addEventListener('click',function(){var txt=pr.textContent;
-    function done(){cp.textContent='コピーしました';setTimeout(function(){cp.textContent='この文をコピーする'},2500)}
-    function sel(){var r=document.createRange();r.selectNodeContents(pr);var s=window.getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done()}catch(e){}}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){sel()})}else sel();});
-})();
-</script>
 </body>
 </html>
