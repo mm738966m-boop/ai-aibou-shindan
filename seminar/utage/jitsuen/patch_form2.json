@@ -1,0 +1,22 @@
+{
+ "js_body": [
+  [
+   "名の保険営業の方が、個別でのご予約をされています。",
+   "名の保険営業の方に、個別でご予約いただいています。"
+  ],
+  [
+   "+'#fx-slots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 6px}'",
+   "+'#fx-slots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:10px 0 6px}@media (max-width:400px){.fx-slot{font-size:16.5px!important;padding:8px 8px 8px 12px!important}.fx-slot span{font-size:11.5px!important;padding:3px 7px!important}}'"
+  ],
+  [
+   ".fx-slot{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;",
+   ".fx-slot{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-width:0;box-sizing:border-box;"
+  ]
+ ],
+ "thanks_js_body": [
+  [
+   "+'<li>顔出しはいりません</li>'",
+   "+'<li>当日はカメラをオンにして、画面を見ながら一緒に進めます</li>'"
+  ]
+ ]
+}
