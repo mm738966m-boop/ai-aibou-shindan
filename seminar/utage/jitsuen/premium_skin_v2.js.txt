@@ -1,5 +1,5 @@
 <script>
-/* PREMIUM-SKIN v8 2026-12-02 個別実演会（AUVeapFQI1ai）だけの見た目：朝の光の仕事場の写真（明るい）・太めの明朝・生成り。
+/* PREMIUM-SKIN v9 2026-12-02 個別実演会（AUVeapFQI1ai）だけの見た目：朝の光の仕事場の写真（明るい）・太めの明朝・生成り。
    文字の決まり：本文18px・太さ500以上・注記13.5px以上・細い字は使わない（年配の方が読む）。戻すときは、この script を丸ごと消す */
 (function(){
 var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap';document.head.appendChild(l);
@@ -114,7 +114,7 @@ function head(){
   +'<div class="fxst'+(m?'':' fxst2')+'"><div><b>260<small>件超</small></b><span>この3か月の<br>お申し込み</span></div><div><b>20<small>件〜</small></b><span>毎週の<br>お申し込み</span></div>'+(m?'<div><b>'+m[1]+'<small>名</small></b><span>今週の<br>個別ご予約</span></div>':'')+'</div>'
   +'<p class="fxnow">現在お申し込み多数につき、<br><b>1組30分</b>でお受けしています。<br>ご予約のあと、当日までに<br>短い動画をご覧ください。</p><button type="button" class="fxgo" data-fxgo="1">日時を選んで予約する<small>▼ 3ステップ・約1分</small></button>';}
  var h1=document.querySelector('#app .card-body h4');
- if(h1&&!document.getElementById('fxstart')){h1.insertAdjacentHTML('beforebegin','<div class="fxstart" id="fxstart"><b>ご予約は、ここから。</b><ol><li><i>1</i>日時を選ぶ</li><li><i>2</i>お名前を入れる</li><li><i>3</i>確認して完了</li></ol></div>')}
+ if(h1&&!document.getElementById('fxstart')){h1.insertAdjacentHTML('beforebegin','<div class="fxstart" id="fxstart"><b>ご予約は、ここから。</b><ol><li><i>1</i>日時を選ぶ</li><li><i>2</i>お名前を入力</li><li><i>3</i>確認して完了</li></ol></div>')}
  if(!document.getElementById('fxbar')&&document.getElementById('fxstart')){var bar=document.createElement('div');bar.id='fxbar';bar.className='fxbar off';bar.innerHTML='<button type="button" class="fxgo" data-fxgo="1">日時を選んで予約する<small>▼ 3ステップ・約1分</small></button>';document.body.appendChild(bar);
   var tick=function(){var t=document.getElementById('fxstart');if(!t)return;var r=t.getBoundingClientRect();var show=window.scrollY>260&&r.top>window.innerHeight*0.72&&!document.getElementById('fx-confirm');bar.classList.toggle('off',!show)};window.addEventListener('scroll',tick,{passive:true});window.addEventListener('resize',tick);tick();
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-fxgo]');if(!b)return;var t=document.getElementById('fxstart');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});}
