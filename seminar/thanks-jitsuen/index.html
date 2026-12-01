@@ -16,9 +16,12 @@ fbq('init','1510200123755162');fbq('track','PageView');
 window.SEM_SRC='';try{var _s=JSON.parse(localStorage.getItem('sem_src')||'null');if(_s&&_s.t&&Date.now()-_s.t<7*24*3600*1000){window.SEM_SRC=String(_s.ref||'');}}catch(e){}
 /* 登録完了の合図は、予約の直後に1回だけ送る。メールから開いたとき（#m）・確認用（?notrack=1）・同じ画面の読み直しでは送らない */
 var _once=false;try{_once=sessionStorage.getItem('jitsuen_reg')==='1';sessionStorage.setItem('jitsuen_reg','1')}catch(e){}
-if(!_once&&location.hash!=='#m'&&!/[?&]notrack=1/.test(location.search)){
+var _rl=false;try{var _nv=performance.getEntriesByType('navigation')[0];_rl=!!_nv&&_nv.type==='reload'}catch(e){}
+if(!_once&&!_rl&&!/^#m/i.test(location.hash)&&!/[?&]notrack=/i.test(location.search)){
   if(/^chatgpt/.test(window.SEM_SRC)){fbq('trackCustom','GPT_Registered',{ref:window.SEM_SRC,kind:'jitsuen'});}
   else{fbq('track','CompleteRegistration',{content_name:'seminar_0924',content_category:'jitsuen'},{eventID:window.SEM_EVENT_ID});}
+  /* 送ったら住所に #m の印を付ける＝読み直し・共有・別のブラウザで開き直しても、もう送らない */
+  try{history.replaceState(null,'',location.pathname+location.search+'#m')}catch(e){}
 }
 </script>
 <style>
@@ -27,10 +30,10 @@ if(!_once&&location.hash!=='#m'&&!/[?&]notrack=1/.test(location.search)){
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-size:18px;font-weight:500;line-height:1.85;letter-spacing:.02em}
 .wrap{max-width:640px;margin:0 auto;padding:24px 16px 72px}
 .card{background:var(--paper);border-radius:22px;box-shadow:0 6px 24px rgba(10,90,98,.10);overflow:hidden}
-.head{position:relative;border-bottom:4px solid var(--gold);padding:22px 100px 20px 20px}
+.head{position:relative;border-bottom:4px solid var(--gold);padding:22px 88px 20px 20px}
 .head img{position:absolute;right:12px;bottom:-4px;width:80px;height:auto}
 .ok{display:inline-block;color:var(--gold-d);font-weight:900;font-size:14px;letter-spacing:.14em}
-h1{font-size:clamp(22px,6vw,28px);line-height:1.5;margin:6px 0 0;font-weight:900;color:var(--deep)}
+h1{font-size:clamp(20px,5.6vw,28px);line-height:1.5;margin:6px 0 0;font-weight:900;color:var(--deep)}
 .body{padding:20px 18px 24px}
 p{margin:0 0 14px}
 .next{background:var(--soft);border:2px solid var(--gold);border-radius:14px;padding:13px 15px;margin:0 0 18px;font-weight:700;font-size:17px;line-height:1.75}
@@ -108,7 +111,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:15.5px;lin
 私の仕事：ここに書く</pre>
   <button type="button" class="copy" id="copy">この文をコピーする</button>
   <p class="note">返ってきたものを、そのまま信じなくて大丈夫です。「ちょっと違うな」と思った点が、当日いちばん役に立ちます。</p>
-  <a class="link" href="https://voicy.jp/channel/820898/8180027" target="_blank" rel="noopener">音声で聞く：提案書が2時間から2分になった裏側（10分）</a>
+  <a class="link" href="https://voicy.jp/channel/820898/8180027" target="_blank" rel="noopener">音声で聞く：作業が2時間から2分になった話（8分）</a>
 
   <h2><span>4</span>当日のお願い</h2>
   <div class="rule"><p>カメラをオンにして、画面を見ながら一緒に進めます。<br>1組ずつの時間です。担当が準備してお待ちしています。</p></div>

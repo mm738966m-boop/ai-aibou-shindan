@@ -1,7 +1,7 @@
 [
  [
   "+'#fx-trust{display:flex",
-  "+'.fx-solo{display:block;text-decoration:none;border-style:dashed;border-color:#D9A441;background:#FFFCF4;margin-top:2px}.fx-solo:hover{border-color:#A87A1F}.fx-solo .fx-tag{display:inline-block;font-size:12.5px;font-weight:900;color:#8A6A1F;background:#FBF4E3;border:1px solid #F1D79A;border-radius:999px;padding:1px 10px;margin:0 0 4px;white-space:nowrap}.fx-solo .fx-d{font-size:19px;font-weight:900}.fx-solo em{display:block;text-align:center;margin-top:10px;font-size:15px;padding:9px 10px;color:#fff;background:#2B3553;border-color:#2B3553}'\n+'#fx-trust{display:flex"
+  "+'.fx-solo{display:block;text-decoration:none;border-style:dashed;border-color:#D9A441;background:#FFFCF4;margin-top:2px}.fx-solo:hover{border-color:#A87A1F;color:#1F2433;text-decoration:none}.fx-solo .fx-tag{display:inline-block;font-size:12.5px;font-weight:900;color:#8A6A1F;background:#FBF4E3;border:1px solid #F1D79A;border-radius:999px;padding:1px 10px;margin:0 0 4px;white-space:nowrap}.fx-solo .fx-d{font-size:19px;font-weight:900}.fx-solo em{display:block;text-align:center;margin-top:10px;font-size:15px;padding:9px 10px;color:#fff;background:#2B3553;border-color:#2B3553}'\n+'#fx-trust{display:flex"
  ],
  [
   "  tbl.parentNode.insertBefore(box,tbl);\n}",
