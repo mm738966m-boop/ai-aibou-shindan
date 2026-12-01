@@ -1,0 +1,18 @@
+[
+ [
+  "AI仕事術 個別相談（30分） 申込フォーム（2026-10-13版",
+  "AI仕事術 個別実演会（30分） 申込フォーム（2026-12-02版・個別相談 wQvZacCdkROE のコピーに案内文を足した／元は2026-10-13版"
+ ],
+ [
+  "var WINDOW_DAYS=14;",
+  "var WINDOW_DAYS=14;\nvar PROOF_N=4,PROOF_UNTIL='2026-12-06';/* 今週の個別予約の人数（実数）。この日付を過ぎると一文は自動で出なくなる。週のはじめに入れ替える */"
+ ],
+ [
+  "+'#fx-confirm{position:fixed;",
+  "+'#fx-lead{margin:0 0 6px;background:#FBF4E3;border-radius:14px;padding:13px 15px;font-size:16px;line-height:1.8;color:#1C3236}#fx-lead p{margin:0 0 6px}#fx-lead p:last-child{margin:0}#fx-lead .fx-l1{font-weight:900;color:#0A5A62;font-size:17px}#fx-lead b{font-weight:900;color:#0A5A62}#fx-lead .fx-l2{font-size:14.5px;color:#4A6468}#fx-lead .fx-l3{font-size:14.5px;color:#8A6A1F;font-weight:700}'\n+'#fx-confirm{position:fixed;"
+ ],
+ [
+  "  var h4=document.querySelector('#app .card-body h4');",
+  "  var cb0=document.querySelector('#app .card-body');if(cb0&&!document.getElementById('fx-lead')){var pf=(new Date()<=new Date(PROOF_UNTIL+'T23:59:59+09:00'))?'今週は'+PROOF_N+'名の保険営業の方が、個別でのご予約をされています。':'';cb0.insertAdjacentHTML('afterbegin','<div id=\"fx-lead\"><p class=\"fx-l1\">1組ずつ、あなたの仕事に合わせてお見せします。ご相談もできます。</p><p>現在お申し込み多数につき、<b>1組30分</b>でお受けしています。今は<b>無料</b>でご案内しています。</p><p class=\"fx-l2\">AI仕事術の勉強会・実演には、9月から延べ260件以上のお申し込みをいただいています。'+pf+'</p><p class=\"fx-l3\">ご予約のあと、当日までに短い動画をご覧ください。</p></div>')}\n  var h4=document.querySelector('#app .card-body h4');"
+ ]
+]
