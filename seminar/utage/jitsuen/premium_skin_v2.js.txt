@@ -1,0 +1,105 @@
+<script>
+/* PREMIUM-SKIN v2 2026-12-02 個別実演会（AUVeapFQI1ai）だけの見た目：夜の書斎の写真・明朝と欧文数字・生成り。戻すときは、この script を丸ごと消す */
+(function(){
+var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Cormorant+Garamond:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap';document.head.appendChild(l);
+var MIN='"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif';
+var NUM='"Cormorant Garamond","Times New Roman",serif';
+var GO='"Zen Kaku Gothic New","Hiragino Sans",sans-serif';
+var HERO='https://go.fulfull.jp/ai-aibou-shindan/seminar/img/jitsuen_hero.jpg';
+var css=''
++'body{background:#F3EFE6!important;font-family:'+GO+'!important;font-weight:400!important;color:#1A1D26!important;letter-spacing:.03em;-webkit-font-smoothing:antialiased;padding:0!important}'
++'body .container,body .container-fluid{padding-left:0!important;padding-right:0!important;max-width:560px!important}'
++'#app .card{border:0!important;border-radius:0!important;box-shadow:0 30px 80px rgba(15,20,36,.18)!important;background:#fff!important;overflow:hidden;margin:0!important}'
++'@media (min-width:600px){body{padding:28px 0!important}#app .card{border-radius:20px!important}}'
++'#app .card-header{position:relative;background:#0E1322 url('+HERO+') center 64%/cover no-repeat!important;border:0!important;padding:0!important;min-height:540px;text-align:left!important}'
++'#app .card-header:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,12,22,.80) 0%,rgba(9,12,22,.52) 36%,rgba(9,12,22,.06) 62%,rgba(9,12,22,.30) 100%)}'
++'#fx-robo{display:none!important}'
++'.fxp-in{position:relative;padding:46px 26px 0}'
++'.fxp-k{font-family:'+NUM+';font-size:13px;letter-spacing:.38em;color:#D8BC7A;margin:0 0 20px;display:flex;align-items:center;gap:12px;font-weight:500}'
++'.fxp-k:before{content:"";width:28px;height:1px;background:#D8BC7A}'
++'#app .card-header h2{font-family:'+MIN+'!important;font-weight:500!important;font-size:clamp(34px,9.6vw,46px)!important;color:#fff!important;letter-spacing:.1em!important;line-height:1.3!important;margin:0 0 14px!important;text-indent:0!important;word-break:keep-all}'
++'.fxp-s{font-family:'+MIN+';font-size:16.5px;color:#EAE4D4;letter-spacing:.08em;line-height:1.9;margin:0}'
++'.fxp-v{position:absolute;top:46px;right:22px;writing-mode:vertical-rl;font-family:'+MIN+';font-size:12.5px;letter-spacing:.42em;color:#D8BC7A;margin:0;padding-left:10px;border-left:1px solid rgba(216,188,122,.5)}'
++'.fxp-spec{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);padding:34px 12px 20px;background:linear-gradient(180deg,rgba(9,12,22,0),rgba(9,12,22,.86) 60%)}'
++'.fxp-spec div{text-align:center;color:#EAE4D4;font-size:11.5px;letter-spacing:.14em;border-left:1px solid rgba(216,188,122,.35);line-height:1.6}'
++'.fxp-spec div:first-child{border-left:0}'
++'.fxp-spec b{display:block;font-family:'+NUM+';font-weight:500;font-size:31px;line-height:1.15;color:#F1D79A;letter-spacing:.02em}'
++'.fxp-spec b small{font-family:'+MIN+';font-size:14px;margin-left:2px}'
++'#app .card-body{padding:36px 24px 44px!important;counter-reset:fxsec}'
++'#fx-lead{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 6px!important}'
++'.fxq{font-family:'+MIN+';font-size:clamp(20px,5.6vw,23px);line-height:1.85;color:#12151F;letter-spacing:.06em;margin:0 0 10px;font-weight:500}'
++'.fxq em{font-style:normal;background:linear-gradient(transparent 70%,#F1E2B8 70%)}'
++'.fxq-s{font-size:14.5px;color:#5A5F6B;line-height:1.95;margin:0 0 24px}'
++'.fxst{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #E7E1D3;border-bottom:1px solid #E7E1D3;padding:18px 0 16px;margin:0 0 18px}'
++'.fxst.fxst2{grid-template-columns:repeat(2,1fr)}'
++'.fxst div{text-align:center;border-left:1px solid #E7E1D3;padding:0 4px}'
++'.fxst div:first-child{border-left:0}'
++'.fxst b{display:block;font-family:'+NUM+';font-weight:600;font-size:36px;line-height:1;color:#1B2238;letter-spacing:.01em}'
++'.fxst b small{font-family:'+GO+';font-size:12px;font-weight:500;margin-left:3px}'
++'.fxst span{display:block;font-size:11.5px;color:#7A7462;margin-top:8px;letter-spacing:.06em;line-height:1.55}'
++'.fxnow{font-size:13.5px;color:#5A5F6B;line-height:2;margin:0;text-align:center}'
++'.fxnow b{color:#8A6A1F;font-weight:500}'
++'#app h4{counter-increment:fxsec;font-family:'+MIN+'!important;font-weight:500!important;font-size:21px!important;letter-spacing:.1em;color:#12151F!important;border:0!important;padding:0!important;margin:40px 0 8px!important;display:flex;align-items:baseline;gap:12px}'
++'#app h4:before{content:"0" counter(fxsec);font-family:'+NUM+';font-size:27px;color:#C9A24B;letter-spacing:.04em;font-weight:500}'
++'.fx-hint{font-size:13.5px!important;color:#7A7462!important;margin:0 0 16px!important}'
++'#app hr{display:none!important}'
++'#app .calendar-head{font-family:'+MIN+'!important;font-weight:500!important;font-size:19px!important;color:#12151F!important;letter-spacing:.12em}'
++'#app .schedule .btn-outline-secondary{border:0!important;background:none!important;color:#8A6A1F!important;font-size:13px!important;font-weight:500!important;padding:4px 2px!important;border-radius:0!important;box-shadow:none!important}'
++'#app .calendar-day-of-week-week{background:none!important;border-radius:0!important;border-bottom:1px solid #E7E1D3;margin-bottom:6px}'
++'#app .calendar-day-of-week-day{background:none!important;color:#7A7462!important;font-weight:500!important;font-size:12px;padding:8px 0!important;border:0!important}'
++'#app .calendar-day{min-height:48px!important;border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important}'
++'#app .calendar-day .font-weight-bold{font-family:'+NUM+';font-size:21px!important;font-weight:500!important;color:#CFC9BA!important}'
++'#app .calendar-day[data-fx="ok"] .font-weight-bold{color:#12151F!important;font-weight:600!important;width:42px;height:42px;line-height:42px;border-radius:50%;background:#F4EFE3;display:block;text-align:center;margin:0 auto;transition:background .15s}'
++'#app .calendar-day.selected-day[data-fx="ok"] .font-weight-bold{background:#1B2238!important;color:#F1D79A!important}'
++'#fx-note{background:none!important;border:0!important;border-radius:0!important;padding:10px 0 0!important;font-size:12.5px!important;color:#8B8676!important;text-align:center}'
++'#fx-head{font-family:'+MIN+'!important;font-weight:500!important;font-size:17px!important;color:#12151F!important;margin:28px 0 12px!important;letter-spacing:.08em}'
++'#fx-slots{gap:10px!important}'
++'.fx-slot{border-radius:14px!important;min-height:62px!important;padding:10px 14px 10px 18px!important;font-family:'+NUM+'!important;font-size:25px!important;font-weight:600!important;letter-spacing:.02em}'
++'.fx-ok{background:#fff!important;border:1px solid #DDD6C6!important;color:#12151F!important;box-shadow:0 2px 10px rgba(15,20,36,.04)}'
++'.fx-ok span{font-family:'+GO+'!important;background:none!important;color:#8A6A1F!important;font-size:11.5px!important;font-weight:500!important;padding:0!important;letter-spacing:.08em}'
++'.fx-ok span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#C9A24B;margin-right:6px;vertical-align:1px}'
++'.fx-on{background:#1B2238!important;border-color:#1B2238!important;color:#fff!important}'
++'.fx-on span{color:#F1D79A!important;background:none!important}'
++'.fx-full{border-radius:14px!important;font-family:'+GO+'!important;font-size:14px!important;font-weight:500!important}'
++'@media (max-width:400px){.fx-slot{font-size:23px!important;padding:10px 10px 10px 14px!important}.fx-slot span{font-size:11px!important;padding:0!important}}'
++'#app .table{border:0!important;margin:0 0 6px!important;font-size:15.5px!important}'
++'#app .table th,#app .table td{border:0!important;border-bottom:1px solid #E7E1D3!important;background:none!important;padding:13px 4px!important}'
++'#app .table th{color:#8A6A1F!important;font-weight:500!important;font-size:12.5px!important;letter-spacing:.12em;width:5.5em}'
++'#app .table td{font-family:'+MIN+';font-size:17px;color:#12151F}'
++'#app label{font-weight:500!important;font-size:13.5px!important;color:#3A3F4C!important;letter-spacing:.08em;margin-bottom:8px}'
++'#app .badge-danger{background:none!important;border:0!important;color:#B08A2E!important;font-size:11px!important;font-weight:500!important;padding:0 0 0 6px!important;letter-spacing:.1em}'
++'#app .form-control{border:1px solid #DDD6C6!important;border-radius:12px!important;min-height:56px!important;font-size:17px!important;font-weight:400!important;background:#FDFCF9!important;padding:10px 16px!important;box-shadow:none!important;color:#12151F!important}'
++'#app .form-control:focus{border-color:#1B2238!important;background:#fff!important;box-shadow:0 0 0 4px rgba(27,34,56,.08)!important}'
++'#app .form-group{margin-bottom:22px!important}'
++'#fx-telnote{color:#8B8676!important;font-weight:400!important;font-size:12.5px!important}'
++'#app .custom-control{border:1px solid #DDD6C6!important;border-radius:12px!important;padding:15px 16px 15px 50px!important;margin-bottom:10px!important;background:#FDFCF9!important}'
++'#app .custom-control:has(input:checked){border-color:#1B2238!important;background:#F4EFE3!important}'
++'#app .custom-control-label{font-weight:500!important;font-size:16px!important;color:#12151F!important;letter-spacing:.04em}'
++'#app .custom-control-label::before{border-color:#BDB6A3!important}'
++'#app .custom-control-input:checked~.custom-control-label::before{background:#1B2238!important;border-color:#1B2238!important}'
++'#app form button[type=submit]{display:block;width:100%;background:linear-gradient(135deg,#232B45,#0F1424)!important;border:0!important;color:#F1D79A!important;border-radius:14px!important;font-size:16px!important;font-weight:500!important;letter-spacing:.34em;min-height:64px;box-shadow:0 16px 34px rgba(15,20,36,.28)!important;margin-top:12px}'
++'#fx-confirm{background:#F3EFE6!important}'
++'#fx-confirm .fxc h2{font-family:'+MIN+'!important;font-weight:500!important;letter-spacing:.08em;color:#12151F!important}'
++'#fx-confirm .fx-when{background:#1B2238!important;color:#F1D79A!important;border:0!important;border-radius:14px!important;font-family:'+MIN+'}'
++'#fx-confirm .fx-go{background:linear-gradient(135deg,#232B45,#0F1424)!important;color:#F1D79A!important;border-radius:14px!important;box-shadow:0 16px 34px rgba(15,20,36,.28)!important;letter-spacing:.2em;font-weight:500!important}'
+;
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+var NAMES={'日程の選択':'日時を選ぶ','選択した日程':'選んだ日時','情報入力':'お客さま情報'};
+function head(){
+ var ch=document.querySelector('#app .card-header');
+ if(ch&&!ch.getAttribute('data-fxp')){var h2=ch.querySelector('h2');if(h2){ch.setAttribute('data-fxp','2');
+  var w=document.createElement('div');w.className='fxp-in';ch.insertBefore(w,h2);
+  w.innerHTML='<p class="fxp-k">PRIVATE SESSION</p>';w.appendChild(h2);h2.textContent='個別実演会';
+  w.insertAdjacentHTML('beforeend','<p class="fxp-s">あなたの仕事のための、30分。</p>');
+  ch.insertAdjacentHTML('beforeend','<p class="fxp-v">完全予約制</p><div class="fxp-spec"><div><b>30<small>分</small></b>1組ずつ</div><div><b>Zoom</b>オンライン</div><div><b>0<small>円</small></b>今は無料</div></div>');}}
+ var ld=document.getElementById('fx-lead');
+ if(ld&&!ld.getAttribute('data-fxp')){ld.setAttribute('data-fxp','2');var m=(ld.textContent||'').match(/今週は(\d+)名/);
+  ld.innerHTML='<p class="fxq">保険・金融の仕事の<br><em>AI自動化</em>を、あなたの仕事で。</p>'
+  +'<p class="fxq-s">1組ずつ、あなたの仕事に合わせて、その場でお見せします。ご相談もできます。</p>'
+  +'<div class="fxst'+(m?'':' fxst2')+'"><div><b>260<small>件超</small></b><span>この3か月の<br>お申し込み</span></div><div><b>20<small>件以上</small></b><span>毎週の<br>お申し込み</span></div>'+(m?'<div><b>'+m[1]+'<small>名</small></b><span>今週の<br>個別ご予約</span></div>':'')+'</div>'
+  +'<p class="fxnow">現在お申し込み多数につき、<b>1組30分</b>でお受けしています。<br>ご予約のあと、当日までに短い動画をご覧ください。</p>';}
+ [].forEach.call(document.querySelectorAll('#app .card-body h4'),function(h){var n=NAMES[h.textContent.trim()];if(n)h.textContent=n});
+}
+head();new MutationObserver(head).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
