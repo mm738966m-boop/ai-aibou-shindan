@@ -1,5 +1,5 @@
 <script>
-/* PREMIUM-SKIN v5 2026-12-02 個別実演会（AUVeapFQI1ai）だけの見た目：朝の光の仕事場の写真（明るい）・太めの明朝・生成り。
+/* PREMIUM-SKIN v6 2026-12-02 個別実演会（AUVeapFQI1ai）だけの見た目：朝の光の仕事場の写真（明るい）・太めの明朝・生成り。
    文字の決まり：本文18px・太さ500以上・注記13.5px以上・細い字は使わない（年配の方が読む）。戻すときは、この script を丸ごと消す */
 (function(){
 var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap';document.head.appendChild(l);
@@ -99,7 +99,7 @@ function head(){
  var ld=document.getElementById('fx-lead');
  if(ld&&!ld.getAttribute('data-fxp')){ld.setAttribute('data-fxp','3');var m=(ld.textContent||'').match(/今週は(\d+)名/);
   ld.innerHTML='<p class="fxq">保険・金融の仕事の<br><em>AI自動化</em>を、<br>あなたの仕事で。</p>'
-  +'<p class="fxq-s">1組ずつ、あなたの仕事に合わせて、その場でお見せします。ご相談もできます。</p>'
+  +'<p class="fxq-s">1組ずつ、あなたの仕事に合わせて、<br>その場でお見せします。<br>ご相談もできます。</p>'
   +'<div class="fxst'+(m?'':' fxst2')+'"><div><b>260<small>件超</small></b><span>この3か月の<br>お申し込み</span></div><div><b>20<small>件〜</small></b><span>毎週の<br>お申し込み</span></div>'+(m?'<div><b>'+m[1]+'<small>名</small></b><span>今週の<br>個別ご予約</span></div>':'')+'</div>'
   +'<p class="fxnow">現在お申し込み多数につき、<br><b>1組30分</b>でお受けしています。<br>ご予約のあと、当日までに<br>短い動画をご覧ください。</p>';}
  [].forEach.call(document.querySelectorAll('#app .card-body h4'),function(h){var n=NAMES[h.textContent.trim()];if(n)h.textContent=n});
