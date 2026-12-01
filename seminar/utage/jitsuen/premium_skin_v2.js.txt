@@ -1,5 +1,5 @@
 <script>
-/* PREMIUM-SKIN v6 2026-12-02 個別実演会（AUVeapFQI1ai）だけの見た目：朝の光の仕事場の写真（明るい）・太めの明朝・生成り。
+/* PREMIUM-SKIN v7 2026-12-02 個別実演会（AUVeapFQI1ai）だけの見た目：朝の光の仕事場の写真（明るい）・太めの明朝・生成り。
    文字の決まり：本文18px・太さ500以上・注記13.5px以上・細い字は使わない（年配の方が読む）。戻すときは、この script を丸ごと消す */
 (function(){
 var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap';document.head.appendChild(l);
@@ -82,6 +82,17 @@ var css=''
 +'#app .custom-control-label::before{border-color:#8F8875!important}'
 +'#app .custom-control-input:checked~.custom-control-label::before{background:#1B2238!important;border-color:#1B2238!important}'
 +'#app form button[type=submit]{display:block;width:100%;background:linear-gradient(135deg,#232B45,#0F1424)!important;border:0!important;color:#F1D79A!important;border-radius:14px!important;font-size:19px!important;font-weight:700!important;letter-spacing:.22em;min-height:68px;box-shadow:0 16px 34px rgba(15,20,36,.28)!important;margin-top:12px}'
++'.fxgo{display:block;width:100%;margin:22px 0 0;background:linear-gradient(135deg,#232B45,#0F1424);color:#F1D79A;border:0;border-radius:14px;font-family:inherit;font-size:19px;font-weight:700;letter-spacing:.12em;min-height:66px;box-shadow:0 14px 30px rgba(15,20,36,.26);cursor:pointer}'
++'.fxgo small{display:block;font-size:14px;font-weight:700;letter-spacing:.06em;color:#fff;margin-top:2px}'
++'.fxstart{margin:36px -22px 0;background:#1B2238;padding:22px 22px 20px;border-top:4px solid #C9A24B;scroll-margin-top:0}'
++'.fxstart b{display:block;font-family:'+MIN+';font-weight:700;font-size:24px;color:#F1D79A;letter-spacing:.08em;line-height:1.5}'
++'.fxstart ol{list-style:none;display:flex;gap:6px;padding:0;margin:12px 0 0}'
++'.fxstart li{flex:1;background:rgba(255,255,255,.10);border:1px solid rgba(241,215,154,.45);border-radius:10px;color:#fff;font-size:14.5px;font-weight:700;text-align:center;padding:8px 2px;line-height:1.45}'
++'.fxstart li i{display:block;font-style:normal;font-size:18px;color:#F1D79A}'
++'.fxstart+h4,.fxstart+* h4{margin-top:26px!important}'
++'.fxbar{position:fixed;left:0;right:0;bottom:0;z-index:9000;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -8px 24px rgba(15,20,36,.14);transition:transform .25s}'
++'.fxbar.off{transform:translateY(110%)}'
++'.fxbar .fxgo{margin:0;max-width:532px;margin-left:auto;margin-right:auto;min-height:60px}'
 +'#fx-confirm{background:#F3EFE6!important}'
 +'#fx-confirm .fxc h2{font-family:'+MIN+'!important;font-weight:700!important;letter-spacing:.06em;color:#12151F!important}'
 +'#fx-confirm .fx-when{background:#1B2238!important;color:#F1D79A!important;border:0!important;border-radius:14px!important;font-family:'+MIN+';font-weight:700}'
@@ -101,7 +112,12 @@ function head(){
   ld.innerHTML='<p class="fxq">保険・金融の仕事の<br><em>AI自動化</em>を、<br>あなたの仕事で。</p>'
   +'<p class="fxq-s">1組ずつ、あなたの仕事に合わせて、<br>その場でお見せします。<br>ご相談もできます。</p>'
   +'<div class="fxst'+(m?'':' fxst2')+'"><div><b>260<small>件超</small></b><span>この3か月の<br>お申し込み</span></div><div><b>20<small>件〜</small></b><span>毎週の<br>お申し込み</span></div>'+(m?'<div><b>'+m[1]+'<small>名</small></b><span>今週の<br>個別ご予約</span></div>':'')+'</div>'
-  +'<p class="fxnow">現在お申し込み多数につき、<br><b>1組30分</b>でお受けしています。<br>ご予約のあと、当日までに<br>短い動画をご覧ください。</p>';}
+  +'<p class="fxnow">現在お申し込み多数につき、<br><b>1組30分</b>でお受けしています。<br>ご予約のあと、当日までに<br>短い動画をご覧ください。</p><button type="button" class="fxgo" data-fxgo="1">日時を選んで予約する<small>▼ 3ステップ・約1分</small></button>';}
+ var h1=document.querySelector('#app .card-body h4');
+ if(h1&&!document.getElementById('fxstart')){h1.insertAdjacentHTML('beforebegin','<div class="fxstart" id="fxstart"><b>ご予約は、ここから。</b><ol><li><i>1</i>日時を選ぶ</li><li><i>2</i>お名前を入れる</li><li><i>3</i>確認して完了</li></ol></div>')}
+ if(!document.getElementById('fxbar')&&document.getElementById('fxstart')){var bar=document.createElement('div');bar.id='fxbar';bar.className='fxbar off';bar.innerHTML='<button type="button" class="fxgo" data-fxgo="1">日時を選んで予約する<small>▼ 3ステップ・約1分</small></button>';document.body.appendChild(bar);
+  var tick=function(){var t=document.getElementById('fxstart');if(!t)return;var r=t.getBoundingClientRect();var show=window.scrollY>260&&r.top>window.innerHeight*0.72&&!document.getElementById('fx-confirm');bar.classList.toggle('off',!show)};window.addEventListener('scroll',tick,{passive:true});window.addEventListener('resize',tick);tick();
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-fxgo]');if(!b)return;var t=document.getElementById('fxstart');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});}
  [].forEach.call(document.querySelectorAll('#app .card-body h4'),function(h){var n=NAMES[h.textContent.trim()];if(n)h.textContent=n});
 }
 head();new MutationObserver(head).observe(document.body,{childList:true,subtree:true});
