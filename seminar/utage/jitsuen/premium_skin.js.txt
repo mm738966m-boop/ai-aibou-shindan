@@ -34,6 +34,7 @@ var css=''
 +'#app .custom-control{border-width:1px!important;border-radius:4px!important}'
 +'#app form button[type=submit]{background:#1B2238!important;border:1px solid #1B2238!important;color:#F1D79A!important;border-radius:4px!important;font-weight:700!important;letter-spacing:.2em;min-height:58px;box-shadow:0 10px 24px rgba(27,34,56,.22)!important}'
 +'#fx-confirm .fxc h2{font-family:'+MIN+';letter-spacing:.06em}'
++'#app .badge-danger{background:transparent!important;color:#8A6A1F!important;border:1px solid #C9A24B;border-radius:2px;font-weight:700;padding:2px 6px}'
 +'#fx-confirm .fx-go{background:#1B2238!important;color:#F1D79A!important;border-radius:4px!important;box-shadow:none!important;letter-spacing:.14em}'
 ;
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
