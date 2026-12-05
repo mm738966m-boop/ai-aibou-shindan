@@ -1,0 +1,10 @@
+[
+ [
+  "+'#fx-trust{display:flex",
+  "+'.fx-solo{display:block;text-decoration:none;border-style:dashed;border-color:#D9A441;background:#FFFCF4;margin-top:2px}.fx-solo:hover{border-color:#A87A1F;color:#1F2433;text-decoration:none}.fx-solo .fx-tag{display:inline-block;font-size:13.5px;font-weight:900;color:#8A6A1F;background:#FBF4E3;border:1px solid #F1D79A;border-radius:999px;padding:1px 10px;margin:0 0 4px;white-space:nowrap}.fx-solo .fx-d{font-size:20px;font-weight:900}.fx-solo small{font-size:15px;font-weight:700;line-height:1.7}.fx-solo em{display:block;text-align:center;margin-top:10px;font-size:17px;font-weight:900;padding:11px 10px;color:#fff;background:#2B3553;border-color:#2B3553}'\n+'#fx-trust{display:flex"
+ ],
+ [
+  "  tbl.parentNode.insertBefore(box,tbl);\n}",
+  "  /* 2026-12-05 3つ目の入口：個別実演会。押すと、動画3本の入口ページ（jitsuen-miru）へ移る。外すときは、この3行と .fx-solo のCSSを消す */\n  var solo=document.createElement('a');solo.className='fx-date fx-solo';solo.id='fx-solo';solo.href='https://go.fulfull.jp/ai-aibou-shindan/seminar/jitsuen-miru/'+(location.search||'');\n  solo.innerHTML='<span><span class=\"fx-tag\">日程が合わない方・早く見たい方</span><span class=\"fx-d\">個別実演会</span><small>30分・1組ずつ・ご相談もできます<br>短い動画を3本見ると、ご予約に進めます</small></span><em>動画を見て、予約へ</em>';\n  box.appendChild(solo);\n  tbl.parentNode.insertBefore(box,tbl);\n}"
+ ]
+]
