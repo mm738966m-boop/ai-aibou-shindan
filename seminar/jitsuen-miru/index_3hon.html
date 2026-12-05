@@ -42,7 +42,7 @@ p{margin:0 0 14px}
 h1{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-weight:800;font-size:clamp(29px,8vw,37px);line-height:1.55;letter-spacing:.05em;margin:0;text-shadow:0 4px 24px rgba(0,0,0,.6);animation:up 1s .15s ease both}
 h1 em{font-style:normal;background:linear-gradient(100deg,#C9A24B 0,#F6E2A8 28%,#FFFBEA 46%,#F6E2A8 60%,#C9A24B 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4.5s ease-in-out infinite;text-shadow:none}
 @keyframes shine{0%{background-position:120% 0}60%,100%{background-position:-120% 0}}
-.hero .lead{margin:16px 0 0;font-weight:700;font-size:17.5px;line-height:1.9;color:#E9ECF5;animation:up 1s .3s ease both}
+.hero .lead{margin:16px 0 0;font-weight:700;font-size:17px;line-height:1.9;color:#E9ECF5;animation:up 1s .3s ease both}
 .hero .lead b{color:#fff;font-weight:900;background:linear-gradient(transparent 70%,rgba(201,162,75,.6) 70%)}
 .cmp{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:22px 0 0;animation:up 1s .45s ease both}
 .cmp div{border-radius:14px;padding:11px 8px;text-align:center;font-weight:900;font-size:16.5px;line-height:1.5}
@@ -71,7 +71,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#C9A24B 0,#F6E2A8 28%,
 .path:before{content:"";position:absolute;left:12.5%;right:12.5%;top:27px;height:3px;background:#E3DCCB;border-radius:3px}
 .path u{position:absolute;left:12.5%;top:27px;height:3px;background:linear-gradient(90deg,#232B45,#C9A24B);border-radius:3px;transition:width .6s ease;width:0}
 .st{position:relative;font:inherit;background:none;border:0;padding:0 2px 12px;cursor:pointer;color:var(--ink);text-align:center;line-height:1.45}
-.st .dot{position:relative;z-index:1;width:56px;height:56px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:23px;background:#fff;border:2px solid #D8D0BD;color:#A49B86;transition:all .3s}
+.st .dot{position:relative;z-index:1;width:56px;height:56px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:23px;background:#fff;border:2px solid #D8D0BD;color:#6B6455;transition:all .3s}
 .st b{display:block;font-size:14.5px;font-weight:900}
 .st small{display:block;font-size:13.5px;font-weight:700;color:var(--sub)}
 .st.lock{cursor:default}
@@ -127,7 +127,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#C9A24B 0,#F6E2A8 28%,
 .tov .bar{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(135deg,#232B45,#0F1424);color:#fff}
 .tov .bar span{flex:1;font-size:15.5px;font-weight:900;line-height:1.4}
 .tov .bar button{flex:none;font:inherit;font-size:16.5px;font-weight:900;color:#1B2238;background:linear-gradient(135deg,#F6E2A8,#D9B25A);border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
-.tov iframe{flex:1;width:100%;border:0;background:#fff}
+.tov iframe{flex:1;width:100%;border:0;background:#fff;overscroll-behavior:contain}
 .bun{display:none;margin:26px 0 0;border:1.5px solid var(--line);border-radius:18px;padding:18px 16px 10px;background:var(--cream)}
 .bun.on{display:block}
 .bun h2{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-weight:800;font-size:21px;margin:0 0 6px}
@@ -183,8 +183,8 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;font-
    <div class="ph"></div><span id="bks"></span>
    <p class="kick">個別実演会への近道</p>
    <h1>勉強会を待たずに、<br><em>最短で、個別の</em><br>実演会へ。</h1>
-   <p class="lead">短い動画を<b>3本</b>（合わせて約7分）。<br>見終えた方に、<b>30分</b>の入口が開きます。</p>
-   <div class="cmp"><div class="a">勉強会<small>決まった日時</small></div><i>▶</i><div class="b">個別実演会<small>お好きな日時に</small></div></div>
+   <p class="lead">短い動画を<b>3本</b>（合わせて約7分）。<br>見終えた方に、<br><b>個別実演会（30分）</b>の入口が開きます。</p>
+   <div class="cmp"><div class="a">勉強会<small>決まった日時</small></div><i>▶</i><div class="b">個別実演会<small>ご都合のよい日に</small></div></div>
    <span class="scroll">▼ まず、1本目から</span>
   </div>
 
@@ -197,7 +197,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;font-
     <button type="button" class="st" data-i="2"><div class="dot"><span>3</span></div><b>4つの心配</b><small>約3分</small></button>
     <button type="button" class="st goal lock" id="gdot"><div class="dot"><span>★</span></div><b>個別実演会</b><small>30分</small></button>
    </div>
-   <div class="why"><b>なぜ、先に3本なのか</b><p>30分を、説明ではなく、<br>あなたのお仕事の話に使うためです。<br>前提は、この3本でお伝えします。<br>勉強会を待つより、これが最短です。</p></div>
+   <div class="why"><b>なぜ、先に3本なのか</b><p>30分を、説明ではなく、<br>あなたのお仕事の話に使うためです。<br>基本のところは、<br>この3本でお話しします。<br>勉強会を待つより、これが最短です。</p></div>
   </div>
 
   <div class="body">
@@ -208,13 +208,13 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;font-
 
   <div class="tnk" id="tnk"><button type="button" id="tnb">
    <img class="im" src="img/tanaka.jpg" alt="">
-   <span class="tx"><span class="tg">動画に出てきた見本</span><b>田中家の「お金の地図」</b><span class="ds">面談のあとにAIが作った見本です。<br>指でさわって、見られます。</span></span>
+   <span class="tx"><span class="tg">1本目に出てきた見本</span><b>田中家の「お金の地図」</b><span class="ds">架空のご家族で作った見本です。<br>指でさわって、見られます。</span></span>
    <span class="go">見本をひらく ▶</span>
   </button></div>
 
   <div class="bun" id="bun">
    <h2>2本目でお話しした文</h2>
-   <p>提案書の下書きを作る文です。<br>コピーして、AIに貼って送るだけです。</p>
+   <p>提案書の下書きを作る文です。<br>コピーして、AIに<br>貼って送るだけです。</p>
    <pre id="pr">あなたは、保険・金融の営業職を支える「面談のあとの左腕」です。
 面談のメモから、提案の下書きを作ってください。
 
@@ -260,7 +260,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;font-
    <div class="open">
     <p class="gk">扉が開きました</p>
     <h2>ここからは、<br><em>あなたの番</em>です。</h2>
-    <p>3本とも、見終わりました。<br>あとは、あなたのお仕事の話を。<br>お好きな日時を、お選びください。</p>
+    <p>3本とも、見終わりました。<br>あとは、あなたのお仕事の話を。<br>ご都合のよい日時を、選べます。</p>
     <div class="facts"><div>30分<small>1組ずつ</small></div><div>Zoom<small>画面を見ながら</small></div></div>
     <a class="cta sheen" href="https://utage-system.com/event/AUVeapFQI1ai/register">個別実演会を予約する<small>日時をえらぶ画面へ進みます</small></a>
    </div>
@@ -274,7 +274,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;font-
 <div class="tov" id="tov"><div class="bar"><span>田中家の地図（見本）</span><button type="button" id="tcl">✕ 動画にもどる</button></div><iframe id="tif" title="田中家のお金の地図（見本）"></iframe></div>
 <script>
 (function(){
- var V=[{src:'v1.mp4',p:'p1.jpg',t:'面談のあと、2分で起きること'},{src:'v2.mp4',p:'p2.jpg',t:'最初の一歩（そのまま使える文を1本）'},{src:'v3.mp4',p:'p3.jpg',t:'よくある4つの心配'}];
+ var V=[{src:'v1.mp4',p:'p1.jpg',t:'面談のあと、2分で起きること'},{src:'v2.mp4',p:'p2.jpg',t:'最初の一歩<br>（そのまま使える文を1本）'},{src:'v3.mp4',p:'p3.jpg',t:'よくある4つの心配'}];
  var NEED=0.8, KEY='jitsuen_miru_v1', $=function(i){return document.getElementById(i)};
  var q=new URLSearchParams(location.search);
  var S={w:[0,0,0],d:[0,0,0],cur:0};   /* w=見た秒数 d=動画の長さ */
@@ -292,6 +292,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;font-
   $('ttl').innerHTML='<small>'+(i+1)+'本目 ／ 3本</small>'+V[i].t;
   $('next').classList.remove('on');
   $('bun').classList.toggle('on',i===1);
+  $('tnk').classList.toggle('on',i===0&&S.w[0]>=4);
   paint();
   if(done(i))guide(i);
   if(play){v.play().catch(function(){});$('ttl').scrollIntoView({behavior:'smooth',block:'start'})}
@@ -301,8 +302,8 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;font-
   document.querySelectorAll('.st[data-i]').forEach(function(b){
    var i=+b.dataset.i;if(done(i))nd++;
    b.classList.toggle('lock',!open_(i));
-   b.classList.toggle('done',done(i)&&i!==S.cur);
-   b.classList.toggle('now',i===S.cur);
+   b.classList.toggle('done',done(i));
+   b.classList.toggle('now',i===S.cur&&!done(i));
    if($('k'+i))$('k'+i).classList.toggle('got',done(i));
   });
   var all=nd===3;
@@ -323,7 +324,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;font-
   guide(i);
  }
  /* 田中家の見本：1本目を少し見ると（地図が映るころ）、動画の下に出る */
- var TSEC=4, tseen=false, twas=false;
+ var TSEC=4, tseen=false, twas=false, ty=0;
  function tshow(first){
   $('tnk').classList.add('on');
   if(first&&!tseen&&S.cur===0){$('tpill').classList.add('on');setTimeout(function(){$('tpill').classList.remove('on')},15000)}
@@ -332,13 +333,16 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;font-
   tseen=true;$('tpill').classList.remove('on');
   twas=!v.paused;if(twas)v.pause();
   if(!$('tif').src)$('tif').src='tanaka/';
-  $('tov').classList.add('on');document.documentElement.style.overflow='hidden';
+  ty=window.scrollY;$('tov').classList.add('on');document.documentElement.style.overflow='hidden';
+  try{history.pushState({t:1},'')}catch(e){}
  }
  function tclose(){
-  $('tov').classList.remove('on');document.documentElement.style.overflow='';
+  if(!$('tov').classList.contains('on'))return;
+  $('tov').classList.remove('on');document.documentElement.style.overflow='';window.scrollTo(0,ty);
   if(twas)v.play().catch(function(){});
  }
- $('tnb').addEventListener('click',topen);$('tpill').addEventListener('click',topen);$('tcl').addEventListener('click',tclose);
+ $('tnb').addEventListener('click',topen);$('tpill').addEventListener('click',topen);$('tcl').addEventListener('click',function(){if(history.state&&history.state.t){history.back()}else tclose()});
+ window.addEventListener('popstate',tclose);
  function guide(i){
   if(i<2){$('nt').textContent=(i+2)+'本目が開きました。';$('nb').textContent=(i+2)+'本目へ進む ▶';$('nb').onclick=function(){load(i+1,true)}}
   else{$('nt').textContent='扉が開きました。';$('nb').textContent='個別実演会の入口へ ▼';$('nb').onclick=function(){$('goal').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(window.__cf,700)}}
@@ -347,10 +351,10 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;font-
  v.addEventListener('loadedmetadata',function(){S.d[S.cur]=v.duration;paint()});
  v.addEventListener('timeupdate',function(){
   var t=v.currentTime;
-  if(last!==null){var dt=t-last;if(dt>0&&dt<1.5){S.w[S.cur]=Math.min(S.d[S.cur]||1e9,S.w[S.cur]+dt)}}
+  if(last!==null){var dt=t-last;if(dt>0&&dt<1.5){S.w[S.cur]=Math.min(S.d[S.cur]||1e9,S.w[S.cur]+dt/Math.max(1,v.playbackRate||1))}}
   last=t;paint();
   if(done(S.cur)&&!shown[S.cur]){save();unlocked(S.cur)}
-  if(!$('tnk').classList.contains('on')&&S.w[0]>=TSEC)tshow(true);
+  if(S.cur===0&&!$('tnk').classList.contains('on')&&S.w[0]>=TSEC)tshow(true);
  });
  v.addEventListener('seeking',function(){last=null});
  v.addEventListener('pause',save);
@@ -376,7 +380,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;font-
  window.__cf=function(){var g=$('goal');for(var k=0;k<34;k++){var c=document.createElement('i');c.className='cf';c.style.setProperty('--x',(Math.random()*340-170)+'px');c.style.setProperty('--y',(Math.random()*-260-40)+'px');c.style.setProperty('--r',(Math.random()*720-360)+'deg');c.style.animationDelay=(Math.random()*.35)+'s';g.appendChild(c);(function(c){setTimeout(function(){c.remove()},2600)})(c)}};
  var st=S.cur;if(!open_(st))st=0;
  load(st,false);
- if(S.w[0]>=TSEC)tshow(false);
+ if(S.cur===0&&S.w[0]>=TSEC)tshow(false);
 })();
 </script>
 </body>
