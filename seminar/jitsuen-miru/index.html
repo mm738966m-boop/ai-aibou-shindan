@@ -6,9 +6,9 @@
 <title>勉強会を待たずに、個別の実演会へ｜金融AIカレッジ</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light only">
-<meta name="description" content="短い動画を3本見ると、1対1の個別実演会（30分）の入口が開きます。">
+<meta name="description" content="2分の動画を1本見ると、個別実演会（30分）の入口が開きます。">
 <meta property="og:title" content="勉強会を待たずに、個別の実演会へ">
-<meta property="og:description" content="短い動画を3本。見終わると、1対1の30分の入口が開きます。">
+<meta property="og:description" content="まず、2分の動画を1本。見終わると、30分の個別実演会の入口が開きます。">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
@@ -63,6 +63,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#C9A24B 0,#F6E2A8 28%,
 /* 道のり */
 .road{padding:26px 14px 6px;background:var(--cream);border-bottom:1.5px solid var(--line)}
 .road .cap{font-size:14.5px;font-weight:900;letter-spacing:.2em;color:var(--gold-d);text-align:center;margin:0 0 16px}
+.road .cap2{font-size:16.5px;font-weight:700;color:var(--sub);text-align:center;margin:4px 0 12px;line-height:1.7}
 .path{position:relative;display:grid;grid-template-columns:repeat(4,1fr)}
 .path:before{content:"";position:absolute;left:12.5%;right:12.5%;top:27px;height:3px;background:#E3DCCB;border-radius:3px}
 .path u{position:absolute;left:12.5%;top:27px;height:3px;background:linear-gradient(90deg,#232B45,#C9A24B);border-radius:3px;transition:width .6s ease;width:0}
@@ -71,7 +72,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#C9A24B 0,#F6E2A8 28%,
 .st b{display:block;font-size:14.5px;font-weight:900}
 .st small{display:block;font-size:13.5px;font-weight:700;color:var(--sub)}
 .st.lock{cursor:default}
-.st.lock b,.st.lock small{color:#9C9584}
+.st.lock b,.st.lock small{color:#6B6455}
 .st.lock .dot:after{content:"";position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B2238' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/13px no-repeat;border:1.5px solid #D8D0BD}
 .st.now .dot{background:radial-gradient(circle at 32% 26%,#4A5786,#1B2238 55%,#0F1424);border-color:var(--navy);color:var(--gold-l);box-shadow:0 0 0 6px rgba(201,162,75,.25),0 10px 22px rgba(15,20,36,.3);transform:scale(1.06)}
 .st.done .dot{background:radial-gradient(circle at 32% 26%,#FFF3C9,#E6C777 45%,#B8902F);box-shadow:0 8px 18px rgba(184,144,47,.4),inset 0 1px 0 rgba(255,255,255,.8);border-color:#C9A24B;color:#fff}
@@ -144,6 +145,8 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;font-
 .keyrow i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:20px;border:1.5px dashed rgba(255,255,255,.4);color:rgba(255,255,255,.45);font-family:"Shippori Mincho B1",serif;font-weight:800;transition:all .4s}
 .keyrow i.got{border:0;background:linear-gradient(135deg,#F6E2A8,#D9B25A);color:var(--deep)}
 .shut .cta{background:rgba(255,255,255,.1);color:rgba(255,255,255,.55);box-shadow:none;border:1.5px dashed rgba(255,255,255,.35);pointer-events:none}
+.goalbox .after{font-size:16.5px;margin:18px 0 10px;color:#E9ECF5}
+.goalbox .go2{font:inherit;font-size:16.5px;font-weight:900;color:var(--gold-l);background:none;border:1.5px solid rgba(246,226,168,.6);border-radius:999px;padding:10px 22px;cursor:pointer}
 .goalbox .open{display:none}
 .goalbox.on .shut{display:none}
 .goalbox.on .open{display:block;animation:up .8s ease both}
@@ -159,21 +162,22 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;font-
   <div class="hero">
    <div class="ph"></div><span id="bks"></span>
    <p class="kick">個別実演会への近道</p>
-   <h1>勉強会を待たずに、<br><em>最短で、1対1の</em><br>実演会へ。</h1>
-   <p class="lead">短い動画を<b>3本</b>（合わせて約7分）。<br>見終わると、<b>30分</b>の入口が開きます。</p>
-   <div class="cmp"><div class="a">勉強会<small>決まった日時</small></div><i>▶</i><div class="b">個別実演会<small>お好きな日に1対1</small></div></div>
+   <h1>勉強会を待たずに、<br><em>最短で、個別の</em><br>実演会へ。</h1>
+   <p class="lead">まず、<b>2分</b>の動画を<b>1本</b>。<br>見終わると、<b>30分</b>の入口が開きます。</p>
+   <div class="cmp"><div class="a">勉強会<small>決まった日時</small></div><i>▶</i><div class="b">個別実演会<small>お好きな日時に</small></div></div>
    <span class="scroll">▼ まず、1本目から</span>
   </div>
 
   <div class="road">
-   <p class="cap">3つの鍵で、扉が開きます</p>
+   <p class="cap">1本目を見ると、扉が開きます</p>
    <div class="path" id="steps">
     <u id="pu"></u>
     <button type="button" class="st" data-i="0"><div class="dot"><span>1</span></div><b>面談のあと</b><small>約2分</small></button>
-    <button type="button" class="st" data-i="1"><div class="dot"><span>2</span></div><b>最初の一歩</b><small>約2分</small></button>
-    <button type="button" class="st" data-i="2"><div class="dot"><span>3</span></div><b>4つの心配</b><small>約3分</small></button>
-    <button type="button" class="st goal lock" id="gdot"><div class="dot"><span>★</span></div><b>個別実演会</b><small>30分</small></button>
+    <button type="button" class="st goal lock" id="gdot"><div class="dot"><span>★</span></div><b>ご予約</b><small>日時をえらぶ</small></button>
+    <button type="button" class="st" data-i="1"><div class="dot"><span>2</span></div><b>最初の一歩</b><small>当日までに</small></button>
+    <button type="button" class="st" data-i="2"><div class="dot"><span>3</span></div><b>4つの心配</b><small>当日までに</small></button>
    </div>
+   <p class="cap2">2本目（約2分）・3本目（約3分）は、<br>ご予約のあと、当日までにどうぞ。</p>
   </div>
 
   <div class="body">
@@ -211,27 +215,29 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;font-
 
   <div class="day rv">
    <p class="cap">当日の30分</p>
-   <h2>聞く。印をつける。<br>その場で、動かす。</h2>
+   <h2>聞く。印をつける。<br>その場で、動かしてみる。</h2>
    <div class="reel">
     <div class="ph3" style="background-image:url(img/e.jpg)"><i>1</i><p><small>はじめに</small>いまのお仕事を、<br>伺います</p></div>
     <div class="ph3" style="background-image:url(img/b.jpg)"><i>2</i><p><small>つぎに</small>AIに任せる所に、<br>印をつけます</p></div>
-    <div class="ph3" style="background-image:url(img/f.jpg)"><i>3</i><p><small>そして</small>最初の1本を、<br>一緒に動かします</p></div>
+    <div class="ph3" style="background-image:url(img/f.jpg)"><i>3</i><p><small>そして</small>最初のひとつを、<br>一緒に動かしてみます</p></div>
    </div>
   </div>
 
   <div class="goalbox rv" id="goal">
    <div class="shut">
     <p class="gk">この先にあるもの</p>
-    <h2>あなたのお仕事で、<br><em>最初の1本を動かす30分</em></h2>
-    <div class="keyrow"><i id="k0">1</i><i id="k1">2</i><i id="k2">3</i></div>
-    <a class="cta" id="left">鍵は、あと3つ</a>
+    <h2>あなたのお仕事で、<br><em>最初のひとつを、<br>動かしてみる30分</em></h2>
+    <div class="keyrow"><i id="k0">1</i></div>
+    <a class="cta" id="left">1本目を見ると、開きます</a>
    </div>
    <div class="open">
     <p class="gk">扉が開きました</p>
     <h2>ここからは、<br><em>あなたの番</em>です。</h2>
-    <p>3本とも、ありがとうございます。<br>お好きな日時を、お選びください。</p>
-    <div class="facts"><div>30分<small>1対1</small></div><div>Zoom<small>画面を見ながら</small></div><div>担当 森川<small>fulfull株式会社</small></div><div>費用<small>かかりません</small></div></div>
+    <p>1本目を、ありがとうございます。<br>お好きな日時を、お選びください。</p>
+    <div class="facts"><div>30分<small>1組ずつ</small></div><div>Zoom<small>画面を見ながら</small></div></div>
     <a class="cta sheen" href="https://utage-system.com/event/AUVeapFQI1ai/register">個別実演会を予約する<small>日時をえらぶ画面へ進みます</small></a>
+    <p class="after">残りの2本は、ご予約のあと、<br>当日までにご覧ください。<br>このページから、<br>いつでも見られます。</p>
+    <button type="button" class="go2" id="go2">2本目を見る ▶</button>
    </div>
   </div>
 
@@ -247,18 +253,20 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;font-
  var S={w:[0,0,0],d:[0,0,0],cur:0};   /* w=見た秒数 d=動画の長さ */
  try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.w&&o.w.length===3)S=o}catch(e){}
  if(q.get('kakunin')==='1')S.w=[9999,9999,9999];   /* 確認用：全部開いた状態で見る */
- function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+ var KK=q.get('kakunin')==='1';
+ function save(){if(KK)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
  function pct(i){return S.d[i]?Math.min(1,S.w[i]/S.d[i]):(S.w[i]>=9999?1:0)}
  function done(i){return pct(i)>=NEED}
- function open_(i){return i===0||done(i-1)}
+ function open_(i){return i===0||done(0)}   /* 1本目を見たら、予約と残り2本が開く */
  var v=$('v'), last=null, shown=[done(0),done(1),done(2)];
  function load(i,play){
   S.cur=i;save();last=null;
   v.poster=V[i].p;v.src=V[i].src;
-  $('ttl').innerHTML='<small>'+(i+1)+'本目 ／ 3本</small>'+V[i].t;
+  $('ttl').innerHTML='<small>'+(i===0?'1本目（まず、この1本）':(i+1)+'本目（当日までに）')+'</small>'+V[i].t;
   $('next').classList.remove('on');
   $('bun').classList.toggle('on',i===1);
   paint();
+  if(i===0&&done(0))guide(0);
   if(play){v.play().catch(function(){});$('ttl').scrollIntoView({behavior:'smooth',block:'start'})}
  }
  function paint(){
@@ -268,24 +276,29 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;font-
    b.classList.toggle('lock',!open_(i));
    b.classList.toggle('done',done(i)&&i!==S.cur);
    b.classList.toggle('now',i===S.cur);
-   $('k'+i).classList.toggle('got',done(i));
+   if($('k'+i))$('k'+i).classList.toggle('got',done(i));
   });
-  var all=nd===3;
+  var all=done(0);
   /* 道の線：済んだ数と、いま見ている動画の進みぐあい */
   var prog=0;for(var i=0;i<3;i++){prog+=Math.min(1,pct(i)/NEED)}
   $('pu').style.width=(prog/3*75)+'%';
   $('gdot').classList.toggle('lock',!all);$('gdot').classList.toggle('open',all);
   var p=pct(S.cur), rest=S.d[S.cur]?Math.max(0,Math.ceil(S.d[S.cur]*NEED-S.w[S.cur])):0;
   $('mu').style.width=(p*100)+'%';
-  $('mt').innerHTML=done(S.cur)?(S.cur<2?'<b>鍵を手に入れました。</b><br>次の動画が開いています。':'<b>3つの鍵がそろいました。</b>'):(rest?'あと <b>'+(rest>=60?Math.floor(rest/60)+'分'+(rest%60)+'秒':rest+'秒')+'</b> で、'+(S.cur<2?(S.cur+2)+'本目が開きます。':'扉が開きます。'):'再生すると、鍵のところまで進みます。');
-  $('left').textContent='鍵は、あと'+(3-nd)+'つ';
+  var rs=rest>=60?Math.floor(rest/60)+'分'+(rest%60)+'秒':rest+'秒';
+  $('mt').innerHTML=done(S.cur)?(S.cur===0?'<b>扉が開きました。</b><br>ご予約の入口へ進めます。':'<b>'+(S.cur+1)+'本目を、見終わりました。</b>'):(rest?(S.cur===0?'あと <b>'+rs+'</b> で、ご予約の扉が開きます。':'あと <b>'+rs+'</b> で、見終わりです。'):(S.cur===0?'再生すると、ご予約の扉に近づきます。':'当日までに、ご覧ください。'));
+  var g2=$('go2');g2.style.display=(done(1)&&done(2))?'none':'';g2.textContent=done(1)?'3本目を見る ▶':'2本目を見る ▶';
   $('goal').classList.toggle('on',all);
  }
  function unlocked(i){
   shown[i]=true;
-  var b=i<2?document.querySelector('.st[data-i="'+(i+1)+'"]'):$('gdot');b.classList.add('pop');setTimeout(function(){b.classList.remove('pop')},900);
-  if(i<2){$('nt').textContent=(i+2)+'本目が開きました。';$('nb').textContent=(i+2)+'本目へ進む ▶';$('nb').onclick=function(){load(i+1,true)}}
-  else{$('nt').textContent='扉が開きました。';$('nb').textContent='個別実演会の入口へ ▼';$('nb').onclick=function(){$('goal').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(window.__cf,700)}}
+  var b=i===0?$('gdot'):(i<2?document.querySelector('.st[data-i="'+(i+1)+'"]'):null);if(b){b.classList.add('pop');setTimeout(function(){b.classList.remove('pop')},900)}
+  guide(i);
+ }
+ function guide(i){
+  if(i===0){$('nt').textContent='扉が開きました。';$('nb').textContent='ご予約の入口へ ▼';$('nb').onclick=function(){$('goal').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(window.__cf,700)}}
+  else if(i===1){$('nt').textContent='2本目を、見終わりました。';$('nb').textContent='3本目へ進む ▶';$('nb').onclick=function(){load(2,true)}}
+  else{$('nt').textContent='3本とも、見終わりました。';$('nb').textContent='ご予約がまだの方は、こちら ▼';$('nb').onclick=function(){$('goal').scrollIntoView({behavior:'smooth',block:'center'})}}
   $('next').classList.add('on');
  }
  v.addEventListener('loadedmetadata',function(){S.d[S.cur]=v.duration;paint()});
@@ -297,7 +310,9 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;font-
  });
  v.addEventListener('seeking',function(){last=null});
  v.addEventListener('pause',save);
- v.addEventListener('ended',function(){save();if(done(S.cur)){(S.cur<2?$('next'):$('goal')).scrollIntoView({behavior:'smooth',block:'center'})}});
+ window.addEventListener('pagehide',save);document.addEventListener('visibilitychange',function(){if(document.hidden)save()});
+ v.addEventListener('ended',function(){save();if(done(S.cur)){(S.cur===0?$('goal'):$('next')).scrollIntoView({behavior:'smooth',block:'center'})}});
+ $('go2').addEventListener('click',function(){load(done(1)?2:1,true)});
  document.querySelectorAll('.st[data-i]').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.i;if(open_(i))load(i,true)})});
  $('gdot').addEventListener('click',function(){$('goal').scrollIntoView({behavior:'smooth',block:'center'});if($('goal').classList.contains('on'))setTimeout(window.__cf,700)});
  /* 文のコピー */
