@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>受け取りました｜金融AIカレッジ</title><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light only">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{--navy:#1B2238;--ink:#12151F;--sub:#4A4F5C;--gold:#C9A24B;--cream:#FBF6EA;--bg:#F3EFE6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-size:18px;font-weight:500;line-height:1.85}
+.w{max-width:520px;margin:0 auto;padding:28px 16px 48px}
+.card{background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(15,20,36,.14);overflow:hidden}
+.top{background:var(--navy);color:#fff;padding:30px 22px 26px;text-align:center;position:relative}
+.top:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,transparent,var(--gold) 20%,#FFF1C4 50%,var(--gold) 80%,transparent)}
+.ok{width:74px;height:74px;margin:0 auto 12px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:38px;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.top small{display:block;color:#F1D79A;font-weight:700;letter-spacing:.18em;font-size:13px}
+h1{margin:4px 0 0;font-size:25px;font-weight:900;line-height:1.5}
+.b{padding:24px 22px 28px}
+.pick{display:flex;align-items:center;gap:12px;background:var(--cream);border:2px solid var(--gold);border-radius:16px;padding:14px 16px;margin:0 0 18px}
+.pick span{font-size:30px}.pick b{font-size:20px;color:var(--navy)}
+.msg{margin:0 0 16px;font-size:18px}
+.note{margin:0;font-size:15.5px;color:var(--sub)}
+.robo{display:block;width:92px;margin:20px auto 0}
+@media (prefers-reduced-motion:reduce){.ok{animation:none}}
+</style></head><body>
+<div class="w"><div class="card">
+ <div class="top"><div class="ok" id="e">✓</div><small>AI仕事術勉強会</small><h1>受け取りました！<br>ありがとうございます</h1></div>
+ <div class="b">
+  <div class="pick" id="pk"><span id="pe"></span><b id="pl"></b></div>
+  <p class="msg" id="m"></p>
+  <p class="note">いただいた場面は、当日の質問の時間に「どこからAIに任せるか」を一緒に考える材料にします。<br>当日、お会いできるのを楽しみにしています。</p>
+  <img class="robo" src="../img/mascot_point.webp" alt="">
+ </div>
+</div></div>
+<script>
+const A={shukyaku:{l:"集客",e:"📣",t:"集客ですね！<br>当日は、AIでThreadsの投稿をつくる例を、画面でお見せします。"},teian:{l:"提案書づくり",e:"📝",t:"提案書づくりですね！<br>面談の中身から、提案の下書きまでをAIに手伝ってもらう考え方をお伝えします。"},follow:{l:"フォローの連絡",e:"💬",t:"フォローの連絡ですね！<br>お客さまへの連絡文を、AIに下書きしてもらう考え方をお伝えします。"},kiroku:{l:"面談の記録",e:"🎙️",t:"面談の記録ですね！<br>面談のあとの記録づくりを、AIに任せる考え方をお伝えします。"},idou:{l:"移動",e:"🚗",t:"移動ですね！<br>移動のすき間にスマホでできることを、質問の時間に一緒に考えましょう。"},other:{l:"そのほか",e:"✏️",t:"ありがとうございます！<br>よろしければ、届いたメールに返信して、どんな場面か一言だけ教えてください。"}};
+const k=(new URLSearchParams(location.search).get("a")||"").toLowerCase(), d=A[k];
+if(d){document.getElementById("pe").textContent=d.e;document.getElementById("pl").textContent=d.l;document.getElementById("m").innerHTML=d.t;}
+else{document.getElementById("pk").style.display="none";document.getElementById("m").textContent="お返事ありがとうございます。";}
+</script>
+</body></html>
