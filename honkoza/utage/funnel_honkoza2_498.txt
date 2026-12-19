@@ -137,6 +137,39 @@ var css=''
 +'@media (max-width:600px){#body{padding:10px 6px 110px}#fx-hero{padding:24px 14px 28px}#fx-hero h1{font-size:27px}#fx-hero .robo{width:76px;top:52px;right:-8px}#fx-price .n{font-size:46px}#fx-lp .fx-sec{padding:40px 16px 8px}#fx-lp h2{font-size:23px}#fx-letter{padding:20px 16px 14px}.fx-two>div{padding:16px 8px;font-size:15px}.fx-two b{font-size:19px}#fx-dl .bx{width:56px}#fx-dl .bx b{font-size:23px}#fx-lp .sp{display:inline}#fx-lp .pc{display:none}#main table.payment-method tbody td:last-child{white-space:normal;width:6.4em;font-size:15.5px;line-height:1.45}}'
 +'@media (min-width:601px){#fx-stick{display:none}}'
 +'@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.fx-rv{opacity:1;transform:none}}';
+css=css/* 12/19 森川さん「もっと特別感・キラキラ感を。クロージングだから煽りも」→ 金の粒・箔の見出し・回る金の枠・特典の受付終了までの帯。598,000円・打ち消し線・「3日間だけ」は入れない（共通の1枚の決まり） */
++'#fx-hero{background:radial-gradient(120% 80% at 50% 0%,#FFFFFF 0%,#F3FAFA 38%,#DDEFF0 100%)!important}'
++'#fx-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 62%,rgba(231,207,142,.45),transparent 70%);pointer-events:none}'
++'#fx-hero>*{position:relative}#fx-hero .robo{position:absolute}'
++'.fx-sp{position:absolute!important;width:var(--s,10px);height:var(--s,10px);pointer-events:none;opacity:0;animation:fxTw var(--d,3s) ease-in-out var(--w,0s) infinite;background:radial-gradient(circle,#fff 0 18%,#F3D98B 30%,transparent 62%);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}'
++'@keyframes fxTw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:.2;transform:scale(.6) rotate(80deg)}}'
++'.fx-ribbon{display:inline-block;margin:0 0 12px;padding:6px 18px;border-radius:999px;font-size:14.5px;font-weight:900;letter-spacing:.06em;color:#7A5410;background:linear-gradient(100deg,#F6E3A6,#FFF6D8 40%,#E7C66F 60%,#FBEBB8);background-size:220% 100%;animation:fxFoil 4s linear infinite;box-shadow:0 4px 14px rgba(201,162,75,.35)}'
++'@keyframes fxFoil{0%{background-position:0 0}100%{background-position:220% 0}}'
++'#fx-hero h1 em{background:linear-gradient(100deg,#0A5F66,#0E7C86 30%,#B8861B 48%,#E7C66F 52%,#0E7C86 70%,#0A5F66);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;animation:fxFoil 6s linear infinite;padding:0 2px}'
++'#fx-price{border:3px solid transparent!important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#C9A24B,#FFF3C4,#C9A24B,#E7C66F,#FFF3C4,#C9A24B) border-box!important;background-size:100% 100%,300% 300%!important;animation:fxBorder 5s linear infinite;box-shadow:0 18px 40px rgba(168,122,31,.22),0 0 0 6px rgba(231,207,142,.18)!important}'
++'@keyframes fxBorder{0%{background-position:0 0,0% 50%}100%{background-position:0 0,300% 50%}}'
++'#fx-price .n{background:linear-gradient(180deg,#0E7C86,#0A5F66);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}'
++'#fx-dl{background:linear-gradient(180deg,#FFF9EA,#FBEFD0)!important;border:2px solid '+GOLD+'!important;box-shadow:0 10px 26px rgba(168,122,31,.18)}'
++'#fx-dl .hot{display:inline-block;margin:0 0 8px;padding:4px 14px;border-radius:999px;background:#B03A2E;color:#fff;font-size:14.5px;font-weight:900;letter-spacing:.04em;animation:fxPulse 1.8s ease-in-out infinite}'
++'@keyframes fxPulse{0%,100%{box-shadow:0 0 0 0 rgba(176,58,46,.45)}60%{box-shadow:0 0 0 10px rgba(176,58,46,0)}}'
++'#fx-dl .bx{width:66px;background:linear-gradient(180deg,#0E7C86,#0A5F66)!important;border:0!important;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}'
++'#fx-dl .bx b{color:#fff!important;font-size:28px!important}#fx-dl .bx small{color:#DFF1F2!important}'
++'#fx-dl .warn{margin:10px 0 0!important;font-size:14.5px;font-weight:900;line-height:1.7;color:#8A2E24}'
++'.fx-cta{background:linear-gradient(100deg,#0A5F66,#0E7C86 45%,#12939E)!important;overflow:hidden}'
++'#fx-hero .fx-cta{font-size:21px!important;box-shadow:0 8px 0 #0A5F66,0 14px 30px rgba(14,124,134,.35)!important}'
++'#fx-top{position:fixed;left:0;right:0;top:0;z-index:55;text-align:center;padding:7px 10px;font-size:14px;font-weight:900;color:#5A3B07;background:linear-gradient(100deg,#F6E3A6,#FFF6D8 40%,#E7C66F 60%,#FBEBB8);background-size:220% 100%;animation:fxFoil 5s linear infinite;box-shadow:0 2px 10px rgba(168,122,31,.25);font-variant-numeric:tabular-nums}'
++'#fx-top b{color:#B03A2E}'
++'body.fx-hastop #body{padding-top:52px!important}body.fx-hastop #fx-prog{top:34px}'
++'#fx-gifts{position:relative;background:radial-gradient(90% 60% at 50% 0%,#FFF8E4,#fff 70%)}'
++'#fx-gifts .kick{color:#B8861B}'
++'#fx-gifts .lim{display:block;text-align:center;margin:-10px 0 16px;font-size:15.5px;font-weight:900;color:#8A2E24}'
++'.fx-gift>div{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#C9A24B,#FFF3C4,#C9A24B) border-box!important;border:2px solid transparent!important;box-shadow:0 8px 20px rgba(168,122,31,.12)}'
++'.fx-gift>div:after{content:"期限までの方だけ";position:absolute;right:10px;top:-11px;background:#B03A2E;color:#fff;font-size:12px;font-weight:900;border-radius:999px;padding:2px 10px}'
++'#fx-last{max-width:520px;margin:0 auto 18px;text-align:center;background:linear-gradient(180deg,#FFF9EA,#FBEFD0);border:2px solid '+GOLD+';border-radius:16px;padding:14px 14px 12px}'
++'#fx-last p{margin:0!important;font-size:16px;font-weight:900;line-height:1.7;color:'+INK+'}#fx-last .c{margin-top:6px!important;font-size:22px;color:#B03A2E;font-variant-numeric:tabular-nums}'
++'@media (max-width:600px){#fx-top{font-size:12.5px;padding:7px 6px}body.fx-hastop #body{padding-top:44px!important}body.fx-hastop #fx-prog{top:31px}#fx-dl .bx{width:58px}#fx-dl .bx b{font-size:24px!important}.fx-ribbon{font-size:13px;padding:5px 14px}}'
++'@media (prefers-reduced-motion:reduce){.fx-sp,.fx-ribbon,#fx-top,#fx-price,#fx-hero h1 em,#fx-dl .hot{animation:none!important}.fx-sp{display:none}}'
+;
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 document.title='本講座2期のご案内とお申込み｜金融AIカレッジ';
 
@@ -153,7 +186,7 @@ function run(tries){
   var dlBox='';
   if(DL){
     dlBox=OPEN
-      ?'<div id="fx-dl"><p class="t"><b>'+DL.txt+' 23:59</b>までのお申込みで、<br>下の<b>特典3つ</b>がつきます</p><div class="boxes" role="timer" aria-label="特典つきの期限までの残り時間"><div class="bx"><b data-u="0">0</b><small>日</small></div><div class="bx"><b data-u="1">00</b><small>時間</small></div><div class="bx"><b data-u="2">00</b><small>分</small></div><div class="bx"><b data-u="3">00</b><small>秒</small></div></div></div>'
+      ?'<div id="fx-dl"><span class="hot">'+(left()<864e5?'本日締切':'特典つきの受付は、まもなく終了')+'</span><p class="t"><b>'+DL.txt+' 23:59</b>までのお申込みで、<br>下の<b>特典3つ</b>がつきます</p><div class="boxes" role="timer" aria-label="特典つきの期限までの残り時間"><div class="bx"><b data-u="0">0</b><small>日</small></div><div class="bx"><b data-u="1">00</b><small>時間</small></div><div class="bx"><b data-u="2">00</b><small>分</small></div><div class="bx"><b data-u="3">00</b><small>秒</small></div></div><p class="warn">期限を過ぎると、特典3つはつきません。<br>定員は10名。席が埋まった時点で締め切ります。</p></div>'
       :'<div id="fx-dl"><p class="past">特典つきの期限（'+DL.txt+'）は過ぎました。<br>参加費は変わらず、このままお申込みいただけます。<br>定員（10名）になり次第、締め切ります。</p></div>';
   }
 
@@ -161,6 +194,7 @@ function run(tries){
   lp.innerHTML=''
   +'<div id="fx-hero">'
   +  '<img class="robo" src="'+IMG+'mascot_invite.webp" alt="" width="104" height="104">'
+  +  (DL?'<span class="fx-ribbon">✦ 個別にお話しした方だけのご案内 ✦</span><br>':'')
   +  '<span class="tag">金融AIカレッジ 本講座2期</span>'
   +  '<p class="date">2027年1月14日（木）開講<br class="sp"><span class="pc">・</span>毎週木曜 夜8時から・全12回</p>'
   +  '<h1>3か月後、<br><em>あなたの名前の入口</em>から<br>相談の予約が入っている。</h1>'
@@ -208,7 +242,7 @@ function run(tries){
   +  '<p class="fx-note">日程：1/14・1/21・1/28・2/4・2/11・2/18・2/25・3/4・3/11・3/18・3/25・4/1（卒業発表）。<br>祝日などで変わる回は、開講前にお知らせします。</p>'
   +'</div>'
 
-  +(OPEN?'<div class="fx-sec fx-rv" id="fx-gifts"><span class="kick">GIFT</span><h2>'+DL.txt+'までに<br class="sp">お申込みの方へ</h2>'
+  +(OPEN?'<div class="fx-sec fx-rv" id="fx-gifts"><span class="kick">LIMITED GIFT</span><h2>'+DL.txt+'までに<br class="sp">お申込みの方へ</h2><span class="lim">この3つは、'+DL.txt+' 23:59で受付を終えます</span>'
   +  '<div class="fx-gift">'
   +    '<div data-n="1"><h3>診断ページの最初の形を、こちらで作ります</h3><p>最初の形を作ってお渡しします。<br>そこから先は、作業会でご自身の言葉に仕上げます。</p></div>'
   +    '<div data-n="2"><h3>「判断基準」の聞き取り60分を追加</h3><p>個別セッションの2回とは別に、<br class="sp">もう1回お時間を取ります。<br>あなたの面談から、勧める基準と断る基準を一緒に言葉にします。</p></div>'
@@ -227,6 +261,7 @@ function run(tries){
   +'</div>'
 
   +'<div id="fx-formhead" class="fx-sec fx-rv"><span class="kick">APPLY</span><h2>お申込み</h2>'
+  +  (OPEN?'<div id="fx-last"><p>特典3つつきの受付終了まで</p><p class="c" data-c>あと0日 00:00:00</p></div>':'')
   +  '<ol class="fx-step">'
   +    '<li>お名前とメールアドレスを入れます。</li>'
   +    '<li>受講規約を確かめて「同意します」にチェックします。</li>'
@@ -290,11 +325,17 @@ function run(tries){
   /* 残り時間（毎秒）。開いたまま期限を過ぎたら1回だけ再読み込み */
   if(OPEN){
     var els=[].slice.call(document.querySelectorAll('#fx-dl [data-u]')),mini=document.getElementById('fx-mini');
+    var topb=document.createElement('div');topb.id='fx-top';document.body.appendChild(topb);document.body.classList.add('fx-hastop');
+    /* ヒーローの金の粒 */
+    if(!RM){var hero=document.getElementById('fx-hero');for(var k=0;k<16;k++){var sp=document.createElement('i');sp.className='fx-sp';sp.style.cssText='left:'+(4+Math.random()*92)+'%;top:'+(4+Math.random()*88)+'%;--s:'+(8+Math.random()*12)+'px;--d:'+(2.4+Math.random()*2.6)+'s;--w:'+(Math.random()*3)+'s';hero.appendChild(sp);}}
     var tick=function(){var ms=left();
       if(ms<0){try{if(!sessionStorage.getItem('fxR'+DL.code)){sessionStorage.setItem('fxR'+DL.code,'1');location.reload();return;}}catch(e){}}
       var p=parts(ms);var v=[String(p[0]),pad(p[1]),pad(p[2]),pad(p[3])];
       els.forEach(function(e,i){if(e.textContent!==v[i])e.textContent=v[i];});
-      if(mini)mini.textContent='特典つきの期限まで あと'+p[0]+'日 '+pad(p[1])+':'+pad(p[2])+':'+pad(p[3]);};
+      var rest=p[0]+'日 '+pad(p[1])+':'+pad(p[2])+':'+pad(p[3]);
+      if(mini)mini.textContent='特典つきの期限まで あと'+rest;
+      if(topb)topb.innerHTML='🎁 特典3つつきの受付終了まで <b>あと'+rest+'</b>';
+      [].forEach.call(document.querySelectorAll('[data-c]'),function(e){e.textContent='あと'+rest;});};
     tick();setInterval(tick,1000);
   }
 
