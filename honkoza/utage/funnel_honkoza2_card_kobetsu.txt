@@ -1,0 +1,59 @@
+<script>
+/* 正本：~/Desktop/金融AIカレッジ/集客/診断サイト/honkoza/utage/funnel_honkoza2_card_kobetsu.txt（旧 funnel_honkoza2_card_ito1212.txt）
+   UTAGE ファネル bBbIio9sVLMK 共通設定 js_body。決済ページ p/TRJHbP37CRHM。商品 nORQqd6iuKoo（498,000円カード一括の行だけ）。リンクはしない（個別に渡す）。
+   期限は ?d=MMDD（その日の23:59・日本時間）。d が無いときは 1212（伊藤由美子さま 12/9 相談・12/12（土）23:59）。
+   2026-12-19 杉本恵理子さま：本人「振込だけにして、決済のところで『カードの方はこちら』を隠すように」→ 特別ページ p/I2ppaoXDdA9E?g=e1222 から ?d=1222 でここへ。スタートは3月（相談どおり）なので開講日は書かない。
+   スタッフ追加の一文（1人11万円）は 1212 のときだけ。 */
+(function(){
+  var dm = (location.search.match(/[?&]d=(\d{4})/) || [])[1] || '1212';
+  var MM = +dm.slice(0, 2), DD = +dm.slice(2);
+  var END = Date.UTC(2026, MM - 1, DD, 14, 59, 59); /* その日の 23:59:59 日本時間 */
+  var WD = '日月火水木金土'.charAt(new Date(Date.UTC(2026, MM - 1, DD)).getUTCDay());
+  var AT = MM + '月' + DD + '日（' + WD + '）23:59';
+  var ITO = dm === '1212';
+  function run(){
+    var tbl = document.querySelector('table.payment-method');
+    if (!tbl) return; /* 決済ページだけ */
+    document.title = '本講座2期 お申込み（個別相談でお話しした方へ）｜金融AIカレッジ';
+    /* 見出し */
+    [].slice.call(document.querySelectorAll('p')).forEach(function(p){
+      if (p.innerText.indexOf('お申込み（クレジットカード払い）') > -1 && p.children.length < 3) {
+        p.innerHTML = '<span style="color:#ffffff">金融AIカレッジ 本講座2期 お申込み<br><span style="font-size:.62em">個別相談でお話しした方へ（クレジットカード払い）</span></span>';
+      }
+    });
+    var form = tbl.closest('form');
+    var sec = form; while (sec && !(sec.classList && sec.classList.contains('fn-section'))) sec = sec.parentElement;
+    /* 期限を過ぎたら、フォームごと閉じる */
+    if (Date.now() > END) {
+      if (form) form.style.display = 'none';
+      var msg = document.createElement('div');
+      msg.style.cssText = 'max-width:640px;margin:32px auto;padding:24px 20px;border:2px solid #E2D9C3;border-radius:16px;background:#FFF9EC;font-size:17px;font-weight:700;line-height:1.9;color:#1C3236;text-align:center';
+      msg.innerHTML = 'この参加費（498,000円）での受付は、<br>' + AT + 'で終了しました。<br>ご不明な点は、森川までLINEでお知らせください。';
+      (sec || document.body).insertBefore(msg, (sec || document.body).firstChild);
+      return;
+    }
+    /* フォームの上に、相談でお話しした内容の枠 */
+    var box = document.createElement('div');
+    box.id = 'fx-ito';
+    box.style.cssText = 'max-width:640px;margin:0 auto 22px;padding:18px 20px;border:2px solid #C9A24B;border-radius:16px;background:#FFF9EC;color:#1C3236;box-sizing:border-box';
+    box.innerHTML =
+      '<p style="margin:0 0 6px;font-size:15px;font-weight:900;color:#A87A1F">個別相談でお話しした、特別参加費</p>'
+      + '<p style="margin:0 0 10px;font-size:22px;font-weight:900;line-height:1.5">本講座2期（3か月）<br>498,000円（税込・カード一括）</p>'
+      + '<p style="margin:0 0 10px;font-size:16px;font-weight:700;line-height:1.8">このお値段でのお申込みは、<b style="color:#B03A2E">' + AT + '</b>までです。<br>' + (ITO ? '2027年1月14日（木）夜8時から、毎週木曜に一緒に作っていきます。' : 'スタートの時期は、相談でお話ししたとおりで大丈夫です。') + '</p>'
+      + (ITO ? '<p style="margin:0;font-size:15px;font-weight:700;line-height:1.8;color:#4A6468">スタッフの方もご一緒の場合は、1名につき11万円（10万円＋税）で承ります。その場合は、森川へLINEで一言ください。</p>' : '');
+    form.parentNode.insertBefore(box, form);
+    /* 下の注記を、この方向けにそろえる（本講座＋・キットの段落は出さない） */
+    var head = [].slice.call(document.querySelectorAll('p')).filter(function(p){ return p.innerText.indexOf('お申込みの前にご確認ください') > -1; })[0];
+    if (head) {
+      [].slice.call(head.parentElement.children).forEach(function(p){
+        var t = p.innerText;
+        if (t.indexOf('・本講座＋') === 0 || t.indexOf('・キット') === 0) p.style.display = 'none';
+        if (t.indexOf('・定員：') === 0) p.innerHTML = '・定員：10名。<br>定員に達した場合、または参加要件を満たさない場合は、お申込みを承れないことがあります。<br>その場合は全額返金いたします。';
+        if (t.indexOf('・返金（本講座・本講座＋）') === 0) p.innerHTML = p.innerHTML.replace('返金（本講座・本講座＋）', '返金');
+        if (t.indexOf('・受講には') === 0) p.innerHTML = '・受講には、パソコン、Zoomを利用できる環境、Claude（クロード）の有料プラン（Pro）のアカウントが必要です。<br>Claudeの利用料はお客様のご負担となります。';
+      });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+</script>
