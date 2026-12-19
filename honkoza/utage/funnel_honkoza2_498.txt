@@ -6,7 +6,7 @@
    ・期限は「値段が上がる期限」ではなく「特典3つがつく期限」。?d=MMDD（その日の23:59・日本時間）。d が無いときは期限・特典の欄を出さない。
      期限を過ぎても参加費は同じで、そのまま申し込める（特典がつかないだけ）。人ごとにJSを直してUTAGEに貼り直す手間をなくすため、URLで渡す。
    ・旧 ?g=（t1219 など）は d に読み替える（12/19 までの高原さん用）。
-   ・会社として申し込む方は 人数を選ぶページ p/5k3JEuPNmQXc?h=1（法人でのお申込み）へ。d はそのまま引き継ぐ。
+   ・法人の案内は入れない（12/19 森川さん「法人でやる場合は企業研修＝昼間・66万円のHPのプラン。リンクはまだ作っていないので別途」）。
    正本はこのファイル。UTAGEへは中身をそのままカスタムJS欄（3つ目）に貼って保存する。 */
 (function(){
 var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap';document.head.appendChild(l);
@@ -18,7 +18,7 @@ var HOJIN='https://utage-system.com/p/5k3JEuPNmQXc?h=1';
 var WD=['日','月','火','水','木','金','土'];
 
 /* ---- 期限（?d=MMDD または ?d=YYYYMMDD。旧 ?g= も読む） ---- */
-var OLD={'t1219':'20261219','a1212':'20261212','kw1206':'20261206'};
+var OLD={'t1219':'20261219','a1212':'20261212','kw1206':'20261206','e1222':'20261222'};/* e1222＝杉本さん（12/19 杉本さんのセッションで旧ページに足した枠） */
 var qs=location.search;
 var dq=(qs.match(/[?&]d=(\d{4}|\d{8})(?:&|$)/)||[])[1];
 var gq=(qs.match(/[?&]g=([0-9a-z]{4,6})/)||[])[1];
@@ -166,7 +166,7 @@ function run(tries){
   +    '<p class="s">参加費は、この1つだけです。<br>お支払いは銀行振込です。</p></div>'
   +  dlBox
   +  '<a class="fx-cta" href="#fx-formhead" data-go>この内容で申し込む</a>'
-  +  '<span class="fx-sub">ご入金から8日以内は、理由を問わず全額お返しします。<br>会社として申し込む方は、<a href="#fx-hojin" data-hojin-jump style="color:'+TD+';font-weight:900">こちら</a>。</span>'
+  +  '<span class="fx-sub">ご入金から8日以内は、理由を問わず全額お返しします。</span>'
   +'</div>'
 
   +'<div class="fx-sec fx-rv"><span class="kick">LETTER</span><h2>相談でお話しした、<br class="sp">あなたへ</h2>'
@@ -221,9 +221,6 @@ function run(tries){
   +    '<div><h3>所属会社の決まりが優先です</h3><p>自動化してよい範囲と、ご自身がやる範囲の線引きから作ります。<br>お客様の名前や口座の情報は、AIに入れません。</p></div>'
   +  '</div>'
   +'</div>'
-
-  +'<div class="fx-sec fx-rv"><div id="fx-hojin"><p><b style="color:'+TD+';font-size:18px">会社として、社員の方と一緒に受講したい方へ</b><br>代表の方と社員の方、または社員の方だけでも受講できます。<br>人数（1〜3名）を選べる、法人でのお申込みページをご用意しています。</p>'
-  +  '<a href="'+HOJIN+dPass+'" data-hojin>法人でのお申込みはこちら</a></div></div>'
 
   +'<div id="fx-formhead" class="fx-sec fx-rv"><span class="kick">APPLY</span><h2>お申込み</h2>'
   +  '<ol class="fx-step">'
