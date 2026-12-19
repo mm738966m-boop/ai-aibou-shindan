@@ -261,6 +261,53 @@ footer a{color:#C9CCD8}
 .total{flex-direction:column;align-items:flex-start;gap:2px}
 @media(max-width:480px){.hero-row{grid-template-columns:1fr 92px}.hero-row .masc{width:92px}}
 @media(max-width:480px){.hero-row{display:block}.hero-row .masc{display:none}}
+
+/* 2026-12-19 プラン欄：ゴージャス版（紺×金箔）＋期限つき特別価格 */
+section.lux{position:relative;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#2E3A5C 0%,#1B2238 45%,#0B1022 100%);color:#EDEFF5;border-top:1px solid rgba(241,215,154,.45);border-bottom:1px solid rgba(241,215,154,.45)}
+section.lux .wrap{position:relative;z-index:1}
+section.lux h2{color:#fff}
+section.lux h2 .g{background:var(--goldmetal);-webkit-background-clip:text;background-clip:text;color:transparent}
+section.lux .eyebrow{color:var(--gold-l)}
+section.lux .eyebrow:before{background:var(--gold-l)}
+section.lux .cap,section.lux .btn-note{color:#C9CCD8}
+section.lux .sparkle{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.6px 1.6px at 12% 18%,rgba(246,227,168,.9),transparent),radial-gradient(1.2px 1.2px at 78% 9%,rgba(246,227,168,.8),transparent),radial-gradient(1.8px 1.8px at 64% 42%,rgba(246,227,168,.7),transparent),radial-gradient(1.2px 1.2px at 22% 63%,rgba(246,227,168,.8),transparent),radial-gradient(1.6px 1.6px at 88% 72%,rgba(246,227,168,.7),transparent),radial-gradient(1.2px 1.2px at 40% 88%,rgba(246,227,168,.8),transparent),radial-gradient(1.4px 1.4px at 6% 92%,rgba(246,227,168,.6),transparent);animation:luxTw 4s ease-in-out infinite alternate}
+@keyframes luxTw{from{opacity:.45}to{opacity:1}}
+section.lux .plans{gap:22px;margin-top:6px}
+section.lux .plan{border:0;border-radius:20px;padding:24px 20px 20px}
+section.lux .plan.kit{background:linear-gradient(#FFFFFF,#FBF7EE) padding-box,var(--goldmetal) border-box;border:1.5px solid transparent;color:var(--ink)}
+section.lux .plan.kit .src{color:var(--sub)}
+section.lux .plan.rec,section.lux .plan.vip{isolation:isolate;border:0;background:linear-gradient(165deg,#26304C 0%,#1B2238 55%,#10152A 100%);box-shadow:0 22px 50px rgba(0,0,0,.45),0 0 0 1px rgba(241,215,154,.25);margin-top:10px}
+section.lux .plan.rec:before,section.lux .plan.vip:before{content:"";position:absolute;inset:-2px;border-radius:22px;padding:2px;background:conic-gradient(from var(--ang,0deg),#8A6212,#F6E3A8,#D9A441,#FFF6D6,#B8862B,#F6E3A8,#8A6212);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:-1;animation:luxSpin 6s linear infinite}
+section.lux .plan.vip:before{padding:3px;inset:-3px;border-radius:23px}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes luxSpin{to{--ang:360deg}}
+section.lux .plan.vip{background:linear-gradient(165deg,#1A1A1F 0%,#0E0E12 60%,#050507 100%)}
+section.lux .plan .nm{color:#fff}
+section.lux .plan.kit .nm{color:var(--ink)}
+section.lux .plan.rec .for,section.lux .plan.vip .for,section.lux .plan.rec li,section.lux .plan.vip li{color:#D6D9E3;border-top-color:rgba(241,215,154,.22)}
+section.lux .plan.rec li:before,section.lux .plan.vip li:before{color:var(--gold-l)}
+section.lux .plan .badge{background:var(--goldmetal);color:#1F2433;box-shadow:0 4px 14px rgba(184,134,43,.45);top:-15px}
+section.lux .plan .badge.vb{background:linear-gradient(135deg,#111 0%,#2A2A2A 100%);color:#F6E3A8;border:1px solid #D9A441}
+section.lux .plan .crown{display:inline-block;margin-right:6px;background:var(--goldmetal);-webkit-background-clip:text;background-clip:text;color:transparent}
+section.lux .plan .left{color:var(--gold-l)}
+section.lux .plan .pr{position:relative;display:inline-block;background:var(--goldmetal);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;font-size:44px;animation:luxSheen 3.2s ease-in-out infinite}
+section.lux .plan.kit .pr{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--navy);font-size:36px;animation:none}
+section.lux .plan .pr small{-webkit-text-fill-color:#C9CCD8}
+section.lux .plan.kit .pr small{-webkit-text-fill-color:var(--sub)}
+@keyframes luxSheen{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+.price .was,.price .until{display:none}
+.offer .price .was{display:flex;align-items:center;gap:8px;font-size:16px;color:#AEB3C2;font-weight:700;margin:2px 0 4px}
+.offer .price .was .wl{font-size:13px;border:1px solid rgba(174,179,194,.6);border-radius:999px;padding:1px 9px}
+.offer .price .was s{text-decoration-thickness:2px;text-decoration-color:#E0615A}
+.offer .price .until{display:inline-block;background:linear-gradient(135deg,#C0392B,#E0615A);color:#fff;font-size:14px;font-weight:900;border-radius:6px;padding:3px 10px;margin:0 0 4px;box-shadow:0 4px 12px rgba(192,57,43,.35)}
+.offer-band{position:relative;margin:4px 0 26px;padding:18px 18px 16px;border-radius:18px;text-align:center;background:linear-gradient(#1B2238,#1B2238) padding-box,var(--goldmetal) border-box;border:2px solid transparent;box-shadow:0 0 0 6px rgba(241,215,154,.08),0 14px 34px rgba(0,0,0,.35)}
+.offer-band .ob-tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--goldmetal);color:#1F2433;font-weight:900;font-size:14px;letter-spacing:.1em;border-radius:999px;padding:4px 16px;white-space:nowrap}
+.offer-band .ob-t{margin:6px 0 10px;color:#fff;font-size:17px;font-weight:700;line-height:1.6}
+.offer-band .ob-t b{color:#F6E3A8}
+.offer-band .ob-left{display:inline-block;font-weight:900;font-size:15px;color:#1F2433;background:#F6E3A8;border-radius:999px;padding:5px 16px}
+.offer-band .ob-left .js-left{font-variant-numeric:tabular-nums}
+.offer .big s{display:block;font-size:20px;color:#AEB3C2;-webkit-text-fill-color:#AEB3C2;text-decoration-color:#E0615A;text-decoration-thickness:2px;margin-bottom:2px}
+@media(prefers-reduced-motion:reduce){section.lux .sparkle,section.lux .plan .pr,section.lux .plan.rec:before,section.lux .plan.vip:before{animation:none}}
 </style>
 <!-- ===== 計測（Meta Pixel 1510200123755162）=====
      全ページ共通。head の末尾に貼る。
@@ -420,13 +467,19 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,do
 </section>
 
 <!-- 3つの形 -->
-<section class="alt" id="plans">
+<section class="lux" id="plans">
+  <div class="sparkle" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow">プラン</div>
-    <h2>合う形を、選べます。</h2>
-    <p class="cap">中心は本講座。自分で回す方にはキット、個別で見てほしい方には本講座＋。</p>
+    <h2>合う形を、<span class="g">選べます。</span></h2>
+    <p class="cap">中心は本講座。自分で回す方にはキット、個別で見てほしい方にはVIP。</p>
+    <div class="offer-band" id="offerBand" hidden>
+      <span class="ob-tag">特別価格</span>
+      <p class="ob-t"><b class="js-dl-txt"></b> 23:59までのお申込みで、<br>本講座・VIPが<b>10万円引き</b>になります</p>
+      <div class="ob-left">受付終了まで <span class="js-left">--</span></div>
+    </div>
     <div class="plans">
-      <div class="plan">
+      <div class="plan kit">
         <div class="nm">キット（設定文＋動画）</div>
         <p class="for">自分で回す人向け</p>
         <div class="pr">198,000<small>円（税込）</small></div>
@@ -437,14 +490,23 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,do
         <span class="badge">おすすめ・定員10名</span>
         <div class="nm">本講座（3か月）</div>
         <p class="for">一緒に回して、公開まで行く人向け</p>
-        <div class="pr">498,000<small>円（税込）</small></div>
+        <div class="price" data-reg="598,000" data-off="498,000">
+          <div class="was"><span class="wl">通常</span><s>598,000円</s></div>
+          <div class="until"><span class="js-dl-txt"></span> 23:59まで</div>
+          <div class="pr"><span class="js-num">598,000</span><small>円（税込）</small></div>
+        </div>
         <ul><li>キットの全部</li><li>週1作業会 ×12回（録画あり）</li><li>個別セッション ×2回</li><li>診断ページの公開まで伴走</li><li>期間中の質問</li><li>3期以降の作業会にも無料で参加</li></ul>
       </div>
-      <div class="plan">
-        <div class="nm">本講座＋（個別伴走6回）</div>
-        <p class="for">作る時間が取れない・早く公開したい人向け</p>
-        <div class="pr">898,000<small>円（税込）</small></div>
-        <ul><li>本講座の全部</li><li>本講座とは別に、個別伴走Zoom ×6回</li><li>診断ページの構築を、当社で代行</li></ul>
+      <div class="plan vip">
+        <span class="badge vb">VIP・5名限定</span>
+        <div class="nm"><span class="crown" aria-hidden="true">♛</span>VIP（個別伴走6回）</div>
+        <p class="for">作る時間が取れない・早く公開したい・本講座以外の仕事も自動化したい人向け</p>
+        <div class="price" data-reg="898,000" data-off="798,000">
+          <div class="was"><span class="wl">通常</span><s>898,000円</s></div>
+          <div class="until"><span class="js-dl-txt"></span> 23:59まで</div>
+          <div class="pr"><span class="js-num">898,000</span><small>円（税込）</small></div>
+        </div>
+        <ul><li>本講座の全部</li><li>本講座とは別に、個別伴走Zoom ×6回</li><li>診断ページの構築を、当社で代行</li><li>本講座の範囲の外の自動化も、個別伴走の時間で一緒に</li></ul>
         <p class="left">フル伴走のため5名限定（本講座の定員10名に含みます）</p>
       </div>
     </div>
@@ -458,12 +520,12 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,do
 <section class="dark">
   <div class="wrap">
     <div class="eyebrow">費用について</div>
-    <h2>2期は、今の費用のまま。<br>3期から改定します。</h2>
-    <div class="big">498,000<small>円（税込）</small></div>
-    <p class="cap">3期からは、費用を改定する予定です。</p>
+    <h2 class="js-cost-h">2期は、今の費用のまま。<br>3期から改定します。</h2>
+    <div class="big"><s class="js-was-big" hidden>598,000円</s><span class="js-big">598,000</span><small>円（税込）</small></div>
+    <p class="cap js-cost-cap">3期からは、費用を改定する予定です。</p>
     <div class="grid2" style="margin-top:18px">
-      <div class="stat"><div class="n">1日 1,364<small>円</small></div><div class="l">498,000円÷365日。2期生は3期以降の作業会にも無料で参加できるので、1年で割っています。</div></div>
-      <div class="stat"><div class="n">約 6<small>分の1</small></div><div class="l">外注の試算 約300万円と比べて。判断基準は、外注先には作れません。</div></div>
+      <div class="stat"><div class="n">1日 <span class="js-day">1,638</span><small>円</small></div><div class="l"><span class="js-day-l">598,000円</span>÷365日。2期生は3期以降の作業会にも無料で参加できるので、1年で割っています。</div></div>
+      <div class="stat"><div class="n">約 <span class="js-ratio">5</span><small>分の1</small></div><div class="l">外注の試算 約300万円と比べて。判断基準は、外注先には作れません。</div></div>
     </div>
     <h3 style="margin-top:26px;color:var(--gold-d)">2期に、あるもの。</h3>
     <div class="card" style="margin-bottom:10px"><h3>3期以降の作業会に、無料で参加し続けられる</h3><p>卒業しても「回し続ける場」がある。開催が続く限り。</p></div>
@@ -528,7 +590,7 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,do
     <details><summary>時間が取れるか、不安です。</summary><p>週1回90分の作業会と、毎日の朝5分・面談後2分。週に3時間ほどです。作業会は録画があるので、出られない週も追いつけます。</p></details>
     <details><summary>広告の出し方も教えてもらえますか。</summary><p>広告の出し方と運用は、難しさと費用の幅が大きいため、本講座では扱いません。広告費もかかりません。本講座で作るのは、既存のお客様・紹介・SNSから相談が入ってくる入口です。広告を希望される方の声が多ければ、別の機会を考えます。</p></details>
     <details><summary>AIの利用料はいくらですか。</summary><p>本講座ではClaude（クロード）を使います。無料プランから始められます。使う量が増えて上限に当たったら、有料プラン（月数千円）に切り替えてください（AIの利用料は受講者のご負担です）。</p></details>
-    <details><summary>途中で合わないと思ったら。</summary><p>本講座・本講座＋は、ご入金から8日以内なら理由を問わず全額返金します。メール1本で手続きできます。それ以降のお客様都合による返金はお受けできません。キットは、閲覧ページをお送りした後の返金はありません。</p></details>
+    <details><summary>途中で合わないと思ったら。</summary><p>本講座・VIPは、ご入金から8日以内なら理由を問わず全額返金します。メール1本で手続きできます。それ以降のお客様都合による返金はお受けできません。キットは、閲覧ページをお送りした後の返金はありません。</p></details>
     <details><summary>分割はできますか。</summary><p>銀行振込は一括です。カード払いをご希望の方には専用ページをご案内します。決済後にカード会社側で分割・リボへ変更できます（手数料はカード会社の規定によります）。</p></details>
   </div>
 </section>
@@ -563,7 +625,7 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,do
       <li><div class="c">B</div><div><h3>迷っている方</h3><p>個別相談（30分・無料・Zoom）で、自分の場合どこから始めるか、本講座が合うかを率直に確かめてください。申し込むかどうかは、そのあとで。</p></div></li>
       <li><div class="c">C</div><div><h3>質問だけしたい方</h3><p>このページが届いたLINEに、そのまま返信してください。森川が読みます。</p></div></li>
     </ul>
-    <div class="cond" style="margin-top:20px"><b>2期は、定員の10名で締め切ります。</b>埋まったら、正直に「満席」とご案内します。受講費用は2期のあいだ変わりません（特典には申し込みの期限があります）。開講は2027年1月14日（木）です。</div>
+    <div class="cond" style="margin-top:20px"><b>2期は、定員の10名で締め切ります。</b>埋まったら、正直に「満席」とご案内します。<span class="js-cond">受講費用は2期のあいだ変わりません（特典には申し込みの期限があります）。</span>開講は2027年1月14日（木）です。</div>
   </div>
 </section>
 
@@ -571,9 +633,9 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,do
   <div class="wrap">
     <div class="ctarow"><img class="masc" src="img/mascot_base.webp" alt="" width="110" height="110" loading="lazy"><div class="bub">ここまで読んでくださって、ありがとうございます。<br>あとは、一緒に回すだけです。</div></div>
     <h2>移動をやめた分だけ、会える人が増える。<br>その回し方を、3か月で、あなたの名前で。</h2>
-    <a class="btn js-apply" href="https://utage-system.com/event/oBQLPTad8XgC/register">参加審査に申し込む<small>無料・本講座 498,000円（税込）・定員10名</small></a>
+    <a class="btn js-apply" href="https://utage-system.com/event/oBQLPTad8XgC/register">参加審査に申し込む<small class="js-cta-small">無料・本講座 598,000円（税込）・定員10名</small></a>
     <a class="btn sub js-consult" href="https://utage-system.com/event/wQvZacCdkROE/register">30分の個別相談で確かめる<small>無料・Zoom</small></a>
-    <p class="btn-note">本講座・本講座＋は、ご入金から8日以内なら理由を問わず全額返金します。</p>
+    <p class="btn-note">本講座・VIPは、ご入金から8日以内なら理由を問わず全額返金します。</p>
   </div>
 </section>
 
@@ -609,6 +671,39 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,do
 </script>
 <script>
 (function(){if(!('IntersectionObserver' in window))return;var els=document.querySelectorAll('section h2,.card,.reason,.month,.stat,.plan,.bonus,.quote,.smonth,.stack li,.photo');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(el){if(el.getBoundingClientRect().top>window.innerHeight){el.classList.add('rv');io.observe(el)}})})();
+</script>
+<script>
+/* 2026-12-19 特別価格：?d=MMDD（その日23:59・日本時間）まで 本講座598,000→498,000円・VIP898,000→798,000円。期限後・dなしは元の値段 */
+(function(){
+  var d=(new URLSearchParams(location.search).get('d')||'').trim();
+  if(!/^\d{4}$/.test(d))return;
+  var mm=+d.slice(0,2),dd=+d.slice(2);if(mm<1||mm>12||dd<1||dd>31)return;
+  var now=Date.now(),y=new Date(now+9*36e5).getUTCFullYear(),best=null;
+  [y-1,y,y+1].forEach(function(yy){var t=Date.UTC(yy,mm-1,dd,23,59,59)-9*36e5;if(best===null||Math.abs(t-now)<Math.abs(best-now))best=t;});
+  var end=best;if(now>end)return;
+  var wk='日月火水木金土'[new Date(Date.UTC(new Date(end+9*36e5).getUTCFullYear(),mm-1,dd)).getUTCDay()];
+  var txt=mm+'月'+dd+'日（'+wk+'）';
+  document.body.classList.add('offer');
+  function all(sel,fn){document.querySelectorAll(sel).forEach(fn)}
+  all('.js-dl-txt',function(e){e.textContent=txt});
+  all('.price',function(p){p.querySelector('.js-num').textContent=p.getAttribute('data-off')});
+  var band=document.getElementById('offerBand');if(band)band.hidden=false;
+  var q=function(s){return document.querySelector(s)};
+  if(q('.js-cost-h'))q('.js-cost-h').innerHTML=txt+' 23:59までの、<br>特別価格です。';
+  if(q('.js-was-big'))q('.js-was-big').hidden=false;
+  if(q('.js-big'))q('.js-big').textContent='498,000';
+  if(q('.js-cost-cap'))q('.js-cost-cap').textContent='通常598,000円のところ、期限までのお申込みに限り498,000円（税込）。期限を過ぎると、通常の598,000円に戻ります。VIPも同じ期限まで、898,000円が798,000円です。';
+  if(q('.js-day'))q('.js-day').textContent='1,364';
+  if(q('.js-day-l'))q('.js-day-l').textContent='498,000円';
+  if(q('.js-ratio'))q('.js-ratio').textContent='6';
+  if(q('.js-cond'))q('.js-cond').textContent=txt+' 23:59までのお申込みは特別価格（本講座498,000円・VIP798,000円・税込）です。期限を過ぎると、通常の価格に戻ります。';
+  if(q('.js-cta-small'))q('.js-cta-small').textContent='無料・本講座 '+mm+'/'+dd+'まで498,000円（税込）・定員10名';
+  all('.js-apply',function(a){try{var u=new URL(a.href);u.searchParams.set('d',d);a.href=u.toString();}catch(e){}});
+  function pad(n){return(n<10?'0':'')+n}
+  function tick(){var l=Math.max(0,end-Date.now());var D=Math.floor(l/864e5),h=Math.floor(l%864e5/36e5),m=Math.floor(l%36e5/6e4),s2=Math.floor(l%6e4/1e3);
+    var t=(D>0?D+'日 ':'')+pad(h)+':'+pad(m)+':'+pad(s2);all('.js-left',function(e){e.textContent=t});if(l<=0)location.reload();}
+  tick();setInterval(tick,1000);
+})();
 </script>
 </body>
 </html>
