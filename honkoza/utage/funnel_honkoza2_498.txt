@@ -31,9 +31,13 @@ if(dq){
   if(mo>=1&&mo<=12&&da>=1&&da<=31){
     var end=Date.UTC(y,mo-1,da,14,59,59);/* その日の23:59:59（日本時間） */
     var wd=WD[new Date(Date.UTC(y,mo-1,da)).getUTCDay()];
-    DL={end:end,txt:mo+'月'+da+'日（'+wd+'）',code:dq};
+    DL={end:end,txt:mo+'月'+da+'日（'+wd+'）',code:dq,key:y+('0'+mo).slice(-2)+('0'+da).slice(-2)};
   }
 }
+/* カード払いの小さなリンク（決済の近くに目立たない形で）。12/19 森川さん「振込だけにして…決済のところで『カードの方はこちら』を隠すように置いておいて」（杉本さん）。
+   行き先はファネル bBbIio9sVLMK の p/TRJHbP37CRHM（498,000円カード一括・期限は ?d= で切り替え）。期限の日ごとに足す。 */
+var CARD={'20261222':'https://utage-system.com/p/TRJHbP37CRHM?d=1222'};
+var CARDURL=DL&&CARD[DL.key]?CARD[DL.key]:'';
 function left(){return DL?DL.end-Date.now():-1;}
 var OPEN=DL&&left()>=0;
 var dPass=DL?('&d='+DL.code):'';
@@ -230,6 +234,7 @@ function run(tries){
   +    '<li>お申込みから7日以内に、お振込みください。<br>ご入金を確かめたら、1月14日までの準備をお送りします。</li>'
   +  '</ol>'
   +  '<p class="fx-note">参加審査は要りません。<br>このページから、そのままお申込みください。</p>'
+  +  (CARDURL?'<p style="margin:10px 0 0;font-size:12.5px;line-height:1.6;text-align:right"><a href="'+CARDURL+'" style="color:#8A93A8;text-decoration:underline">カードの方はこちら</a></p>':'')
   +'</div>';
   sec1.parentNode.insertBefore(lp,sec1);
 
