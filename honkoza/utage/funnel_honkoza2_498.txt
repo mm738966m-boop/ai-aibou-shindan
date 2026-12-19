@@ -7,6 +7,11 @@
      期限を過ぎても参加費は同じで、そのまま申し込める（特典がつかないだけ）。人ごとにJSを直してUTAGEに貼り直す手間をなくすため、URLで渡す。
    ・旧 ?g=（t1219 など）は d に読み替える（12/19 までの高原さん用）。
    ・法人の案内は入れない（12/19 森川さん「法人でやる場合は企業研修＝昼間・66万円のHPのプラン。リンクはまだ作っていないので別途」）。
+   ★2026-12-19 夜 森川さんの決めで変更：「598,000円が3日間なら498,000円・3日後は元の値段に戻す」「本講座＋はVIPに・898,000円が3日間なら798,000円」。
+     ・?d=MMDD の期限までは 本講座498,000円（通常598,000円を打ち消し線で）。特典3つもそのまま。
+     ・期限を過ぎたとき・d が無いときは、このページでは申し込めない。案内を出して、通常の申込ページ p/4NqBcs0FdiAx（598,000円・898,000円）へ。
+     ・本講座498,000円とVIP798,000円（このページのVIP商品・銀行振込）を1枚で選べる（12/19 夜 森川さん「わざわざ分ける必要ある？1ページでいい」）。
+       &c=vip を付けると、最初からVIPが選ばれた状態で開く。
    正本はこのファイル。UTAGEへは中身をそのままカスタムJS欄（3つ目）に貼って保存する。 */
 (function(){
 var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap';document.head.appendChild(l);
@@ -37,7 +42,10 @@ if(dq){
 /* カード払いの小さなリンク（決済の近くに目立たない形で）。12/19 森川さん「振込だけにして…決済のところで『カードの方はこちら』を隠すように置いておいて」（杉本さん）。
    行き先はファネル bBbIio9sVLMK の p/TRJHbP37CRHM（498,000円カード一括・期限は ?d= で切り替え）。期限の日ごとに足す。 */
 var CARD={'20261222':'https://utage-system.com/p/TRJHbP37CRHM?d=1222'};
-var CARDURL=DL&&CARD[DL.key]?CARD[DL.key]:'';
+var VIP=/[?&]c=vip(?:&|$)/.test(qs);
+var CARDURL=DL&&CARD[DL.key]?CARD[DL.key]:'';/* カードの別ページは本講座498,000円だけ */
+var REG='https://utage-system.com/p/4NqBcs0FdiAx';/* 通常価格の申込ページ（598,000円・898,000円） */
+var P={nm:'本講座 2期（3か月・銀行振込）',vnm:'VIP 2期（3か月・個別伴走6回・銀行振込）',key:VIP?'vip798':'kojin498'};
 function left(){return DL?DL.end-Date.now():-1;}
 var OPEN=DL&&left()>=0;
 var dPass=DL?('&d='+DL.code):'';
@@ -67,6 +75,12 @@ var css=''
 +'#fx-price .n{margin:6px 0 2px;font-size:54px;line-height:1.15;font-weight:900;color:'+TD+';letter-spacing:.01em}'
 +'#fx-price .n small{font-size:19px;margin-left:4px;color:'+INK+'}'
 +'#fx-price .s{margin:0;font-size:15px;color:'+SUB+';font-weight:700;line-height:1.7}'
++'#fx-price .was{margin:8px 0 0;font-size:17px;font-weight:700;color:#8A93A8}#fx-price .was s{text-decoration-color:#C0392B;text-decoration-thickness:2px}'
++'#fx-price .pl{padding:10px 0 8px;border-top:1px dashed #E7D6AE}#fx-price .pl:first-of-type{border-top:0}#fx-price .pl .c{margin:0}#fx-price .pl.vip .c:before{content:"♛ ";color:'+GOLD+'}#fx-price .pl.vip .n{font-size:42px}'
++'.fx-vip{margin:18px 0 6px;background:linear-gradient(165deg,#26304C,#1B2238 55%,#10152A);border:1.5px solid #E8C774;border-radius:16px;padding:18px 18px 14px;color:#EDEFF5;box-shadow:0 12px 28px rgba(16,21,42,.25)}'
++'.fx-vip .h{margin:0 0 6px!important;font-weight:900;font-size:18px;color:#F6E3A8}.fx-vip ul{margin:0;padding-left:1.2em;font-size:16.5px;line-height:1.8;font-weight:700}.fx-vip .s{margin:8px 0 0!important;font-size:14.5px;line-height:1.7;color:#C9CCD8;font-weight:600}'
++'#fx-closed{max-width:500px;margin:24px auto 0;background:#fff;border:2px solid '+GOLD+';border-radius:20px;padding:20px 18px 16px;box-shadow:0 16px 34px rgba(168,122,31,.14)}'
++'#fx-closed .t{margin:0 0 10px;font-size:18px;font-weight:900;line-height:1.7;color:'+INK+'}#fx-closed p{margin:0;font-size:16px;font-weight:700;line-height:1.8;color:'+SUB+'}#fx-closed b{color:'+TD+'}'
 +'#fx-dl{max-width:500px;margin:14px auto 0;background:'+GOLDL+';border:1.5px solid '+GOLD+';border-radius:16px;padding:14px 14px 12px}'
 +'#fx-dl .t{margin:0 0 8px;font-size:16.5px;font-weight:900;line-height:1.6;color:'+INK+'}#fx-dl .t b{color:'+GOLDT+'}'
 +'#fx-dl .boxes{display:flex;justify-content:center;gap:8px}'
@@ -137,7 +151,7 @@ var css=''
 +'@media (max-width:600px){#body{padding:10px 6px 110px}#fx-hero{padding:24px 14px 28px}#fx-hero h1{font-size:27px}#fx-hero .robo{width:76px;top:52px;right:-8px}#fx-price .n{font-size:46px}#fx-lp .fx-sec{padding:40px 16px 8px}#fx-lp h2{font-size:23px}#fx-letter{padding:20px 16px 14px}.fx-two>div{padding:16px 8px;font-size:15px}.fx-two b{font-size:19px}#fx-dl .bx{width:56px}#fx-dl .bx b{font-size:23px}#fx-lp .sp{display:inline}#fx-lp .pc{display:none}#main table.payment-method tbody td:last-child{white-space:normal;width:6.4em;font-size:15.5px;line-height:1.45}}'
 +'@media (min-width:601px){#fx-stick{display:none}}'
 +'@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.fx-rv{opacity:1;transform:none}}';
-css=css/* 12/19 森川さん「もっと特別感・キラキラ感を。クロージングだから煽りも」→ 金の粒・箔の見出し・回る金の枠・特典の受付終了までの帯。598,000円・打ち消し線・「3日間だけ」は入れない（共通の1枚の決まり） */
+css=css/* 12/19 森川さん「もっと特別感・キラキラ感を。クロージングだから煽りも」→ 金の粒・箔の見出し・回る金の枠・特典の受付終了までの帯。（12/19 夜から：通常価格を打ち消し線で出す） */
 +'#fx-hero{background:radial-gradient(120% 80% at 50% 0%,#FFFFFF 0%,#F3FAFA 38%,#DDEFF0 100%)!important}'
 +'#fx-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 62%,rgba(231,207,142,.45),transparent 70%);pointer-events:none}'
 +'#fx-hero>*{position:relative}#fx-hero .robo{position:absolute}'
@@ -181,12 +195,32 @@ function run(tries){
   var paySec=document.querySelector('#main .fn-el-payment');
   if(!paySec||!paySec.querySelector('table.payment-method')){if((tries||0)<25)setTimeout(function(){run((tries||0)+1);},200);return;}
   var sec1=paySec.closest('section.fn-section');
-  var ref='kojin498'+(DL?'_d'+DL.code:'');
+  var ref=P.key+(DL?'_d'+DL.code:'');
+
+  if(!OPEN){
+    var rm=location.search.match(/[?&]ref=([^&]*)/);
+    var regUrl=REG+'?ref='+(rm?rm[1]:'kojin498_closed');
+    var cl=document.createElement('div');cl.id='fx-lp';
+    cl.innerHTML='<div id="fx-hero">'
+      +'<img class="robo" src="'+IMG+'mascot_invite.webp" alt="" width="104" height="104">'
+      +'<span class="tag">金融AIカレッジ 本講座2期</span>'
+      +'<p class="date">2027年1月14日（木）開講<br class="sp"><span class="pc">・</span>毎週木曜 夜8時から・全12回</p>'
+      +'<div id="fx-closed"><p class="t">'+(DL?'特別価格の期限（'+DL.txt+' 23:59）は、<br>過ぎました。':'このページは、個別相談でお話しした方への<br>期限つきのご案内です。')+'</p>'
+      +'<p>いまのお申込みは、通常の参加費になります。<br><b>本講座 598,000円・VIP 898,000円</b>（税込）</p></div>'
+      +'<a class="fx-cta" href="'+regUrl+'">通常のお申込みページへ</a>'
+      +'<span class="fx-sub">ご不明な点は、morikawa1223@fulfull.jp までご連絡ください。</span>'
+      +'</div>';
+    sec1.parentNode.insertBefore(cl,sec1);
+    sec1.style.display='none';
+    [].slice.call(paySec.querySelectorAll('input[type=radio]')).forEach(function(r){r.checked=false;r.disabled=true;});
+    try{if(window.fbq)fbq('trackCustom','OfferClosed',{ref:ref,page:'honkoza2_'+P.key});}catch(e){}
+    return;
+  }
 
   var dlBox='';
   if(DL){
     dlBox=OPEN
-      ?'<div id="fx-dl"><span class="hot">'+(left()<864e5?'本日締切':'特典つきの受付は、まもなく終了')+'</span><p class="t"><b>'+DL.txt+' 23:59</b>までのお申込みで、<br>下の<b>特典3つ</b>がつきます</p><div class="boxes" role="timer" aria-label="特典つきの期限までの残り時間"><div class="bx"><b data-u="0">0</b><small>日</small></div><div class="bx"><b data-u="1">00</b><small>時間</small></div><div class="bx"><b data-u="2">00</b><small>分</small></div><div class="bx"><b data-u="3">00</b><small>秒</small></div></div><p class="warn">期限を過ぎると、特典3つはつきません。<br>定員は10名。席が埋まった時点で締め切ります。</p></div>'
+      ?'<div id="fx-dl"><span class="hot">'+(left()<864e5?'本日締切':'特別価格の受付は、まもなく終了')+'</span><p class="t"><b>'+DL.txt+' 23:59</b>までのお申込みは、<br>参加費が<b>10万円引き</b>、さらに<b>特典3つ</b>がつきます</p><div class="boxes" role="timer" aria-label="特別価格の期限までの残り時間"><div class="bx"><b data-u="0">0</b><small>日</small></div><div class="bx"><b data-u="1">00</b><small>時間</small></div><div class="bx"><b data-u="2">00</b><small>分</small></div><div class="bx"><b data-u="3">00</b><small>秒</small></div></div><p class="warn">期限を過ぎると、通常の価格（本講座598,000円・VIP898,000円）に戻り、特典3つもつきません。<br>定員は10名（VIPは5名）。席が埋まった時点で締め切ります。</p></div>'
       :'<div id="fx-dl"><p class="past">特典つきの期限（'+DL.txt+'）は過ぎました。<br>参加費は変わらず、このままお申込みいただけます。<br>定員（10名）になり次第、締め切ります。</p></div>';
   }
 
@@ -199,9 +233,10 @@ function run(tries){
   +  '<p class="date">2027年1月14日（木）開講<br class="sp"><span class="pc">・</span>毎週木曜 夜8時から・全12回</p>'
   +  '<h1>3か月後、<br><em>あなたの名前の入口</em>から<br>相談の予約が入っている。</h1>'
   +  '<p class="lead">集客の入口と、面談のあとの作業。<br>自分の仕事に合わせて、AIに渡すところまで。<br>週に1回、一緒に作る3か月です。</p>'
-  +  '<div id="fx-price"><p class="k">2期の参加費</p><p class="c">本講座（3か月・全12回）</p>'
-  +    '<p class="n">498,000<small>円（税込）</small></p>'
-  +    '<p class="s">参加費は、この1つだけです。<br>お支払いは銀行振込です。</p></div>'
+  +  '<div id="fx-price"><p class="k">'+DL.txt+' 23:59までの特別価格</p>'
+  +    '<div class="pl"><p class="c">本講座（3か月・全12回）</p><p class="was">通常 <s>598,000円</s></p><p class="n">498,000<small>円（税込）</small></p></div>'
+  +    '<div class="pl vip"><p class="c">VIP（個別伴走6回つき・5名まで）</p><p class="was">通常 <s>898,000円</s></p><p class="n">798,000<small>円（税込）</small></p></div>'
+  +    '<p class="s">期限を過ぎると、通常の価格に戻ります。<br>お支払いは銀行振込です。</p></div>'
   +  dlBox
   +  '<a class="fx-cta" href="#fx-formhead" data-go>この内容で申し込む</a>'
   +  '<span class="fx-sub">ご入金から8日以内は、理由を問わず全額お返しします。</span>'
@@ -238,7 +273,8 @@ function run(tries){
   +    '<li>期間中の質問（チャット）<span>詰まったら、その場で聞けます。</span></li>'
   +    '<li>3期以降の作業会にも参加できます<span>卒業したあとも、開催が続く限り、回し続ける場があります。</span></li>'
   +  '</ul>'
-  +  '<div class="fx-facts"><div><b>1/14</b>開講（木）</div><div><b>木曜</b>夜8時〜9時半</div><div><b>10名</b>定員</div></div>'
+  +  '<div class="fx-facts"><div><b>1/14</b>開講（木）</div><div><b>木曜</b>夜8時〜9時半</div><div><b>10名</b>定員（VIPは5名）</div></div>'
+  +  '<div class="fx-vip"><p class="h">♛ VIPを選ぶと、さらに</p><ul><li>本講座とは別に、個別伴走Zoom ×6回</li><li>診断ページの構築を、当社で代行</li><li>本講座の範囲の外の自動化も、個別伴走の時間で一緒に</li></ul><p class="s">作る時間が取れない方・早く公開したい方・本講座以外の仕事も自動化したい方へ。<br>フル伴走のため5名まで（本講座の定員10名に含みます）。</p></div>'
   +  '<p class="fx-note">日程：1/14・1/21・1/28・2/4・2/11・2/18・2/25・3/4・3/11・3/18・3/25・4/1（卒業発表）。<br>祝日などで変わる回は、開講前にお知らせします。</p>'
   +'</div>'
 
@@ -248,7 +284,7 @@ function run(tries){
   +    '<div data-n="2"><h3>「判断基準」の聞き取り60分を追加</h3><p>個別セッションの2回とは別に、<br class="sp">もう1回お時間を取ります。<br>あなたの面談から、勧める基準と断る基準を一緒に言葉にします。</p></div>'
   +    '<div data-n="3"><h3>卒業後の場（月額1,980円）を3か月無料</h3><p>回し続ける仲間と、質問できる場所です。</p></div>'
   +  '</div>'
-  +  '<p class="fx-note">参加費は、期限のあとも変わりません。<br>期限のあとのお申込みには、この特典3つがつきません。</p>'
+  +  '<p class="fx-note">期限を過ぎると、参加費は通常の価格に戻り、<br>この特典3つもつきません。</p>'
   +'</div>':'')
 
   +'<div class="fx-sec fx-rv"><span class="kick">Q&amp;A</span><h2>決める前に、<br class="sp">知っておいてほしいこと</h2>'
@@ -261,7 +297,7 @@ function run(tries){
   +'</div>'
 
   +'<div id="fx-formhead" class="fx-sec fx-rv"><span class="kick">APPLY</span><h2>お申込み</h2>'
-  +  (OPEN?'<div id="fx-last"><p>特典3つつきの受付終了まで</p><p class="c" data-c>あと0日 00:00:00</p></div>':'')
+  +  (OPEN?'<div id="fx-last"><p>特別価格の受付終了まで</p><p class="c" data-c>あと0日 00:00:00</p></div>':'')
   +  '<ol class="fx-step">'
   +    '<li>お名前とメールアドレスを入れます。</li>'
   +    '<li>受講規約を確かめて「同意します」にチェックします。</li>'
@@ -269,24 +305,26 @@ function run(tries){
   +    '<li>お申込みから7日以内に、お振込みください。<br>ご入金を確かめたら、1月14日までの準備をお送りします。</li>'
   +  '</ol>'
   +  '<p class="fx-note">参加審査は要りません。<br>このページから、そのままお申込みください。</p>'
-  +  (CARDURL?'<p style="margin:10px 0 0;font-size:12.5px;line-height:1.6;text-align:right"><a href="'+CARDURL+'" style="color:#8A93A8;text-decoration:underline">カードの方はこちら</a></p>':'')
+  +  (CARDURL?'<p style="margin:10px 0 0;font-size:12.5px;line-height:1.6;text-align:right"><a href="'+CARDURL+'" style="color:#8A93A8;text-decoration:underline">本講座をカードでお支払いの方はこちら</a></p>':'')
   +'</div>';
   sec1.parentNode.insertBefore(lp,sec1);
 
   /* 商品の行：本講座だけを出して選んだ状態に。表示名から「特別参加枠」を外す（商品そのものは変えない） */
   var rows=[].slice.call(paySec.querySelectorAll('table.payment-method tbody tr'));
-  var mainRadio=null;
+  var mainRadio=null,vipRadio=null;
   rows.forEach(function(tr){
     var r=tr.querySelector('input[type=radio]');if(!r)return;
     var nm=r.getAttribute('prop-name')||'';
-    if(nm.indexOf('VIP')>-1){tr.classList.add('fx-hide');r.checked=false;r.disabled=true;}
-    else if(nm.indexOf('本講座')>-1){mainRadio=r;var lb=tr.querySelector('label');if(lb)lb.textContent='本講座 2期（3か月・銀行振込）';}
+    var isV=nm.indexOf('VIP')>-1,isH=!isV&&nm.indexOf('本講座')>-1;
+    if(isV||isH){tr.classList.remove('fx-hide');r.disabled=false;var lb=tr.querySelector('label');if(lb)lb.textContent=isV?P.vnm:P.nm;if(isV)vipRadio=r;else mainRadio=r;}
   });
-  function pick(){if(mainRadio&&!mainRadio.checked){mainRadio.click();if(!mainRadio.checked)mainRadio.checked=true;}}
-  pick();setTimeout(pick,300);setTimeout(pick,1200);
-  document.addEventListener('click',function(){setTimeout(pick,0);},true);
+  /* 最初に選んでおく行（&c=vip なら VIP）。お客さまが選び直したら、それを優先する */
+  var first=(VIP&&vipRadio)?vipRadio:mainRadio,userPicked=false,forcing=false;
+  [mainRadio,vipRadio].forEach(function(r){if(r)r.addEventListener('change',function(){if(!forcing)userPicked=true;});});
+  function force(){if(userPicked||!first||first.checked)return;forcing=true;first.click();if(!first.checked)first.checked=true;forcing=false;}
+  force();setTimeout(force,300);setTimeout(force,1200);
   var form=paySec.querySelector('form');
-  if(form)form.addEventListener('submit',function(){pick();},true);
+  if(form)form.addEventListener('submit',function(){if(!((mainRadio&&mainRadio.checked)||(vipRadio&&vipRadio.checked))){userPicked=false;force();}},true);
 
   /* 規約の欄：この申込に関係のない行（キット・VIP）を出さない */
   var ta=paySec.querySelector('textarea');
@@ -297,9 +335,9 @@ function run(tries){
     var s=t.textContent;
     if(s.indexOf('お申込みの前にご確認ください')>-1){
       t.innerHTML='<div id="fx-notes"><h3>お申込みの前にご確認ください</h3><ul>'
-        +'<li>開講日：2027年1月14日（木）。<br>提供期間は3か月です（オンライン作業会 全12回、個別セッション 2回）。</li>'
+        +'<li>開講日：2027年1月14日（木）。<br>提供期間は3か月です（オンライン作業会 全12回、個別セッション 2回。VIPは、ほかに個別伴走 6回）。</li>'
         +'<li>お支払い：お申込みのあとにご案内する口座へ、お申込みから7日以内にお振込みください。<br>振込手数料はお客様のご負担です。</li>'
-        +'<li>定員：10名です。<br>定員に達した場合、または参加要件を満たさない場合は、お申込みを承れないことがあります。<br>その場合は全額お返しします。</li>'
+        +'<li>定員：10名です（VIPは5名・本講座の定員に含みます）。<br>定員に達した場合、または参加要件を満たさない場合は、お申込みを承れないことがあります。<br>その場合は全額お返しします。</li>'
         +'<li>返金：ご入金日から8日以内は、理由を問わず全額お返しします（メールでご連絡ください）。<br>それ以降のお客様のご都合による返金はお受けできません。</li>'
         +'<li>受講には、Zoomを使える環境と、Claude（クロード）のアカウントが必要です（パソコン推奨）。<br>Claudeの利用料はお客様のご負担です。</li>'
         +'<li>成果や収入を保証するものではありません。<br>所属会社の規程が優先します。</li>'
@@ -311,7 +349,7 @@ function run(tries){
   });
 
   /* 計測（Meta Pixel が入っていれば送る） */
-  function track(name){try{if(window.fbq)fbq('trackCustom',name,{ref:ref,page:'honkoza2_498'});}catch(e){}}
+  function track(name){try{if(window.fbq)fbq('trackCustom',name,{ref:ref,page:'honkoza2_'+P.key});}catch(e){}}
   var go=function(e){e.preventDefault();track('ToApply');document.getElementById('fx-formhead').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});};
   [].slice.call(document.querySelectorAll('[data-go]')).forEach(function(a){a.addEventListener('click',go);});
   [].slice.call(document.querySelectorAll('[data-hojin-jump]')).forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();document.getElementById('fx-hojin').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});});});
@@ -333,8 +371,8 @@ function run(tries){
       var p=parts(ms);var v=[String(p[0]),pad(p[1]),pad(p[2]),pad(p[3])];
       els.forEach(function(e,i){if(e.textContent!==v[i])e.textContent=v[i];});
       var rest=p[0]+'日 '+pad(p[1])+':'+pad(p[2])+':'+pad(p[3]);
-      if(mini)mini.textContent='特典つきの期限まで あと'+rest;
-      if(topb)topb.innerHTML='🎁 特典3つつきの受付終了まで <b>あと'+rest+'</b>';
+      if(mini)mini.textContent='特別価格の期限まで あと'+rest;
+      if(topb)topb.innerHTML='🎁 特別価格の受付終了まで <b>あと'+rest+'</b>';
       [].forEach.call(document.querySelectorAll('[data-c]'),function(e){e.textContent='あと'+rest;});};
     tick();setInterval(tick,1000);
   }
