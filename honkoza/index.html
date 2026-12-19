@@ -308,6 +308,25 @@ section.lux .plan.kit .pr small{-webkit-text-fill-color:var(--sub)}
 .offer-band .ob-left .js-left{font-variant-numeric:tabular-nums}
 .offer .big s{display:block;font-size:20px;color:#AEB3C2;-webkit-text-fill-color:#AEB3C2;text-decoration-color:#E0615A;text-decoration-thickness:2px;margin-bottom:2px}
 @media(prefers-reduced-motion:reduce){section.lux .sparkle,section.lux .plan .pr,section.lux .plan.rec:before,section.lux .plan.vip:before{animation:none}}
+/* 2026-12-19 ヘッダー：プラン欄と同じゴージャス版（紺×金箔・きらめき・金の額縁） */
+.hero{background:radial-gradient(90% 60% at 85% 0%,rgba(217,164,65,.20) 0%,rgba(217,164,65,0) 60%),radial-gradient(120% 70% at 50% 0%,#2E3A5C 0%,#1B2238 45%,#0B1022 100%);padding:54px 0 56px;border-bottom:0}
+.hero:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--goldmetal);z-index:2}
+.hero .wrap{position:relative;z-index:1}
+.hero .sparkle{position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(1.6px 1.6px at 12% 18%,rgba(246,227,168,.9),transparent),radial-gradient(1.2px 1.2px at 78% 9%,rgba(246,227,168,.8),transparent),radial-gradient(1.8px 1.8px at 64% 42%,rgba(246,227,168,.7),transparent),radial-gradient(1.2px 1.2px at 22% 63%,rgba(246,227,168,.8),transparent),radial-gradient(1.6px 1.6px at 88% 72%,rgba(246,227,168,.7),transparent),radial-gradient(1.2px 1.2px at 40% 88%,rgba(246,227,168,.8),transparent),radial-gradient(1.4px 1.4px at 6% 92%,rgba(246,227,168,.6),transparent),radial-gradient(1.3px 1.3px at 52% 24%,rgba(246,227,168,.7),transparent),radial-gradient(1.5px 1.5px at 94% 38%,rgba(246,227,168,.75),transparent);animation:luxTw 4s ease-in-out infinite alternate}
+.hero .gframe{position:absolute;inset:12px;border:1px solid rgba(241,215,154,.38);border-radius:14px;pointer-events:none;z-index:0}
+.hero .gframe:before,.hero .gframe:after{content:"";position:absolute;width:26px;height:26px;border:2px solid #E8C774}
+.hero .gframe:before{top:-1px;left:-1px;border-right:0;border-bottom:0;border-top-left-radius:14px}
+.hero .gframe:after{bottom:-1px;right:-1px;border-left:0;border-top:0;border-bottom-right-radius:14px}
+.hero .tag{background:linear-gradient(#1B2238,#1B2238) padding-box,var(--goldmetal) border-box;border:1.5px solid transparent;color:#F6E3A8;letter-spacing:.08em;box-shadow:0 0 0 4px rgba(241,215,154,.08),0 8px 22px rgba(0,0,0,.35)}
+.hero .tag:before{content:"◆";margin-right:8px;font-size:11px;vertical-align:2px;background:var(--goldmetal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero h1 .g{background:var(--goldmetal);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:luxSheen 3.2s ease-in-out infinite}
+.hero h1:after{content:"";display:block;width:120px;height:2px;margin:18px 0 0;background:linear-gradient(90deg,#F6E3A8,#D9A441 50%,rgba(217,164,65,0))}
+.hero .facts li{background:rgba(255,255,255,.04);border:1px solid rgba(241,215,154,.55);color:#F4EFE3;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.hero .facts li.hot{background:linear-gradient(#1B2238,#1B2238) padding-box,var(--goldmetal) border-box;border:1.5px solid transparent;color:#F6E3A8}
+.hero .masc{box-shadow:0 0 0 2px #E8C774,0 0 0 7px rgba(241,215,154,.16),0 0 0 8px rgba(241,215,154,.5),0 16px 34px rgba(0,0,0,.45)}
+@media(max-width:480px){.hero .gframe{inset:8px}.hero{padding:48px 0 50px}.hero .tag{border-radius:16px;padding:8px 16px}.hero .tag .t2{display:block;padding-left:19px}}
+@media(prefers-reduced-motion:reduce){.hero .sparkle,.hero h1 .g{animation:none}}
 </style>
 <!-- ===== 計測（Meta Pixel 1510200123755162）=====
      全ページ共通。head の末尾に貼る。
@@ -337,8 +356,10 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,do
 <body>
 
 <header class="hero">
+  <div class="sparkle" aria-hidden="true"></div>
+  <div class="gframe" aria-hidden="true"></div>
   <div class="wrap">
-    <span class="tag">勉強会に参加された方へ　金融AIカレッジ 本講座 2期</span>
+    <span class="tag">勉強会に参加された方へ<span class="t2">　金融AIカレッジ 本講座 2期</span></span>
     <h1>3か月後、<br><span class="g">あなたの名前の入口</span>から、<br>相談の予約が入っている。</h1>
     <div class="hero-row"><p class="lead">勉強会で見た「右腕と左腕」を、自分の面談から起こして、公開するところまで。<br>週1回、全員の画面で一緒に作る3か月です。</p><img class="masc" src="img/mascot_invite.webp" alt="" width="128" height="128"></div>
     <ul class="facts">
