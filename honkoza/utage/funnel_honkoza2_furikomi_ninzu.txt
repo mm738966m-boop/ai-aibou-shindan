@@ -1,0 +1,235 @@
+<script>
+/* 正本：UTAGE ファネル WHOH5amA12Yn「AI仕事術_本講座2期_銀行振込（人数を選ぶ 1名498,000／2名608,000／3名718,000・個別案内用・リンクしない）」決済ページ zpYfFGS2iiGu の js_body
+   2026-12-11 森川さん「2人分の時の案内を…1人・2人・3人で選択ができて、利用規約にチェック、進んだ先に振込先」「今後も使えるようにしておこう」。
+   商品 fhg6ACiW1Btv（行：1名 Q54cZj1kfBDV 498,000／2名 s6CC0IO3ZMwN 608,000／3名 eosf6RWIupLs 718,000・すべて税込・銀行振込）。締め切りは入れない（個別に案内するたびに使う）。
+   ご一緒の方のお名前・メールは、このページの欄で入れてもらい、シナリオ INLSchhv2nMT に登録する（UTAGEの決済フォームに自由欄が無いため）。
+   2026-12-11 v2：森川さん「2名で参加ってなると名前も入れれるように」「受講規約・特商法が契約書代わり＝説明文を」。
+   2026-12-19 v3：?h=1 で「法人でのお申込み」（経営者が社員に受講させる・平山さん）。会社名と、受講する方全員（1〜3名）のお名前・メールを入れてもらい、
+     シナリオ INLSchhv2nMT に「【法人】会社名 / お申込み者」で登録。1名でも欄を出す（申込む人と受講する人が違うことがあるため）。
+     ?d=MMDD で「特典3つがつく期限」を出す（個人ページ funnel_honkoza2_498.txt と同じ考え。参加費は期限のあとも同じ）。h が無いときは今までどおり。 */
+(function(){
+  var HJ=/[?&]h=1(?:&|$)/.test(location.search);
+  var WD=['日','月','火','水','木','金','土'],DL=null,dq=(location.search.match(/[?&]d=(\d{4}|\d{8})(?:&|$)/)||[])[1];
+  if(dq){var y=new Date().getFullYear(),mo,da;if(dq.length===8){y=+dq.slice(0,4);mo=+dq.slice(4,6);da=+dq.slice(6,8);}else{mo=+dq.slice(0,2);da=+dq.slice(2,4);if(Date.UTC(y,mo-1,da)<Date.now()-180*864e5)y++;}
+    if(mo>=1&&mo<=12&&da>=1&&da<=31)DL={end:Date.UTC(y,mo-1,da,14,59,59),txt:mo+'月'+da+'日（'+WD[new Date(Date.UTC(y,mo-1,da)).getUTCDay()]+'）'};}
+  var OPEN=DL&&DL.end>=Date.now();
+  var T='#0E7C86', TD='#0A5F66', GOLD='#C9A24B', GOLDT='#A87A1F', INK='#1C3236', SUB='#3F5A5E', BG='#F4FAFA';
+  function run(){
+    var tbl=document.querySelector('table.payment-method');
+    if(!tbl) return;
+    document.title=HJ?'本講座2期 法人でのお申込み｜金融AIカレッジ':'本講座2期 お申込み（銀行振込）｜金融AIカレッジ';
+    var css=document.createElement('style');
+    css.textContent=''
+    +'body{background:'+BG+'!important}'
+    +'#main .fn-section:first-child{background:'+T+'!important;background-image:none!important}'
+    +'#main .fn-section:first-child p, #main .fn-section:first-child span{color:#fff!important}'
+    +'#fx-nz{max-width:640px;margin:0 auto 22px;padding:20px 20px 16px;border:2px solid '+GOLD+';border-radius:16px;background:#FFFDF6;color:'+INK+';box-sizing:border-box;font-weight:600}'
+    +'#fx-nz .k{margin:0 0 4px;font-size:15px;font-weight:800;color:'+GOLDT+'}'
+    +'#fx-nz h2{margin:0 0 12px;font-size:22px;font-weight:900;line-height:1.5;color:'+INK+'}'
+    +'#fx-nz p{margin:0 0 10px;font-size:17px;line-height:1.85}'
+    +'#fx-nz ol{margin:6px 0 4px;padding-left:1.4em;font-size:17px;line-height:1.85}'
+    +'#fx-nz ol li{margin:0 0 4px}'
+    +'#fx-nz .pr{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:17px}'
+    +'#fx-nz .pr td{padding:10px 8px;border-bottom:1.5px solid #E2D9C3;vertical-align:top}'
+    +'#fx-nz .pr td:last-child{text-align:right;white-space:nowrap;font-weight:900;color:'+TD+'}'
+    +'#fx-nz .pr small{display:block;font-size:14px;color:'+SUB+';font-weight:600}'
+    +'#main table.payment-method{width:100%;border-collapse:separate;border-spacing:0 8px}'
+    +'#main table.payment-method thead th{font-size:14.5px;color:'+SUB+';font-weight:700;border:0;padding:0 14px}'
+    +'#main table.payment-method tbody td{background:#fff;border-top:1.5px solid #D5E6E7!important;border-bottom:1.5px solid #D5E6E7!important;padding:14px;vertical-align:middle;font-size:17px;font-weight:700}'
+    +'#main table.payment-method tbody td:first-child{border-left:1.5px solid #D5E6E7!important;border-radius:12px 0 0 12px}'
+    +'#main table.payment-method tbody td:last-child{border-right:1.5px solid #D5E6E7!important;border-radius:0 12px 12px 0;text-align:right;white-space:nowrap;color:'+TD+';font-weight:900}'
+    +'#main table.payment-method tbody tr:has(input:checked) td{background:#E9F6F6;border-color:'+T+'!important}'
+    +'#main table.payment-method tbody tr:empty{display:none}'
+    +'#main form label, #main form .form-label{font-size:16.5px;font-weight:700;color:'+INK+'}'
+    +'#main form input[type=text], #main form input[type=email]{font-size:17px!important}'
+    +'#main form textarea{font-size:14.5px!important;line-height:1.75!important;color:'+INK+'!important}'
+    +'#main form button[type=submit], #main form .btn-submit{background:'+T+'!important;border-color:'+T+'!important;font-size:19px!important;font-weight:900!important;padding:14px 10px!important;border-radius:999px!important}'
+    +'#fx-gift{margin:12px 0 4px;padding:12px 14px;border-radius:12px;background:#FFF6E2;border:1.5px solid '+GOLD+'}#fx-gift p{margin:0 0 6px;font-size:16px}#fx-gift ol{margin:0;font-size:16px}'
+    +'#fx-with{display:none;margin:6px 0 16px;padding:14px 14px 6px;border-radius:12px;background:#FFF6E2;border:1.5px solid '+GOLD+';color:'+INK+'}'
+    +'#fx-with .fx-p{margin:0 0 10px}#fx-with .h{margin:0 0 6px;font-size:16.5px;font-weight:900;color:'+GOLDT+'}'
+    +'#fx-with label{display:block;margin:0 0 8px;font-size:16px;font-weight:700}'
+    +'#fx-with input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px;font-size:17px;border:1.5px solid #CFC3A6;border-radius:8px;background:#fff}'
+    +'#fx-with .rq{display:inline-block;font-size:13.5px;background:#C0392B;color:#fff;border-radius:4px;padding:0 6px;margin-left:4px}'
+    +'#fx-with .nt{margin:2px 0 8px;font-size:15px;font-weight:600;color:'+SUB+'}#fx-with .er{margin:0 0 8px;font-size:16px;font-weight:800;color:#B03A2E}'
+    +'#fx-kiyaku{margin:4px 0 10px;padding:12px 14px;border-radius:12px;background:#E9F6F6;border:1.5px solid #BFDDDF;font-size:15.5px;font-weight:600;line-height:1.85;color:'+INK+'}#fx-kiyaku b{color:'+TD+'}'
+    +'#fx-notes{max-width:640px;margin:18px auto 0;padding:16px 18px;border-radius:14px;background:#fff;border:1.5px solid #D5E6E7;color:'+INK+';font-size:15px;font-weight:600;line-height:1.85;box-sizing:border-box}'
+    +'#fx-notes b{display:block;margin:0 0 6px;font-size:16px;color:'+TD+'}'
+    +'#fx-notes p{margin:0 0 8px}'
+    +'@media (max-width:600px){#fx-nz{padding:16px 14px 12px}#fx-nz h2{font-size:20px}#main table.payment-method tbody td{padding:12px 10px;font-size:16px}#main table.payment-method tbody td:last-child{white-space:normal;width:6.4em;font-size:15.5px;line-height:1.45}}';
+    document.head.appendChild(css);
+
+    /* いちばん上の見出し */
+    [].slice.call(document.querySelectorAll('#main .fn-section:first-child p')).forEach(function(p){
+      if(p.innerText.indexOf('お申込み')>-1 && p.children.length<3){
+        p.innerHTML=HJ?'<span style="color:#fff">金融AIカレッジ 本講座2期<br><span style="font-size:.62em">法人でのお申込み（社員の方の受講・銀行振込）</span></span>'
+          :'<span style="color:#fff">金融AIカレッジ 本講座2期 お申込み<br><span style="font-size:.62em">個別相談でお話しした方へ（銀行振込）</span></span>';
+      }
+    });
+
+    var form=tbl.closest('form');
+    /* フォームの上の案内 */
+    var box=document.createElement('div');
+    box.id='fx-nz';
+    box.innerHTML=''
+      +'<p class="k">個別相談でお話しした内容でのお申込み</p>'
+      +'<h2>本講座2期（3か月）<br>受講する人数を選んでください</h2>'
+      +'<table class="pr">'
+      +'<tr><td>1名で受講</td><td>498,000円</td></tr>'
+      +'<tr><td>2名で受講<small>ご一緒の方1名分 11万円（10万円＋税）を加えた金額</small></td><td>608,000円</td></tr>'
+      +'<tr><td>3名で受講<small>ご一緒の方2名分 22万円（20万円＋税）を加えた金額</small></td><td>718,000円</td></tr>'
+      +'</table>'
+      +'<p style="font-size:15px;color:'+SUB+'">金額はすべて税込、銀行振込でのお支払いです。</p>'
+      +'<p style="margin-top:4px;font-weight:800">お申込みの流れ</p>'
+      +'<ol>'
+      +'<li>下の「商品」で、人数を選びます。<br>2名・3名のときは、ご一緒に受講される方のお名前とメールアドレスも入れます。</li>'
+      +'<li>お名前とメールアドレスを入れて、受講規約を確かめて「同意します」にチェックします。</li>'
+      +'<li>「注文を確定する」を押すと、次の画面とメールに<b>振込先</b>が出ます。</li>'
+      +'<li>お申込みから7日以内に、お振込みください。</li>'
+      +'</ol>'
+      +'<p style="margin:8px 0 0">開講は2027年1月14日（木）夜8時。<br>毎週木曜に一緒に作っていきます。</p>';
+    if(HJ){
+      box.innerHTML=''
+        +'<p class="k">法人でのお申込み</p>'
+        +'<h2>本講座2期（3か月）<br>会社として受講する人数を選んでください</h2>'
+        +'<p>代表の方と社員の方、または社員の方だけでも受講できます。</p>'
+        +'<table class="pr">'
+        +'<tr><td>1名で受講</td><td>498,000円</td></tr>'
+        +'<tr><td>2名で受講<small>2人目の方の分 11万円（10万円＋税）を加えた金額</small></td><td>608,000円</td></tr>'
+        +'<tr><td>3名で受講<small>2人目・3人目の方の分 22万円（20万円＋税）を加えた金額</small></td><td>718,000円</td></tr>'
+        +'</table>'
+        +'<p style="font-size:15px;color:'+SUB+'">金額はすべて税込、銀行振込でのお支払いです。</p>'
+        +(OPEN?'<div id="fx-gift"><p><b style="color:'+GOLDT+'">'+DL.txt+' 23:59までのお申込みで、特典3つがつきます</b></p><ol><li>診断ページの最初の形を、こちらで作ります</li><li>「判断基準」の聞き取り60分を追加</li><li>卒業後の場（月額1,980円）を3か月無料</li></ol><p style="margin:6px 0 0;font-size:14.5px;color:'+SUB+'">参加費は、期限のあとも変わりません。</p></div>':'')
+        +'<p style="margin-top:10px;font-weight:800">お申込みの流れ</p>'
+        +'<ol>'
+        +'<li>下の「商品」で、受講する人数を選びます。</li>'
+        +'<li>お名前とメールアドレスには、<b>お申込みのご担当者</b>（代表の方など）を入れます。</li>'
+        +'<li>人数の下に出る欄に、<b>会社名</b>と、<b>受講する方全員</b>のお名前とメールアドレスを入れます。<br>ご担当者ご自身も受講する場合は、そこにもお名前を入れてください。</li>'
+        +'<li>受講規約を確かめて「同意します」にチェックし、「注文を確定する」を押すと、次の画面とメールに<b>振込先</b>が出ます。</li>'
+        +'<li>お申込みから7日以内に、会社の口座からお振込みいただけます。</li>'
+        +'</ol>'
+        +'<p style="margin:8px 0 0">開講は2027年1月14日（木）夜8時。<br>毎週木曜に一緒に作っていきます。</p>';
+    }
+    form.parentNode.insertBefore(box, form);
+
+    /* 2名・3名を選んだとき：ご一緒に受講する方のお名前・メールの欄（人数の表のすぐ下）
+       送り先＝シナリオ INLSchhv2nMT「本講座2期_ご一緒に受講する方」の登録フォーム（name・mail・building＝お申込み者）。配信なし。
+       「注文を確定する」を押したとき、先にこの欄の分を登録してから、いつもどおり申込みを送る。 */
+    var COUNT={'s6CC0IO3ZMwN':1,'eosf6RWIupLs':2};
+    var w=document.createElement('div');
+    w.id='fx-with';
+    tbl.parentNode.insertBefore(w, tbl.nextSibling);
+    var slots=[];
+    if(HJ){
+      COUNT={'Q54cZj1kfBDV':1,'s6CC0IO3ZMwN':2,'eosf6RWIupLs':3};
+      var cp=document.createElement('div');
+      cp.className='fx-c';
+      cp.innerHTML='<p class="h">会社名</p><label>会社名（屋号） <span class="rq">必須</span><input type="text" class="fx-cn" autocomplete="organization" placeholder="例）株式会社〇〇"></label>';
+      w.appendChild(cp);
+      [].slice.call(tbl.querySelectorAll('input[name="payment-method"]')).forEach(function(r){ var lb=r.parentNode.querySelector('label'); var k=COUNT[r.value]; if(lb&&k) lb.textContent='本講座2期・'+k+'名で受講（銀行振込）'; });
+    }
+    for(var i=1;i<=(HJ?3:2);i++){
+      var d=document.createElement('div');
+      d.className='fx-p';
+      d.innerHTML='<p class="h">'+(HJ?'受講する方（'+i+'人目）':'ご一緒に受講される方'+(i===1?'（1人目）':'（2人目）'))+'</p>'
+        +'<label>お名前 <span class="rq">必須</span><input type="text" class="fx-pn" autocomplete="off" placeholder="例）山田 花子"></label>'
+        +'<label>メールアドレス <span class="rq">必須</span><input type="email" class="fx-pm" autocomplete="off" placeholder="例）hanako@example.com"></label>';
+      w.appendChild(d); slots.push(d);
+    }
+    var note=document.createElement('p');
+    note.className='nt';
+    note.textContent=HJ?'開講のご案内やZoomの入口は、受講する方それぞれに直接お送りします。会社名あての請求書・領収書が必要な場合は、お申込みのあとメールでお知らせください。':'開講のご案内やZoomの入口は、この方にも直接お送りします。';
+    w.appendChild(note);
+    var err=document.createElement('p');
+    err.className='er'; w.appendChild(err);
+    function cnt(){
+      var c=form.querySelector('input[name="payment-method"]:checked');
+      return (c && COUNT[c.value]) || (HJ?1:0);
+    }
+    function upd(){
+      var n=cnt();
+      w.style.display=n?'block':'none';
+      slots.forEach(function(d,i){
+        d.style.display=(i<n)?'block':'none';
+        [].slice.call(d.querySelectorAll('input')).forEach(function(inp){ inp.required=(i<n); });
+      });
+      err.textContent='';
+    }
+    /* UTAGEは行を押したときに選択をJSで切り替えるため change が来ないことがある＝押したあとと、0.4秒ごとに見直す */
+    var last=null;
+    function chk(){ var c=form.querySelector('input[name="payment-method"]:checked'); var v=c?c.value:''; if(v!==last){ last=v; upd(); } }
+    document.addEventListener('click', function(){ setTimeout(chk,0); setTimeout(chk,150); }, true);
+    document.addEventListener('change', function(){ setTimeout(chk,0); }, true);
+    setInterval(chk, 400);
+    chk();
+
+    var sent=false;
+    form.addEventListener('submit', function(ev){
+      var n=cnt();
+      if(!n || sent) return;
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      var list=[], bad='';
+      for(var i=0;i<n;i++){
+        var nm=slots[i].querySelector('.fx-pn').value.trim();
+        var ml=slots[i].querySelector('.fx-pm').value.trim();
+        if(!nm || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ml)) bad=HJ?'受講する方のお名前とメールアドレスを入れてください。':'ご一緒に受講される方のお名前とメールアドレスを入れてください。';
+        list.push({n:nm,m:ml});
+      }
+      var co=HJ?((w.querySelector('.fx-cn')||{}).value||'').trim():'';
+      if(HJ && !co) bad='会社名を入れてください。';
+      if(bad){ err.textContent=bad; w.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+      var an=(form.querySelector('[name="name"]')||{}).value||'';
+      var am=(form.querySelector('[name="mail"]')||{}).value||'';
+      var btn=form.querySelector('button[type="submit"], input[type="submit"]');
+      if(btn) btn.disabled=true;
+      Promise.all(list.map(function(p){
+        var fd=new FormData();
+        fd.append('name', p.n);
+        fd.append('mail', p.m);
+        fd.append('building', HJ?('【法人】'+co+' / 申込み '+an+' / '+am+'（'+n+'名で受講）'):(an+' / '+am+'（'+(n+1)+'名で申込み）'));
+        return fetch('/r/INLSchhv2nMT/store',{method:'POST',body:fd,credentials:'omit'}).catch(function(){});
+      })).then(function(){
+        sent=true;
+        if(btn) btn.disabled=false;
+        if(form.requestSubmit){ btn ? form.requestSubmit(btn) : form.requestSubmit(); } else { form.submit(); }
+      });
+    }, true);
+
+    /* 規約の欄：この申込に関係のない行（キット・VIP）を出さない */
+    var ta=form.querySelector('textarea');
+    if(ta){
+      ta.value=ta.value
+        .replace('・返金（本講座・VIPコース）：','・返金：')
+        .replace(/\n・キット（198,000円）は[\s\S]*$/,'');
+    }
+    /* 規約＝この講座の契約の中身、という説明を規約の欄の上に */
+    if(ta){
+      var ex=document.createElement('div');
+      ex.id='fx-kiyaku';
+      ex.innerHTML='<b>受講規約と特定商取引法に基づく表記は、この講座の契約の内容です。</b><br>'
+        +'お申込みの前に、下の欄と、欄の中のリンク先をお読みください。<br>'
+        +'お申込みのあと、受付メールで<b>規約の控え</b>（リンクと制定日、主な内容）をお送りします。<br>契約は、その受付メールをお送りした時点で成立します。';
+      var blk=ta.closest('.form-group')||ta.parentNode;
+      blk.parentNode.insertBefore(ex, blk);
+    }
+
+    /* コピー元（勉強会参加者の枠）の注記は出さない：本講座＋・キット・VIPの話が入っているため */
+    [].slice.call(document.querySelectorAll('#main .fn-el-text')).forEach(function(e){ e.style.display='none'; });
+    [].slice.call(document.querySelectorAll('#main .fn-el-payment p, #main .fn-el-payment div')).forEach(function(e){
+      if(e.children.length<6 && e.innerText.indexOf('お支払いは銀行振込です')>-1 && !e.querySelector('form') && !e.closest('form')) e.style.display='none';
+    });
+
+    /* フォームの下の注記 */
+    var notes=document.createElement('div');
+    notes.id='fx-notes';
+    notes.innerHTML='<b>お申込みの前にご確認ください</b>'
+      +'<p>・開講日：2027年1月14日（木）。<br>提供期間は3か月（オンライン作業会 全12回、個別面談 2回）。</p>'
+      +'<p>・定員：10名。<br>定員に達した場合、または参加要件を満たさない場合は、お申込みを承れないことがあります。<br>その場合は全額返金いたします。</p>'
+      +'<p>・返金：ご入金日から8日以内は、理由を問わず全額返金いたします（メールでご連絡ください）。<br>それ以降のお客様のご都合による返金はお受けできません。</p>'
+      +'<p>・受講には、パソコン、Zoomを利用できる環境、Claude（クロード）の有料プラン（Pro）のアカウントが必要です。<br>Claudeの利用料はお客様のご負担となります（'+(HJ?'受講する方それぞれにアカウントが必要です':'ご一緒に受講される方も同じです')+'）。</p>'
+      +'<p>・振込手数料はお客様のご負担です。<br>'+(HJ?'会社名義でのお振込みで大丈夫です。<br>':'振込名義がお申込みのお名前と異なる場合は、メールでお知らせください。')+'</p>'
+      +'<p>・お問い合わせ：morikawa1223@fulfull.jp</p>';
+    form.parentNode.insertBefore(notes, form.nextSibling);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+</script>

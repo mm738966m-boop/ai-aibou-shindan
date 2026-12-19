@@ -1,0 +1,315 @@
+<script>
+/* 本講座2期 お申込みページ（個人）＝1枚で完結する版（2026-12-19 v1・白×ティール×金）。
+   ファネル 2P6prfv3LOq0 決済ページ（p/I2ppaoXDdA9E）。ページ設定 > bodyタグの最後に挿入するJavaScript。
+   2026-12-19 森川さん「59万8000円の説明しづらい2ページ（案内ページ＋特別参加枠）を1個に」「3日間のオファーも、598,000→498,000（1期と同じ）じゃなく作り直す」。
+   ・参加費は 498,000円（税込）の1つだけ。598,000円・打ち消し線・VIPの行は出さない（VIPの商品は残したまま、画面で隠すだけ）。
+   ・期限は「値段が上がる期限」ではなく「特典3つがつく期限」。?d=MMDD（その日の23:59・日本時間）。d が無いときは期限・特典の欄を出さない。
+     期限を過ぎても参加費は同じで、そのまま申し込める（特典がつかないだけ）。人ごとにJSを直してUTAGEに貼り直す手間をなくすため、URLで渡す。
+   ・旧 ?g=（t1219 など）は d に読み替える（12/19 までの高原さん用）。
+   ・会社として申し込む方は 人数を選ぶページ p/5k3JEuPNmQXc?h=1（法人でのお申込み）へ。d はそのまま引き継ぐ。
+   正本はこのファイル。UTAGEへは中身をそのままカスタムJS欄（3つ目）に貼って保存する。 */
+(function(){
+var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap';document.head.appendChild(l);
+var T='#0E7C86',TD='#0A5F66',TL='#E9F6F6',GOLD='#C9A24B',GOLDT='#A87A1F',GOLDL='#FBF4E3',INK='#1C3236',SUB='#4A6468',BG='#F4FAFA';
+var MARU='"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif';
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var IMG='https://go.fulfull.jp/ai-aibou-shindan/honkoza/img/';
+var HOJIN='https://utage-system.com/p/5k3JEuPNmQXc?h=1';
+var WD=['日','月','火','水','木','金','土'];
+
+/* ---- 期限（?d=MMDD または ?d=YYYYMMDD。旧 ?g= も読む） ---- */
+var OLD={'t1219':'20261219','a1212':'20261212','kw1206':'20261206'};
+var qs=location.search;
+var dq=(qs.match(/[?&]d=(\d{4}|\d{8})(?:&|$)/)||[])[1];
+var gq=(qs.match(/[?&]g=([0-9a-z]{4,6})/)||[])[1];
+if(!dq&&gq&&OLD[gq])dq=OLD[gq];
+var DL=null;
+if(dq){
+  var now=new Date(),y=now.getFullYear(),mo,da;
+  if(dq.length===8){y=+dq.slice(0,4);mo=+dq.slice(4,6);da=+dq.slice(6,8);}
+  else{mo=+dq.slice(0,2);da=+dq.slice(2,4);if(Date.UTC(y,mo-1,da)<Date.now()-180*864e5)y++;}
+  if(mo>=1&&mo<=12&&da>=1&&da<=31){
+    var end=Date.UTC(y,mo-1,da,14,59,59);/* その日の23:59:59（日本時間） */
+    var wd=WD[new Date(Date.UTC(y,mo-1,da)).getUTCDay()];
+    DL={end:end,txt:mo+'月'+da+'日（'+wd+'）',code:dq};
+  }
+}
+function left(){return DL?DL.end-Date.now():-1;}
+var OPEN=DL&&left()>=0;
+var dPass=DL?('&d='+DL.code):'';
+
+var css=''
++'html{color-scheme:only light}'
++'html,body,#body{background:'+BG+'!important;background-image:none!important}'
++'#body,#body p,#body span,#body label,#body td,#body th,#body input,#body textarea,#body button,#body li,#body a{font-family:'+MARU+'!important}'
++'#body{color:'+INK+';padding:20px 10px 40px}'
++'#main{max-width:720px!important;margin:0 auto!important;background:#fff!important;border-radius:22px;overflow:hidden;border:1px solid #D5E4E6;box-shadow:0 14px 40px rgba(14,124,134,.10)!important}'
++'#main > section.fn-section:first-child{display:none!important}'
++'#fx-prog{position:fixed;left:0;top:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;z-index:60;background:linear-gradient(90deg,'+T+','+GOLD+')}'
++'#fx-lp{color:'+INK+';font-size:18px;font-weight:500;line-height:1.9}'
++'#fx-lp p{margin:0 0 1em}#fx-lp .nw,#main .nw{white-space:nowrap}#fx-lp .sp{display:none}'
++'#fx-lp p,#fx-lp li,#fx-lp li span,#fx-lp h3,#fx-notes li{text-wrap:pretty;word-break:auto-phrase}#fx-lp h1,#fx-lp h2{word-break:auto-phrase}'
+/* ヒーロー */
++'#fx-hero{position:relative;background:linear-gradient(165deg,#F2FAFA 0%,#E3F2F3 60%,#D7ECEE 100%);text-align:center;padding:30px 20px 34px;overflow:hidden;border-bottom:1px solid #D5E4E6}'
++'#fx-hero .tag{display:inline-block;background:'+T+';color:#fff;font-weight:900;font-size:15px;border-radius:999px;padding:5px 18px;letter-spacing:.04em}'
++'#fx-hero .date{margin:12px 0 0;font-size:16px;font-weight:700;color:'+TD+'}'
++'#fx-hero h1{margin:18px 0 6px;font-size:33px;line-height:1.5;font-weight:900;color:'+INK+'}'
++'#fx-hero h1 em{font-style:normal;color:'+T+';background:linear-gradient(transparent 62%,#F6E3A6 62%)}'
++'#fx-hero .lead{margin:0 auto 4px;max-width:520px;font-size:17px;line-height:1.85;color:'+SUB+';font-weight:700}'
++'#fx-hero .robo{position:absolute;right:-6px;top:58px;width:104px;height:auto;opacity:.95}'
++'#fx-price{position:relative;max-width:500px;margin:24px auto 0;background:#fff;border:2px solid '+GOLD+';border-radius:20px;padding:20px 18px 16px;box-shadow:0 16px 34px rgba(168,122,31,.14)}'
++'#fx-price .k{margin:0;font-size:15px;font-weight:900;color:'+GOLDT+';letter-spacing:.06em}'
++'#fx-price .c{margin:4px 0 0;font-size:17px;font-weight:900;color:'+INK+'}'
++'#fx-price .n{margin:6px 0 2px;font-size:54px;line-height:1.15;font-weight:900;color:'+TD+';letter-spacing:.01em}'
++'#fx-price .n small{font-size:19px;margin-left:4px;color:'+INK+'}'
++'#fx-price .s{margin:0;font-size:15px;color:'+SUB+';font-weight:700;line-height:1.7}'
++'#fx-dl{max-width:500px;margin:14px auto 0;background:'+GOLDL+';border:1.5px solid '+GOLD+';border-radius:16px;padding:14px 14px 12px}'
++'#fx-dl .t{margin:0 0 8px;font-size:16.5px;font-weight:900;line-height:1.6;color:'+INK+'}#fx-dl .t b{color:'+GOLDT+'}'
++'#fx-dl .boxes{display:flex;justify-content:center;gap:8px}'
++'#fx-dl .bx{width:62px;background:#fff;border:1px solid #E7D6AE;border-radius:10px;padding:6px 0 4px}'
++'#fx-dl .bx b{display:block;font-size:26px;line-height:1.2;color:'+TD+';font-variant-numeric:tabular-nums}'
++'#fx-dl .bx small{font-size:12.5px;color:'+SUB+';font-weight:700}'
++'#fx-dl .past{margin:0;font-size:16px;font-weight:700;line-height:1.75;color:'+INK+'}'
++'.fx-cta{display:block;max-width:460px;margin:20px auto 0;background:'+T+';color:#fff!important;text-decoration:none!important;font-size:20px;font-weight:900;border-radius:999px;padding:17px 10px;box-shadow:0 8px 0 '+TD+',0 14px 24px rgba(14,124,134,.25);position:relative;overflow:hidden}'
++'.fx-cta:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:fxShine 3.6s ease-in-out infinite}'
++'@keyframes fxShine{0%,60%{left:-60%}100%{left:130%}}'
++'.fx-cta:active{transform:translateY(4px);box-shadow:0 4px 0 '+TD+'}'
++'.fx-sub{display:block;margin:14px 0 0;font-size:14.5px;color:'+SUB+';font-weight:700;line-height:1.7}'
+/* セクション */
++'#fx-lp .fx-sec{padding:46px 22px 10px}'
++'#fx-lp .kick{display:block;text-align:center;font-size:14px;font-weight:900;letter-spacing:.2em;color:'+GOLDT+';margin-bottom:6px}'
++'#fx-lp h2{text-align:center;margin:0 0 22px;font-size:27px;line-height:1.5;font-weight:900;color:'+INK+'}'
++'#fx-lp h2 em{font-style:normal;color:'+T+'}'
++'#fx-letter{background:#FFFDF6;border:1px solid #EFE3C4;border-radius:18px;padding:24px 22px 18px}'
++'#fx-letter .who{text-align:right;font-weight:900;margin:6px 0 0}#fx-letter .who small{display:block;font-size:13.5px;color:'+SUB+';font-weight:700}'
++'.fx-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}'
++'.fx-two>div{background:'+TL+';border-radius:16px;padding:18px 14px;text-align:center;font-size:16px;line-height:1.7;font-weight:700}'
++'.fx-two b{display:block;font-size:22px;color:'+TD+';margin:2px 0 6px}.fx-two .no{display:block;font-size:13px;font-weight:900;color:'+GOLDT+';letter-spacing:.14em}'
++'.fx-img{display:block;width:100%;max-width:460px;height:auto;margin:20px auto 6px;border-radius:16px;border:1px solid #EAE3D3}'
++'.fx-ai{text-align:center;font-size:18px;font-weight:900;line-height:1.8;color:'+INK+';margin:14px 0 4px}'
++'.fx-month{border:1.5px solid #D5E4E6;border-radius:16px;margin:0 0 12px;overflow:hidden}'
++'.fx-month .hd{background:'+T+';color:#fff;padding:10px 16px;font-size:17px;font-weight:900}.fx-month .hd span{font-size:14px;margin-right:8px;opacity:.85}'
++'.fx-month ul{margin:0;padding:12px 16px 8px 34px;font-size:16.5px;line-height:1.85}.fx-month li{margin:0 0 4px}'
++'.fx-list{list-style:none;margin:0;padding:0}'
++'.fx-list li{position:relative;padding:12px 0 12px 38px;border-bottom:1px dashed #D5E4E6;font-weight:900;font-size:17.5px;line-height:1.6}'
++'.fx-list li:before{content:"";position:absolute;left:4px;top:15px;width:22px;height:22px;border-radius:50%;background:'+T+' url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M6 12.5l4 4 8-9%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/16px no-repeat}'
++'.fx-list li span{display:block;font-weight:600;font-size:15.5px;color:'+SUB+';line-height:1.75}'
++'.fx-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 6px}'
++'.fx-facts>div{background:'+GOLDL+';border-radius:12px;padding:10px 4px;text-align:center;font-size:13.5px;font-weight:700;color:'+SUB+';line-height:1.5}.fx-facts b{display:block;font-size:19px;color:'+INK+'}'
++'.fx-gift{display:grid;gap:10px;margin:0 0 8px}'
++'.fx-gift>div{position:relative;background:#fff;border:2px solid '+GOLD+';border-radius:16px;padding:16px 16px 12px 62px}'
++'.fx-gift>div:before{content:attr(data-n);position:absolute;left:14px;top:16px;width:36px;height:36px;border-radius:50%;background:'+GOLD+';color:#fff;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center}'
++'.fx-gift h3,.fx-qa h3{margin:0 0 4px;font-size:17.5px;line-height:1.55;font-weight:900;color:'+INK+'}.fx-gift p,.fx-qa p{margin:0!important;font-size:15.5px;line-height:1.8;color:'+SUB+';font-weight:600}'
++'.fx-qa{display:grid;gap:10px}.fx-qa>div{background:'+TL+';border-radius:14px;padding:14px 16px}'
++'.fx-note{font-size:15px!important;color:'+SUB+';font-weight:600;line-height:1.8;margin:10px 0 0!important}'
++'#fx-hojin{background:#fff;border:2px dashed '+T+';border-radius:18px;padding:18px 18px 16px;text-align:center}'
++'#fx-hojin p{font-size:16.5px;line-height:1.8;margin:0 0 10px}'
++'#fx-hojin a{display:inline-block;background:#fff;color:'+TD+'!important;border:2px solid '+T+';border-radius:999px;padding:10px 22px;font-weight:900;font-size:17px;text-decoration:none!important}'
++'#fx-formhead .fx-step{list-style:none;counter-reset:s;margin:0 0 6px;padding:0}'
++'#fx-formhead .fx-step li{counter-increment:s;position:relative;padding:8px 0 8px 40px;font-size:16.5px;line-height:1.7;font-weight:700}'
++'#fx-formhead .fx-step li:before{content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:'+T+';color:#fff;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center}'
++'#fx-formhead .fx-step li b{color:'+TD+'}'
+/* フォーム */
++'#main .fn-el-payment{padding-top:6px}'
++'#main form label,#main form .form-label{font-size:16.5px;font-weight:700;color:'+INK+'}'
++'#main input.form-control{font-size:17px!important;border:1.5px solid #CFE0E2!important;border-radius:10px!important;padding:12px!important;height:auto!important}'
++'#main input.form-control:focus{border-color:'+T+'!important;box-shadow:0 0 0 4px rgba(14,124,134,.15)!important}'
++'#main textarea.form-control{font-size:14.5px!important;line-height:1.7;background:#F8FBFB}'
++'#main table.payment-method{width:100%;border-collapse:separate;border-spacing:0 8px}'
++'#main table.payment-method thead th{font-size:14px;color:'+SUB+';font-weight:700;border:0;padding:0 14px}'
++'#main table.payment-method tbody td{background:'+TL+';border-top:1.5px solid '+T+'!important;border-bottom:1.5px solid '+T+'!important;padding:14px;vertical-align:middle;font-size:17px;font-weight:900}'
++'#main table.payment-method tbody td:first-child{border-left:1.5px solid '+T+'!important;border-radius:12px 0 0 12px}'
++'#main table.payment-method tbody td:last-child{border-right:1.5px solid '+T+'!important;border-radius:0 12px 12px 0;text-align:right;white-space:nowrap;color:'+TD+'}'
++'#main table.payment-method tbody tr:empty,#main table.payment-method tr.fx-hide{display:none!important}'
++'#main .form-check-input{accent-color:'+T+';width:20px;height:20px;margin-top:4px}'
++'#main .form-check-label{font-weight:700;font-size:16.5px;line-height:1.6;padding-left:8px;cursor:pointer}'
++'#main .btn-amazing,#main .fn-el-payment button[type=submit]{background:'+T+'!important;border:0!important;color:#fff!important;font-size:20px!important;font-weight:900!important;border-radius:999px!important;padding:16px 10px!important;width:100%;max-width:460px;box-shadow:0 6px 0 '+TD+'!important}'
++'#fx-notes{margin:18px 0 0;padding:16px 18px;border-radius:14px;background:#F8FBFB;border:1.5px solid #D5E4E6;font-size:15px;line-height:1.85}'
++'#fx-notes h3{margin:0 0 6px;font-size:16px;color:'+TD+'}#fx-notes ul{margin:0;padding-left:1.2em}#fx-notes li{margin:0 0 6px}'
++'#fx-stick{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid #D5E4E6;transform:translateY(110%);transition:transform .35s}'
++'#fx-stick.on{transform:none}#fx-stick .fx-cta{margin:0 auto;padding:13px 10px;font-size:18px}#fx-stick .mini{display:block;text-align:center;font-size:13px;font-weight:900;color:'+GOLDT+';margin-bottom:6px}'
++'.fx-rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1)}.fx-rv.on{opacity:1;transform:none}'
++'#main .fn-el-footer a{color:#5A6070!important}'
++'@media (max-width:600px){#body{padding:10px 6px 110px}#fx-hero{padding:24px 14px 28px}#fx-hero h1{font-size:27px}#fx-hero .robo{width:76px;top:52px;right:-8px}#fx-price .n{font-size:46px}#fx-lp .fx-sec{padding:40px 16px 8px}#fx-lp h2{font-size:23px}#fx-letter{padding:20px 16px 14px}.fx-two>div{padding:16px 8px;font-size:15px}.fx-two b{font-size:19px}#fx-dl .bx{width:56px}#fx-dl .bx b{font-size:23px}#fx-lp .sp{display:inline}#fx-lp .pc{display:none}#main table.payment-method tbody td:last-child{white-space:normal;width:6.4em;font-size:15.5px;line-height:1.45}}'
++'@media (min-width:601px){#fx-stick{display:none}}'
++'@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.fx-rv{opacity:1;transform:none}}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+document.title='本講座2期のご案内とお申込み｜金融AIカレッジ';
+
+function pad(n){return (n<10?'0':'')+n;}
+function parts(ms){var s=Math.max(0,Math.floor(ms/1000));return [Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];}
+
+function run(tries){
+  if(document.getElementById('fx-lp'))return;
+  var paySec=document.querySelector('#main .fn-el-payment');
+  if(!paySec||!paySec.querySelector('table.payment-method')){if((tries||0)<25)setTimeout(function(){run((tries||0)+1);},200);return;}
+  var sec1=paySec.closest('section.fn-section');
+  var ref='kojin498'+(DL?'_d'+DL.code:'');
+
+  var dlBox='';
+  if(DL){
+    dlBox=OPEN
+      ?'<div id="fx-dl"><p class="t"><b>'+DL.txt+' 23:59</b>までのお申込みで、<br>下の<b>特典3つ</b>がつきます</p><div class="boxes" role="timer" aria-label="特典つきの期限までの残り時間"><div class="bx"><b data-u="0">0</b><small>日</small></div><div class="bx"><b data-u="1">00</b><small>時間</small></div><div class="bx"><b data-u="2">00</b><small>分</small></div><div class="bx"><b data-u="3">00</b><small>秒</small></div></div></div>'
+      :'<div id="fx-dl"><p class="past">特典つきの期限（'+DL.txt+'）は過ぎました。<br>参加費は変わらず、このままお申込みいただけます。<br>定員（10名）になり次第、締め切ります。</p></div>';
+  }
+
+  var lp=document.createElement('div');lp.id='fx-lp';
+  lp.innerHTML=''
+  +'<div id="fx-hero">'
+  +  '<img class="robo" src="'+IMG+'mascot_invite.webp" alt="" width="104" height="104">'
+  +  '<span class="tag">金融AIカレッジ 本講座2期</span>'
+  +  '<p class="date">2027年1月14日（木）開講<br class="sp"><span class="pc">・</span>毎週木曜 夜8時から・全12回</p>'
+  +  '<h1>3か月後、<br><em>あなたの名前の入口</em>から<br>相談の予約が入っている。</h1>'
+  +  '<p class="lead">集客の入口と、面談のあとの作業。<br>自分の仕事に合わせて、AIに渡すところまで。<br>週に1回、一緒に作る3か月です。</p>'
+  +  '<div id="fx-price"><p class="k">2期の参加費</p><p class="c">本講座（3か月・全12回）</p>'
+  +    '<p class="n">498,000<small>円（税込）</small></p>'
+  +    '<p class="s">参加費は、この1つだけです。<br>お支払いは銀行振込です。</p></div>'
+  +  dlBox
+  +  '<a class="fx-cta" href="#fx-formhead" data-go>この内容で申し込む</a>'
+  +  '<span class="fx-sub">ご入金から8日以内は、理由を問わず全額お返しします。<br>会社として申し込む方は、<a href="#fx-hojin" data-hojin-jump style="color:'+TD+';font-weight:900">こちら</a>。</span>'
+  +'</div>'
+
+  +'<div class="fx-sec fx-rv"><span class="kick">LETTER</span><h2>相談でお話しした、<br class="sp">あなたへ</h2>'
+  +  '<div id="fx-letter">'
+  +    '<p>相談では、お時間をいただき、ありがとうございました。<br>お仕事のことも、これからやりたいことも、そのまま話してくださって、うれしかったです。</p>'
+  +    '<p>相談で一緒に見たのは、完成した形でした。<br>本講座でやるのは、それを「あなたの仕事」から作ることです。<br>何を勧めて、何を断るか。<br>その基準は、あなたの面談の中にしかありません。</p>'
+  +    '<p>ひとりで進めると、忙しい人ほど「今度やろう」が続きます。<br>だから、毎週木曜の夜に、全員の画面を見ながら一緒に作ります。</p>'
+  +    '<p>1月14日の夜、画面の向こうでお会いできるのを楽しみにしています。</p>'
+  +    '<p class="who">森川 満章<small>金融AIカレッジ 講師・fulfull株式会社 代表</small></p>'
+  +  '</div></div>'
+
+  +'<div class="fx-sec fx-rv"><span class="kick">GOAL</span><h2>卒業のときに、<br class="sp">そろっているもの</h2>'
+  +  '<div class="fx-two"><div><span class="no">01</span><b>右腕と左腕</b>朝5分と<br>面談後2分の型が<br>毎日回っている</div><div><span class="no">02</span><b>自分の入口</b>自分の名前の<br>診断ページが<br>公開されている</div></div>'
+  +  '<img class="fx-img" src="'+IMG+'arms.jpg" alt="右腕（集客）＝発信→1分診断→LINE→予約が入る。左腕（面談・提案）＝面談メモ→提案の骨子→フォロー文→次回予約。お客様と話す・決めるのは、あなた。" loading="lazy">'
+  +  '<p class="fx-ai">調べる・書く・整える・送るは、AI。<br>話す・決めるは、あなた。</p>'
+  +'</div>'
+
+  +'<div class="fx-sec fx-rv"><span class="kick">3 MONTHS</span><h2>1か月に1本ずつ、<br class="sp">作ります</h2>'
+  +  '<div class="fx-month"><div class="hd"><span>1か月目</span>右腕。入口を自分の名前で持つ</div><ul><li>強みと客層の分析（選ばれる理由を自分の言葉で）</li><li>発信の型（ネタ10本と下書き・週1で回る形）</li><li>診断ページ（質問と結果文を作って公開まで）</li><li>LINEの自動応答（あいことば→特典→予約の案内）</li></ul></div>'
+  +  '<div class="fx-month"><div class="hd"><span>2か月目</span>左腕。面談の前後を2分に</div><ul><li>面談メモから提案の骨子を作る型</li><li>フォロー文と次回予約の型（その日のうちに送れる形）</li><li>自分の判断基準集（勧める・断る・言わない）</li></ul></div>'
+  +  '<div class="fx-month"><div class="hd"><span>3か月目</span>回す。公開する</div><ul><li>毎日の回し方を決める（朝5分・面談後2分・週1回）</li><li>広告に頼らない入口（既存のお客様・紹介・SNS）</li><li>卒業発表（自分の右腕と左腕を画面で見せる）</li></ul></div>'
+  +  '<p class="fx-note">広告（Meta広告・Google広告など）の出し方と運用は、本講座では扱いません。</p>'
+  +'</div>'
+
+  +'<div class="fx-sec fx-rv"><span class="kick">INCLUDED</span><h2>参加費に<br class="sp">含まれるもの</h2>'
+  +  '<ul class="fx-list">'
+  +    '<li>週1回の作業会 ×12回<span>Zoom・90分。講義は最初の15分で、残りは自分の画面で作ります。録画があるので、出られない週も追いつけます。</span></li>'
+  +    '<li>個別セッション（60分）×2回<span>はじめと2か月目の終わりに。あなたの面談から、勧める基準・断る基準を言葉にします。</span></li>'
+  +    '<li>右腕5本・左腕3本の設定文と、お悩み別の索引<span>「なんだか響いていない」から、直し方へすぐ飛べます。</span></li>'
+  +    '<li>自分の診断ページを、公開まで伴走<span>公開したあとは、診断→LINE→予約までが自動で回る入口になります。</span></li>'
+  +    '<li>期間中の質問（チャット）<span>詰まったら、その場で聞けます。</span></li>'
+  +    '<li>3期以降の作業会にも参加できます<span>卒業したあとも、開催が続く限り、回し続ける場があります。</span></li>'
+  +  '</ul>'
+  +  '<div class="fx-facts"><div><b>1/14</b>開講（木）</div><div><b>木曜</b>夜8時〜9時半</div><div><b>10名</b>定員</div></div>'
+  +  '<p class="fx-note">日程：1/14・1/21・1/28・2/4・2/11・2/18・2/25・3/4・3/11・3/18・3/25・4/1（卒業発表）。<br>祝日などで変わる回は、開講前にお知らせします。</p>'
+  +'</div>'
+
+  +(OPEN?'<div class="fx-sec fx-rv" id="fx-gifts"><span class="kick">GIFT</span><h2>'+DL.txt+'までに<br class="sp">お申込みの方へ</h2>'
+  +  '<div class="fx-gift">'
+  +    '<div data-n="1"><h3>診断ページの最初の形を、こちらで作ります</h3><p>最初の形を作ってお渡しします。<br>そこから先は、作業会でご自身の言葉に仕上げます。</p></div>'
+  +    '<div data-n="2"><h3>「判断基準」の聞き取り60分を追加</h3><p>個別セッションの2回とは別に、<br class="sp">もう1回お時間を取ります。<br>あなたの面談から、勧める基準と断る基準を一緒に言葉にします。</p></div>'
+  +    '<div data-n="3"><h3>卒業後の場（月額1,980円）を3か月無料</h3><p>回し続ける仲間と、質問できる場所です。</p></div>'
+  +  '</div>'
+  +  '<p class="fx-note">参加費は、期限のあとも変わりません。<br>期限のあとのお申込みには、この特典3つがつきません。</p>'
+  +'</div>':'')
+
+  +'<div class="fx-sec fx-rv"><span class="kick">Q&amp;A</span><h2>決める前に、<br class="sp">知っておいてほしいこと</h2>'
+  +  '<div class="fx-qa">'
+  +    '<div><h3>ご入金から8日以内は、全額お返しします</h3><p>理由は問いません。<br>メール1本で手続きできます。</p></div>'
+  +    '<div><h3>時間は、週に3時間ほどです</h3><p>作業会の90分と、毎日の朝5分・面談後2分。<br>出られない週は、録画で追いつけます。</p></div>'
+  +    '<div><h3>パソコンが得意でなくても大丈夫です</h3><p>最初の設定は、作業会でみんなの画面を見ながら進めます。<br>経験が長い方ほど、AIに渡せる材料が多くなります。</p></div>'
+  +    '<div><h3>所属会社の決まりが優先です</h3><p>自動化してよい範囲と、ご自身がやる範囲の線引きから作ります。<br>お客様の名前や口座の情報は、AIに入れません。</p></div>'
+  +  '</div>'
+  +'</div>'
+
+  +'<div class="fx-sec fx-rv"><div id="fx-hojin"><p><b style="color:'+TD+';font-size:18px">会社として、社員の方と一緒に受講したい方へ</b><br>代表の方と社員の方、または社員の方だけでも受講できます。<br>人数（1〜3名）を選べる、法人でのお申込みページをご用意しています。</p>'
+  +  '<a href="'+HOJIN+dPass+'" data-hojin>法人でのお申込みはこちら</a></div></div>'
+
+  +'<div id="fx-formhead" class="fx-sec fx-rv"><span class="kick">APPLY</span><h2>お申込み</h2>'
+  +  '<ol class="fx-step">'
+  +    '<li>お名前とメールアドレスを入れます。</li>'
+  +    '<li>受講規約を確かめて「同意します」にチェックします。</li>'
+  +    '<li>「注文を確定する」を押すと、次の画面とメールに<b>振込先</b>が出ます。</li>'
+  +    '<li>お申込みから7日以内に、お振込みください。<br>ご入金を確かめたら、1月14日までの準備をお送りします。</li>'
+  +  '</ol>'
+  +  '<p class="fx-note">参加審査は要りません。<br>このページから、そのままお申込みください。</p>'
+  +'</div>';
+  sec1.parentNode.insertBefore(lp,sec1);
+
+  /* 商品の行：本講座だけを出して選んだ状態に。表示名から「特別参加枠」を外す（商品そのものは変えない） */
+  var rows=[].slice.call(paySec.querySelectorAll('table.payment-method tbody tr'));
+  var mainRadio=null;
+  rows.forEach(function(tr){
+    var r=tr.querySelector('input[type=radio]');if(!r)return;
+    var nm=r.getAttribute('prop-name')||'';
+    if(nm.indexOf('VIP')>-1){tr.classList.add('fx-hide');r.checked=false;r.disabled=true;}
+    else if(nm.indexOf('本講座')>-1){mainRadio=r;var lb=tr.querySelector('label');if(lb)lb.textContent='本講座 2期（3か月・銀行振込）';}
+  });
+  function pick(){if(mainRadio&&!mainRadio.checked){mainRadio.click();if(!mainRadio.checked)mainRadio.checked=true;}}
+  pick();setTimeout(pick,300);setTimeout(pick,1200);
+  document.addEventListener('click',function(){setTimeout(pick,0);},true);
+  var form=paySec.querySelector('form');
+  if(form)form.addEventListener('submit',function(){pick();},true);
+
+  /* 規約の欄：この申込に関係のない行（キット・VIP）を出さない */
+  var ta=paySec.querySelector('textarea');
+  if(ta&&ta.value){ta.value=ta.value.replace('・返金（本講座・VIPコース）：','・返金：').replace(/\n・キット（198,000円）は[\s\S]*$/,'');}
+
+  /* 元のお知らせ文を置き換え */
+  [].slice.call(document.querySelectorAll('#main .fn-el-text')).forEach(function(t){
+    var s=t.textContent;
+    if(s.indexOf('お申込みの前にご確認ください')>-1){
+      t.innerHTML='<div id="fx-notes"><h3>お申込みの前にご確認ください</h3><ul>'
+        +'<li>開講日：2027年1月14日（木）。<br>提供期間は3か月です（オンライン作業会 全12回、個別セッション 2回）。</li>'
+        +'<li>お支払い：お申込みのあとにご案内する口座へ、お申込みから7日以内にお振込みください。<br>振込手数料はお客様のご負担です。</li>'
+        +'<li>定員：10名です。<br>定員に達した場合、または参加要件を満たさない場合は、お申込みを承れないことがあります。<br>その場合は全額お返しします。</li>'
+        +'<li>返金：ご入金日から8日以内は、理由を問わず全額お返しします（メールでご連絡ください）。<br>それ以降のお客様のご都合による返金はお受けできません。</li>'
+        +'<li>受講には、Zoomを使える環境と、Claude（クロード）のアカウントが必要です（パソコン推奨）。<br>Claudeの利用料はお客様のご負担です。</li>'
+        +'<li>成果や収入を保証するものではありません。<br>所属会社の規程が優先します。</li>'
+        +'<li>お問い合わせ：morikawa1223@fulfull.jp（fulfull株式会社）</li>'
+        +'</ul></div>';
+      return;
+    }
+    if(s.indexOf('お支払いは銀行振込です')>-1||s.indexOf('特別参加')>-1||s.indexOf('VIP')>-1)t.style.display='none';
+  });
+
+  /* 計測（Meta Pixel が入っていれば送る） */
+  function track(name){try{if(window.fbq)fbq('trackCustom',name,{ref:ref,page:'honkoza2_498'});}catch(e){}}
+  var go=function(e){e.preventDefault();track('ToApply');document.getElementById('fx-formhead').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});};
+  [].slice.call(document.querySelectorAll('[data-go]')).forEach(function(a){a.addEventListener('click',go);});
+  [].slice.call(document.querySelectorAll('[data-hojin-jump]')).forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();document.getElementById('fx-hojin').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});});});
+  [].slice.call(document.querySelectorAll('[data-hojin]')).forEach(function(a){a.addEventListener('click',function(){track('ToHojin');});});
+
+  /* 下に固定のボタン（スマホ） */
+  var sk=document.createElement('div');sk.id='fx-stick';
+  sk.innerHTML=(OPEN?'<span class="mini" id="fx-mini"></span>':'')+'<a class="fx-cta" href="#fx-formhead">この内容で申し込む</a>';
+  document.body.appendChild(sk);sk.querySelector('a').addEventListener('click',go);
+
+  /* 残り時間（毎秒）。開いたまま期限を過ぎたら1回だけ再読み込み */
+  if(OPEN){
+    var els=[].slice.call(document.querySelectorAll('#fx-dl [data-u]')),mini=document.getElementById('fx-mini');
+    var tick=function(){var ms=left();
+      if(ms<0){try{if(!sessionStorage.getItem('fxR'+DL.code)){sessionStorage.setItem('fxR'+DL.code,'1');location.reload();return;}}catch(e){}}
+      var p=parts(ms);var v=[String(p[0]),pad(p[1]),pad(p[2]),pad(p[3])];
+      els.forEach(function(e,i){if(e.textContent!==v[i])e.textContent=v[i];});
+      if(mini)mini.textContent='特典つきの期限まで あと'+p[0]+'日 '+pad(p[1])+':'+pad(p[2])+':'+pad(p[3]);};
+    tick();setInterval(tick,1000);
+  }
+
+  /* 上の進みバー */
+  var pg=document.createElement('div');pg.id='fx-prog';document.body.appendChild(pg);
+  window.addEventListener('scroll',function(){var h=document.documentElement;var r=h.scrollTop/((h.scrollHeight-h.clientHeight)||1);pg.style.transform='scaleX('+Math.min(1,Math.max(0,r))+')';},{passive:true});
+
+  /* 出てくる動き・下の固定ボタン */
+  var rv=[].slice.call(document.querySelectorAll('.fx-rv'));
+  var formSec=document.getElementById('fx-formhead'),heroCta=document.querySelector('#fx-hero .fx-cta');
+  if('IntersectionObserver' in window&&!RM){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target);}});},{threshold:.1});
+    rv.forEach(function(el){io.observe(el);});
+  }else rv.forEach(function(el){el.classList.add('on');});
+  var chk=function(){var f=formSec.getBoundingClientRect().top;var hb=heroCta.getBoundingClientRect();var hv=hb.top<window.innerHeight&&hb.bottom>0;sk.classList.toggle('on',!hv&&f>window.innerHeight*.6);};
+  window.addEventListener('scroll',chk,{passive:true});chk();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run(0);});else run(0);
+})();
+</script>

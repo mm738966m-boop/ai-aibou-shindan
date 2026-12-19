@@ -1,0 +1,32 @@
+<script>
+/* 追記：ファネル WHOH5amA12Yn の銀振サンクス（e3koPT9LLpQS・公開 p/a71rkFeIuppr）に、振込先をその場で出す。2026-12-11 森川さん「進んだ先に振込先が出てくればいい」。
+   振込先は UTAGE /payment/setting と同じ。変えたらここも直す。 */
+(function(){
+  function run(){
+    if(document.getElementById('fx-bank')) return;
+    var all=[].slice.call(document.querySelectorAll('#main p, #main h1, #main h2, #main div'));
+    var anchor=all.filter(function(e){ return e.children.length<4 && e.innerText && e.innerText.indexOf('お振込先の口座情報をお送りしました')>-1; })[0]
+      || all.filter(function(e){ return e.children.length<4 && e.innerText && e.innerText.indexOf('お振込み先のご案内をお送りしました')>-1; })[0];
+    var el=anchor; while(el && !(el.classList && el.classList.contains('element'))) el=el.parentElement;
+    var target=el||anchor;
+    var box=document.createElement('div');
+    box.id='fx-bank';
+    box.style.cssText='max-width:560px;margin:18px auto 22px;padding:18px 18px 14px;border:2px solid #C9A24B;border-radius:16px;background:#FFFDF6;color:#1C3236;box-sizing:border-box;text-align:left';
+    var row=function(k,v){ return '<tr><td style="padding:8px 6px;border-bottom:1.5px solid #E2D9C3;font-size:15.5px;font-weight:700;color:#3F5A5E;white-space:nowrap;vertical-align:top">'+k+'</td><td style="padding:8px 6px;border-bottom:1.5px solid #E2D9C3;font-size:18px;font-weight:800">'+v+'</td></tr>'; };
+    box.innerHTML='<p style="margin:0 0 8px;font-size:20px;font-weight:900;color:#0A5F66;text-align:center">お振込先</p>'
+      +'<table style="width:100%;border-collapse:collapse">'
+      +row('銀行','芝信用金庫（金融機関コード 1319）')
+      +row('支店','あざみ野支店（支店番号 068）')
+      +row('種別','普通')
+      +row('口座番号','0030035')
+      +row('名義','フルフル（カ）')
+      +'</table>'
+      +'<p style="margin:12px 0 4px;font-size:16.5px;font-weight:700;line-height:1.8">お申込みから<b style="color:#B03A2E">7日以内</b>に、お選びいただいた人数の金額をお振込みください（振込手数料はお客様のご負担です）。</p>'
+      +'<p style="margin:0 0 4px;font-size:16px;font-weight:700;line-height:1.8">2名・3名でお申込みの方：ご一緒に受講される方にも、ご入金の確認後に開講のご案内をお送りします。</p>'
+      +'<p style="margin:0;font-size:15px;font-weight:600;line-height:1.8;color:#3F5A5E">同じ内容を、ご入力のメールアドレスにもお送りしています。</p>';
+    if(target && target.parentNode) target.parentNode.insertBefore(box, target);
+    else { var m=document.querySelector('#main'); if(m) m.insertBefore(box, m.children[1]||null); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+</script>
