@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex,nofollow">
-<title>AI仕事術勉強会（動画・約40分）｜金融AIカレッジ</title>
-<meta property="og:title" content="AI仕事術勉強会（動画・約40分）">
+<title>AI仕事術勉強会（動画・約43分）｜金融AIカレッジ</title>
+<meta property="og:title" content="AI仕事術勉強会（動画・約43分）">
 <meta property="og:description" content="金融AIカレッジのLINEから届いた、勉強会動画のページです。">
 <meta property="og:image" content="https://mm738966m-boop.github.io/ai-aibou-shindan/seminar/og_v5.png">
-<meta name="build" content="douga-miru-v1">
+<meta name="build" content="douga-miru-v2">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,6 +44,7 @@ h1{font-size:25px;line-height:1.45;margin:10px 0 4px;font-weight:900;color:var(-
 .player{position:relative;margin:14px 0 10px;border-radius:16px;overflow:hidden;background:#0d1222;box-shadow:0 10px 28px rgba(31,36,51,.18);aspect-ratio:16/9}
 .player video{width:100%;height:100%;display:block;background:#000}
 .soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;text-align:center;padding:20px;background:linear-gradient(160deg,#0E7C86,#0b4f57)}
+.soon[hidden]{display:none}
 .soon img{width:96px;height:auto}
 .soon b{font-family:"Zen Maru Gothic",sans-serif;font-size:21px}
 .soon span{font-size:15px;opacity:.9}
@@ -68,7 +69,7 @@ footer{text-align:center;color:var(--ink2);font-size:13px;padding:20px 0 30px}
 <body>
 <header>
  <div class="wrap">
-  <span class="tag">動画・約40分</span>
+  <span class="tag">動画・約43分</span>
   <h1>おじいちゃんでもできる<br>保険営業のAI完全自動化</h1>
   <p class="sub">AI仕事術勉強会｜金融AIカレッジ</p>
  </div>
@@ -80,22 +81,24 @@ footer{text-align:center;color:var(--ink2);font-size:13px;padding:20px 0 30px}
   <div class="soon" id="soon" hidden><img src="../../img/mascot_point.webp" alt=""><b>動画は、ただいま準備中です</b><span>できあがったら、ここで見られます</span></div>
  </div>
 
- <div class="orton"><img src="../../img/mascot_base.webp" alt=""><p>オートンです🤖<br>音が出るので、<br>イヤホンがあると安心です。<br>最後まで見ると、<br>次の一歩のご案内が出てきます✨</p></div>
+ <div class="orton"><img src="../../img/mascot_base.webp" alt=""><p>オートンです🤖<br>音が出るので、<br>イヤホンがあると安心です。<br>動画の後半で、<br>次の一歩のご案内が出てきます✨</p></div>
 
- <div class="chap"><b>この動画で見られること</b>
+ <div class="chap"><b>この動画の道のり（7つ）</b>
   <ol>
-   <li>3年後、あなたはどちら側にいるか</li>
-   <li>3年で540時間が戻る話</li>
-   <li>左腕のAI：お客様ごとの「お金の地図」</li>
-   <li>右腕のAI：SNS投稿と、予約の入口</li>
-   <li>最初にAIに任せる1つの見つけ方</li>
+   <li>3年後、どちら側？</li>
+   <li>森川の歩み</li>
+   <li>ワーク：540時間</li>
+   <li>左腕：お金の地図</li>
+   <li>右腕：集客</li>
+   <li>実演と始め方</li>
+   <li>30分の個別相談</li>
   </ol>
  </div>
 
  <div class="next" id="next">
   <h2>あなたの場合は、<br>どこから任せるのがいい？</h2>
   <p>個別相談（30分・オンライン）で、<br>最初にAIに任せる1つを、<br>一緒に見つけましょう。</p>
-  <a class="btn" id="book" href="https://utage-system.com/event/wQvZacCdkROE/register?ref=douga">個別相談の日を選ぶ<small>無料・30分・オンライン</small></a>
+  <a class="btn" id="book" href="https://utage-system.com/event/wQvZacCdkROE/register?ref=douga">個別相談の日を選ぶ<small>30分・オンライン（Zoom）</small></a>
  </div>
 
  <p class="fine">動画は、過去に開いた勉強会の録画を、見やすく編集したものです。参加者のお名前は伏せています。お話しする内容は、ご自身が所属する会社の規程が優先されます。成果を保証するものではありません。</p>
@@ -108,9 +111,9 @@ footer{text-align:center;color:var(--ink2);font-size:13px;padding:20px 0 30px}
    VIDEO：動画のURL（R2に置いたmp4）。空のあいだは「準備中」を出す。
    POSTER：表紙の画像。
    SHOW_NEXT_BEFORE_END：最後の何秒前から、個別相談のボタンを出すか（動画の最後の案内の場面に合わせる）。 */
-var VIDEO = '';
-var POSTER = '';
-var SHOW_NEXT_BEFORE_END = 150;
+var VIDEO = 'https://pub-d553df8483944c0199fefacd9cb23d9c.r2.dev/benkyokai/zenpen_v4_720p.mp4';   // R2 kinyu-ai-douga（12/25・仮の住所 r2.dev。広告の前に自分のドメインへ）
+var POSTER = 'poster_v1.jpg';
+var SHOW_NEXT_BEFORE_END = 270;   // 38:00 から出る（12/25 本人「38分頃がいい」）。動画は2549.6秒。第7章の頭は177
 
 (function(){
   var v = document.getElementById('v'), next = document.getElementById('next');
