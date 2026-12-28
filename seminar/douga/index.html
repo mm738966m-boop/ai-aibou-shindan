@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>おじいちゃんでもできる、保険営業のAI完全自動化｜AI仕事術勉強会（動画・約40分・無料）</title>
+<title>おじいちゃんでもできる、保険営業のAI完全自動化｜AI仕事術勉強会（動画・約43分・無料）</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="移動ゼロ。集客も、提案も、フォローも、AIの右腕と左腕が回す。パソコンが苦手でも組み立てられる仕組みを、約40分の動画で、実際に動かして見せます。見る日時はLINEで選べます。無料。">
+<meta name="description" content="移動ゼロ。集客も、提案も、フォローも、AIの右腕と左腕が回す。パソコンが苦手でも組み立てられる仕組みを、約43分の動画で、実際に動かして見せます。見る日時はLINEで選べます。無料。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="おじいちゃんでもできる、保険営業のAI完全自動化。">
-<meta property="og:description" content="動画・約40分・無料。見る日時はLINEで選べます。集客も提案もフォローも、AIの右腕と左腕が回す勉強会。">
+<meta property="og:description" content="動画・約43分・無料。見る日時はLINEで選べます。集客も提案もフォローも、AIの右腕と左腕が回す勉強会。">
 <meta property="og:url" content="https://mm738966m-boop.github.io/ai-aibou-shindan/seminar/douga/">
 <meta property="og:image" content="https://mm738966m-boop.github.io/ai-aibou-shindan/seminar/og_v5.png">
 <meta property="og:site_name" content="金融AIカレッジ">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="build" content="douga-v1">
+<meta name="build" content="douga-v2">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -495,6 +495,48 @@ summary:before{background:var(--deep)}summary:after{border-color:var(--deep)}det
 @media (max-width:640px){.v4{grid-template-columns:1fr;gap:18px}.v4st{grid-template-columns:1fr;gap:8px}.v4st li{display:flex;align-items:center;gap:10px}.v4st li b{flex:none;margin:0}}
 @media (prefers-reduced-motion:reduce){.v4c.rv,.v4s.rv{transform:none}.wk-go .v4c.rv .lb{opacity:1;transform:none;transition:none}}
 </style>
+
+<style>/* 2026-12-28 動きを足す（頭に動画の動く見本・7つの道のりが流れる・金色のきらめき・写真がゆっくり寄る・ボタンの合図）。外すときは、この style と下の「動きを足す」の script を消し、頭の写真を hero.jpg に戻す */
+.mv-card{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;border:3px solid transparent;background:linear-gradient(#F6FAF8,#F6FAF8) padding-box,var(--goldmetal) border-box;box-shadow:0 22px 50px rgba(0,0,0,.45);transform:rotate(-1deg);animation:mvIn .8s cubic-bezier(.2,1.4,.4,1) .15s both}
+.mv-card video{width:100%;height:100%;object-fit:cover;display:block}
+.mv-tag{position:absolute;left:10px;top:10px;background:rgba(27,34,56,.88);color:#fff;font-size:13.5px;font-weight:900;border-radius:999px;padding:5px 13px 5px 11px;display:inline-flex;align-items:center;gap:7px;letter-spacing:.04em;line-height:1.5}
+.mv-tag i{font-style:normal;color:var(--goldl);font-size:12px;animation:mvBeat 1.3s ease-in-out infinite}
+.mv-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(27,34,56,.18)}
+.mv-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--goldfill),var(--accent));transition:width .28s linear}
+.mv-say{position:relative;z-index:2;display:flex;align-items:flex-end;gap:12px;margin:-20px 0 0 6px}
+.mv-robo{width:84px;height:auto;flex:none;animation:float 3.6s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.32))}
+.mv-bub{position:relative;min-width:11.6em;background:#fff;color:var(--ink);border:1.5px solid var(--goldfill);border-radius:16px;padding:8px 14px;margin-bottom:20px;font-size:16px;font-weight:700;line-height:1.5;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.25);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;animation:pop .7s cubic-bezier(.2,1.5,.4,1) .7s both}
+.mv-bub:before{content:"";position:absolute;left:-8px;bottom:12px;width:14px;height:14px;background:#fff;border-left:1.5px solid var(--goldfill);border-bottom:1.5px solid var(--goldfill);transform:rotate(45deg)}
+.mv-bub.sw{animation:mvBub .5s cubic-bezier(.2,1.6,.4,1) both}
+.mv-ch{margin:14px 0 0}
+.mv-ch-h{margin:0 0 8px;color:var(--goldl);font-size:16.5px;font-weight:900;letter-spacing:.06em;line-height:1.5}
+.mv-track-w{overflow:hidden;margin:0 -20px;padding:4px 0 10px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.mv-track{display:flex;gap:12px;width:max-content;padding:0 20px}
+.mv-track.run{animation:mvSlide 34s linear infinite}
+.mv-track.hold{animation-play-state:paused}
+.mv-c{flex:none;width:188px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.28);border-bottom:4px solid var(--goldfill)}
+.mv-c img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:#EEF4F1}
+.mv-c b{display:flex;align-items:center;gap:7px;padding:7px 10px 8px;color:var(--ink);font-size:14.5px;font-weight:900;line-height:1.4;white-space:nowrap}
+.mv-c b i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-style:normal;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.mv-sp{position:absolute;font-style:normal;color:var(--goldl);font-size:17px;line-height:1;pointer-events:none;animation:wkTw 2.4s ease-in-out infinite}
+.wk-go .hero h1{animation:mvUp .7s cubic-bezier(.2,.9,.3,1) .05s both}
+.wk-go .hero h1+.lead{animation:mvUp .7s cubic-bezier(.2,.9,.3,1) .25s both}
+.wk-go .hero h1 .g{background:linear-gradient(100deg,#F1D79A 0%,#F1D79A 40%,#FFFEF4 50%,#F1D79A 60%,#F1D79A 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:mvShim 3.8s ease-in-out 1s infinite}
+.figure.rv.in img{animation:mvKb 15s ease-in-out infinite alternate}
+.wk-card .go{animation:mvNudge 1.5s ease-in-out infinite;animation-delay:var(--d,0s)}
+.sticky.show .btn{animation:mvPulse 3s ease-in-out 1.2s infinite}
+@keyframes mvIn{0%{opacity:0;transform:translateY(26px) scale(.92) rotate(-3deg)}100%{opacity:1;transform:rotate(-1deg)}}
+@keyframes mvUp{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:none}}
+@keyframes mvBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+@keyframes mvBub{0%{opacity:0;transform:scale(.8) translateY(6px)}100%{opacity:1;transform:none}}
+@keyframes mvSlide{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes mvShim{0%{background-position:130% 0}55%,100%{background-position:-50% 0}}
+@keyframes mvKb{0%{transform:scale(1)}100%{transform:scale(1.09) translate(-1.5%,-1%)}}
+@keyframes mvNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@keyframes mvPulse{0%,100%{transform:scale(1)}8%{transform:scale(1.035)}16%{transform:scale(1)}24%{transform:scale(1.02)}32%{transform:scale(1)}}
+@media (min-width:900px){.mv-track-w{margin:0}.mv-track{padding:0}}
+@media (prefers-reduced-motion:reduce){.mv-track-w{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.wk-go .hero h1 .g{-webkit-text-fill-color:currentColor;background:none;color:var(--goldl)}}
+</style>
 </head>
 <body class="dots">
 <script>document.documentElement.className+=" wk-go"</script>
@@ -502,18 +544,21 @@ summary:before{background:var(--deep)}summary:after{border-color:var(--deep)}det
 <div id="prog" aria-hidden="true"><i id="pfill"></i><img id="walker" src="../img/mascot_point.webp" alt="" style="display:none"></div>
 
 <header class="hero">
+ <i class="mv-sp" style="left:90%;top:1.2%">✦</i><i class="mv-sp" style="right:9%;top:15%;animation-delay:.7s">✦</i><i class="mv-sp" style="left:86%;top:44%;animation-delay:1.3s;font-size:13px">✦</i><i class="mv-sp" style="left:5%;top:58%;animation-delay:.4s;font-size:13px">✦</i><i class="mv-sp" style="right:14%;top:80%;animation-delay:1.8s">✦</i>
  <div class="wrap">
   <div class="hero-grid">
    <div>
-    <div class="date rv in" id="sem-hero-date"><span style="display:block">AI仕事術勉強会（動画・約40分）</span><span style="display:block">LINEで、見る日時を選べます</span><span style="display:block">明日・明後日の12時か夜8時</span><span style="display:block">視聴無料</span></div>
+    <div class="date rv in" id="sem-hero-date"><span style="display:block">AI仕事術勉強会（動画・約43分）</span><span style="display:block">LINEで、見る日時を選べます</span><span style="display:block">明日・明後日の12時か夜8時</span><span style="display:block">視聴無料</span></div>
     <h1>おじいちゃんでもできる<br>保険営業の<span class="g">AI完全自動化。</span></h1>
-    <p class="lead" style="font-size:22px;font-weight:900;color:#F1D79A;line-height:1.6">この40分があなたの<br>この先、20年の営業を変える。</p>
+    <p class="lead" style="font-size:22px;font-weight:900;color:#F1D79A;line-height:1.6">この43分があなたの<br>この先、20年の営業を変える。</p>
     <p class="lead h-after">提案書作成はAIで2分。<br>フォロー連絡は面談のあとすぐお渡しできる。<br>新規のお客様は、向こうからやってくる。<br>移動時間ゼロで、オンラインで回っている自動営業を、動画の中で実際に動かしてお見せします。</p>
     <p class="btn-note h-after" style="text-align:left;margin-top:0">見ているだけで大丈夫です。<br>使うかどうかは、見てから、一緒に決めていきましょう！</p>
-    <div class="trust h-after"><span>パソコンが苦手でも</span><span>売り込みなし</span><span>会社にも堂々と言える</span></div>
+    <div class="trust h-after"><span>パソコンが苦手でも</span><span>無理な勧誘なし</span><span>会社にも堂々と言える</span></div>
    </div>
    <div class="hero-vis">
-    <div class="hero-img"><img src="../img/hero.jpg" alt="自宅の書斎でノートパソコンを開く保険営業の男性" width="928" height="1152" fetchpriority="high"></div>
+    <div class="mv-card"><video id="mv-v" muted playsinline loop preload="none" poster="img/digest_v1_poster.jpg" width="640" height="360" aria-label="勉強会の動画の一部です（音は出ません）"></video><span class="mv-tag"><i>▶</i>動画の中身を、少しだけ</span><span class="mv-bar"><i id="mv-bar"></i></span></div>
+    <div class="mv-say"><img class="mv-robo" src="../img/mascot_point.webp" alt="" width="321" height="440"><div class="mv-bub" id="mv-bub">見るだけで大丈夫です</div></div>
+    <div class="mv-ch"><p class="mv-ch-h">動画の道のりは、7つ。</p><div class="mv-track-w"><div class="mv-track" id="mv-track"><div class="mv-c"><img src="img/ch1.jpg" alt="" width="480" height="270" loading="lazy"><b><i>1</i>3年後、どちら側？</b></div><div class="mv-c"><img src="img/ch2.jpg" alt="" width="480" height="270" loading="lazy"><b><i>2</i>森川の歩み</b></div><div class="mv-c"><img src="img/ch3.jpg" alt="" width="480" height="270" loading="lazy"><b><i>3</i>ワーク：540時間</b></div><div class="mv-c"><img src="img/ch4.jpg" alt="" width="480" height="270" loading="lazy"><b><i>4</i>左腕：お金の地図</b></div><div class="mv-c"><img src="img/ch5.jpg" alt="" width="480" height="270" loading="lazy"><b><i>5</i>右腕：集客</b></div><div class="mv-c"><img src="img/ch6.jpg" alt="" width="480" height="270" loading="lazy"><b><i>6</i>実演と始め方</b></div><div class="mv-c"><img src="img/ch7.jpg" alt="" width="480" height="270" loading="lazy"><b><i>7</i>30分の個別相談</b></div></div></div></div>
    </div>
   </div>
  </div>
@@ -569,7 +614,7 @@ summary:before{background:var(--deep)}summary:after{border-color:var(--deep)}det
 
 <section>
  <div class="wrap">
-  <div class="eyebrow rv">約40分の動画で、分かること</div>
+  <div class="eyebrow rv">約43分の動画で、分かること</div>
   <h2 class="rv">見ているだけで、<br>自分の明日が変わります。</h2>
   <div class="steps">
    <div class="step rv" style="--d:.05s"><div class="no">1</div><p><b>お客様探しを、AIにどう任せるか</b>向こうから予約が入る入口の、実物</p></div>
@@ -646,7 +691,7 @@ summary:before{background:var(--deep)}summary:after{border-color:var(--deep)}det
    違いは才能ではなく、何を、どの順番でAIに渡すかを知っているかどうか。それだけです。<br>
    移動をやめて、面倒な部分を任せれば、70歳になっても回せます。<br>
    あなたのこれまでの経験は、ぜんぶ資産です。<br>
-   40分、見てください。使うかどうかは、そのあとで。<br>
+   43分、見てください。使うかどうかは、そのあとで。<br>
    見ないまま「自分には無理」と決めるのは、もったいない。<br>
    何とかなります。何とかします。
    <div style="text-align:right;margin-top:10px;font-weight:900">森川満章</div>
@@ -683,15 +728,15 @@ summary:before{background:var(--deep)}summary:after{border-color:var(--deep)}det
   </div>
   <div class="wk-schead"><h2 class="rv" id="sem-sch-h2" style="margin-top:34px">4つの時間から、<br>選べます。</h2><img class="wk-point rv" src="../img/mascot_point.webp" alt="" width="371" height="440" loading="lazy"></div>
   <div class="wk-cards" id="sem-cards">
-   <a class="wk-card cta-link rv" style="--d:0s" href="https://utage-system.com/line/open/6lgcMLTwL7TL" data-day="明日12時"><span class="md">明日</span><span class="tm">お昼 12:00〜</span><span class="tg">昼</span><span class="du">約40分</span><span class="go">LINEで選ぶ →</span></a>
-   <a class="wk-card cta-link rv" style="--d:.12s" href="https://utage-system.com/line/open/6lgcMLTwL7TL" data-day="明日夜8時"><span class="md">明日</span><span class="tm">夜 20:00〜</span><span class="tg n">夜</span><span class="du">約40分</span><span class="go">LINEで選ぶ →</span></a>
-   <a class="wk-card cta-link rv" style="--d:.24s" href="https://utage-system.com/line/open/6lgcMLTwL7TL" data-day="明後日12時"><span class="md">明後日</span><span class="tm">お昼 12:00〜</span><span class="tg">昼</span><span class="du">約40分</span><span class="go">LINEで選ぶ →</span></a>
-   <a class="wk-card cta-link rv" style="--d:.36s" href="https://utage-system.com/line/open/6lgcMLTwL7TL" data-day="明後日夜8時"><span class="md">明後日</span><span class="tm">夜 20:00〜</span><span class="tg n">夜</span><span class="du">約40分</span><span class="go">LINEで選ぶ →</span></a>
+   <a class="wk-card cta-link rv" style="--d:0s" href="https://utage-system.com/line/open/6lgcMLTwL7TL" data-day="明日12時"><span class="md">明日</span><span class="tm">お昼 12:00〜</span><span class="tg">昼</span><span class="du">約43分</span><span class="go">LINEで選ぶ →</span></a>
+   <a class="wk-card cta-link rv" style="--d:.12s" href="https://utage-system.com/line/open/6lgcMLTwL7TL" data-day="明日夜8時"><span class="md">明日</span><span class="tm">夜 20:00〜</span><span class="tg n">夜</span><span class="du">約43分</span><span class="go">LINEで選ぶ →</span></a>
+   <a class="wk-card cta-link rv" style="--d:.24s" href="https://utage-system.com/line/open/6lgcMLTwL7TL" data-day="明後日12時"><span class="md">明後日</span><span class="tm">お昼 12:00〜</span><span class="tg">昼</span><span class="du">約43分</span><span class="go">LINEで選ぶ →</span></a>
+   <a class="wk-card cta-link rv" style="--d:.36s" href="https://utage-system.com/line/open/6lgcMLTwL7TL" data-day="明後日夜8時"><span class="md">明後日</span><span class="tm">夜 20:00〜</span><span class="tg n">夜</span><span class="du">約43分</span><span class="go">LINEで選ぶ →</span></a>
   </div>
   <p class="wk-note">時間は、LINEに届くカードで選びます。<br>どれも合わないときは、また別の日時をLINEでご案内します。</p>
   <dl class="spec rv">
    <dt>見る日時</dt><dd>明日か明後日の、<span style="white-space:nowrap">お昼12時か夜8時</span><br><span style="font-weight:500;color:var(--ink2);font-size:16.5px">LINEで選んだ時間に、見るためのボタンが届きます</span></dd>
-   <dt>長さ</dt><dd>約40分の動画</dd>
+   <dt>長さ</dt><dd>約43分の動画</dd>
    <dt>見方</dt><dd>スマホでも、パソコンでも</dd>
    <dt>料金</dt><dd>無料</dd>
    <dt>対象</dt><dd>保険営業（生保・損保・代理店）の個人の方</dd>
@@ -701,7 +746,7 @@ summary:before{background:var(--deep)}summary:after{border-color:var(--deep)}det
 
 <section class="cta">
  <div class="wrap">
-  <h2 class="rv" style="text-align:center">この40分があなたの<br>この先、20年の営業を変える。</h2>
+  <h2 class="rv" style="text-align:center">この43分があなたの<br>この先、20年の営業を変える。</h2>
   <p class="lead rv" id="sem-cta-lead" style="text-align:center">LINEを追加すると、見る日時を選ぶカードが届きます。<br>メールアドレスの入力は要りません。</p>
   <div class="wk-cta" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><span class="wk-inv"><img src="../img/mascot_invite.webp" alt="" width="366" height="440" loading="lazy"><b>無料</b></span></div>
   <a class="btn ring cta-link rv" href="https://utage-system.com/line/open/6lgcMLTwL7TL">LINEで、見る日時を選ぶ<small>友だち追加・30秒・無料</small></a>
@@ -806,6 +851,30 @@ document.querySelectorAll('.wk-card').forEach(function(a){ a.addEventListener('c
   }; fixOrphans();
   var v=document.querySelector('video'); if(v){ var p=v.play(); if(p&&p.catch){p.catch(function(){});} }
   document.querySelectorAll('.cta-link').forEach(function(a){a.addEventListener('click',function(){if(window.SEMINAR_OPEN===false)return;if(window.fxIsGPT){try{fxTrack('GPT_ToRegister');}catch(e){}return;}try{fbq('track','Lead',{content_name:'seminar_douga'});}catch(e){}try{fxTrack('LineTap',{to:'douga_s0'});}catch(e){}});});
+})();
+</script>
+
+<script>
+/* 2026-12-28 動きを足す */
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var v=document.getElementById('mv-v'), bar=document.getElementById('mv-bar');
+  function go(){ if(!v||reduce||v.getAttribute('src'))return; v.muted=true; v.setAttribute('src','img/digest_v1.mp4'); var p=v.play(); if(p&&p.catch){p.catch(function(){});} }
+  if(document.readyState==='complete'){go();}else{window.addEventListener('load',go);}
+  if(v&&bar){ v.addEventListener('timeupdate',function(){ if(v.duration){bar.style.width=(v.currentTime/v.duration*100)+'%';} }); }
+  if(v&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){ if(!v.getAttribute('src'))return; if(e.isIntersecting){var p=v.play(); if(p&&p.catch){p.catch(function(){});}}else{v.pause();} });},{threshold:.15}).observe(v);
+  }
+  var bub=document.getElementById('mv-bub'), says=['見るだけで大丈夫です','スマホで見られます','約43分の動画です','日時はLINEで選べます'], n=0;
+  if(bub&&!reduce){ setInterval(function(){ n=(n+1)%says.length; bub.classList.remove('sw'); void bub.offsetWidth; bub.textContent=says[n]; bub.classList.add('sw'); },3400); }
+  var tr=document.getElementById('mv-track');
+  if(tr&&!reduce){
+    var kids=[].slice.call(tr.children); kids.forEach(function(k){ var c=k.cloneNode(true); c.setAttribute('aria-hidden','true'); tr.appendChild(c); });
+    tr.style.padding='0'; tr.style.gap='0'; [].forEach.call(tr.children,function(k){k.style.marginRight='12px';});
+    tr.classList.add('run');
+    var hold=function(){tr.classList.add('hold');}, free=function(){tr.classList.remove('hold');};
+    tr.addEventListener('touchstart',hold,{passive:true}); tr.addEventListener('touchend',free); tr.addEventListener('touchcancel',free);
+  }
 })();
 </script>
 </body>
