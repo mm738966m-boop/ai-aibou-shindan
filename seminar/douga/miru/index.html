@@ -9,7 +9,7 @@
 <meta property="og:title" content="AI仕事術勉強会の動画">
 <meta property="og:description" content="金融AIカレッジのLINEから届いた、勉強会動画のページです。">
 <meta property="og:image" content="https://mm738966m-boop.github.io/ai-aibou-shindan/seminar/og_v5.png">
-<meta name="build" content="douga-miru-v3">
+<meta name="build" content="douga-miru-v4-jikan">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,6 +60,20 @@ h1{font-size:25px;line-height:1.45;margin:10px 0 4px;font-weight:900;color:var(-
 .btn small{display:block;font-size:13.5px;font-weight:700;opacity:.92}
 .fine{color:var(--ink2);font-size:13.5px;line-height:1.7;margin:16px 0}
 footer{text-align:center;color:var(--ink2);font-size:13px;padding:20px 0 30px}
+.until{margin:2px 0 10px;text-align:center;color:var(--gold);font-size:15.5px;font-weight:900}
+.until[hidden]{display:none}
+.until b{font-size:18px}
+.owari{margin:16px 0 10px;background:#fff;border:2px solid var(--goldfill);border-radius:20px;padding:26px 18px 24px;text-align:center;box-shadow:0 10px 24px rgba(169,123,31,.15)}
+.owari[hidden]{display:none}
+.owari img{width:104px;height:auto;display:block;margin:0 auto 6px}
+.owari h2{font-family:"Zen Maru Gothic",sans-serif;font-size:26px;line-height:1.45;margin:0 0 10px;color:var(--deep);font-weight:900}
+.owari p{margin:0 0 8px;font-size:16.5px;line-height:1.8}
+.owari .again{margin:16px 0 14px;font-size:18px;font-weight:900;color:var(--accent)}
+.owari .btn{background:#06C755;box-shadow:0 6px 16px rgba(6,199,85,.32)}
+body.is-owari .player,body.is-owari .orton,body.is-owari .until{display:none}
+.soon.wait img{width:64px}
+.soon.wait b{font-size:20px}
+.soon.wait span{font-size:15.5px;opacity:1;font-weight:700}
 @media (max-width:560px){h1{font-size:22px}}
 </style>
 </head>
@@ -75,8 +89,18 @@ footer{text-align:center;color:var(--ink2);font-size:13px;padding:20px 0 30px}
 <main class="wrap">
  <div class="player" id="player">
   <video id="v" controls playsinline preload="metadata" poster=""></video>
-  <div class="soon" id="soon" hidden><img src="../../img/mascot_point.webp" alt=""><b>動画は、ただいま準備中です</b><span>できあがったら、ここで見られます</span></div>
+  <div class="soon" id="soon" hidden><img src="../../img/mascot_point.webp" alt=""><b id="soonB">動画は、ただいま準備中です</b><span id="soonS">できあがったら、ここで見られます</span></div>
  </div>
+
+ <p class="until" id="until" hidden>この回は <b id="untilT"></b> まで見られます</p>
+
+ <section class="owari" id="owari" hidden>
+  <img src="../../img/mascot_think.webp" alt="">
+  <h2>ご視聴時間が<br>終わりました</h2>
+  <p>この回の動画は、<br>始まりから3時間で終了しました。</p>
+  <p class="again">明日・明後日の回で、<br>もう一度ご覧いただけます。</p>
+  <a class="btn" id="rebook" href="https://utage-system.com/event/H7vESM3duHmW/register?ref=miru_owari">別の日時で申し込む<small>お昼12時・夜8時から選べます</small></a>
+ </section>
 
  <div class="next" id="next">
   <h2>分からない所は、<br>直接聞いてください。</h2>
@@ -97,6 +121,10 @@ footer{text-align:center;color:var(--ink2);font-size:13px;padding:20px 0 30px}
    SHOW_NEXT_BEFORE_END：最後の何秒前から、個別相談のボタンを出すか（動画の最後の案内の場面に合わせる）。 */
 var VIDEO = 'https://pub-d553df8483944c0199fefacd9cb23d9c.r2.dev/benkyokai/zenpen_v4_720p.mp4';   // R2 kinyu-ai-douga（12/25・仮の住所 r2.dev。広告の前に自分のドメインへ）
 var POSTER = 'poster_v1.jpg';
+/* 見られる時間（12/28 本人「そこから3時間だけ」「時間になったら、ご視聴時間が終わりましたに切り替わる」）
+   SLOT_HOURS：回の始まり（日本時間）。OPEN_MIN：始まりから何分見られるか。SOON_MIN：始まる何分前から「もうすぐ」を出すか。
+   CUT_WHILE_PLAYING：見ている途中でも、時間で切るか。 */
+var SLOT_HOURS = [12, 20], OPEN_MIN = 180, SOON_MIN = 30, CUT_WHILE_PLAYING = true;
 var SHOW_NEXT_BEFORE_END = 270;   // 38:00 から出る（12/25 本人「38分頃がいい」）。動画は2549.6秒。第7章の頭は177
 
 (function(){
@@ -104,8 +132,54 @@ var SHOW_NEXT_BEFORE_END = 270;   // 38:00 から出る（12/25 本人「38分�
   var q = new URLSearchParams(location.search);
   if (q.get('next') === '1') next.classList.add('show');   // 表示確認用
   if (!VIDEO) { document.getElementById('soon').hidden = false; v.removeAttribute('controls'); return; }
-  v.src = VIDEO; if (POSTER) v.poster = POSTER;
+  if (POSTER) v.poster = POSTER;
   var sent = {}, started = false;
+  /* ---- 時間のかぎ ---- */
+  var soon = document.getElementById('soon'), until = document.getElementById('until'), owari = document.getElementById('owari');
+  var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), fake = local ? q.get('jst') : null;   // 手元の確認用（本番では効かない）
+  var t0 = Date.now();
+  function nowMin(){
+    if (fake) return parseInt(fake.slice(0,2),10)*60 + parseInt(fake.slice(2,4),10) + (parseInt(fake.slice(4,6) || '0',10)*1000 + Date.now() - t0)/60000;
+    var d = new Date(Date.now() + 9*3600*1000); return d.getUTCHours()*60 + d.getUTCMinutes();
+  }
+  function hhmm(m){ return Math.floor(m/60) + ':' + ('0' + (m%60)).slice(-2); }
+  function look(){
+    var m = nowMin();
+    for (var i = 0; i < SLOT_HOURS.length; i++){
+      var s = SLOT_HOURS[i]*60;
+      if (m >= s && m < s + OPEN_MIN) return {k:'open', end:s + OPEN_MIN};
+      if (m >= s - SOON_MIN && m < s) return {k:'soon', start:s};
+    }
+    return {k:'owari'};
+  }
+  var state = '';
+  function apply(){
+    var st = look();
+    if (st.k === state) return;
+    if (st.k === 'owari' && state === 'open' && !CUT_WHILE_PLAYING && !v.paused && !v.ended) return;   // 見ている途中は切らない設定のとき
+    state = st.k;
+    document.body.classList.toggle('is-owari', st.k === 'owari');
+    owari.hidden = st.k !== 'owari'; soon.hidden = st.k !== 'soon'; until.hidden = st.k !== 'open';
+    if (st.k === 'open'){
+      if (!v.getAttribute('src')) v.src = VIDEO;
+      v.setAttribute('controls','');
+      document.getElementById('untilT').textContent = hhmm(st.end);
+    } else {
+      try { v.pause(); } catch(e) {}
+      v.removeAttribute('src'); v.removeAttribute('controls'); try { v.load(); } catch(e) {}
+      if (st.k === 'soon'){
+        document.getElementById('soonB').textContent = 'まもなく始まります';
+        soon.classList.add('wait');
+        document.getElementById('soonS').textContent = hhmm(st.start) + ' から見られます';
+      } else {
+        var saw = false; try { saw = localStorage.getItem('fx_miru_next') === '1'; } catch(e) {}
+        if (saw || sent.next) next.classList.add('show');
+        fxTrack('MiruOwari',{saw:(saw || sent.next) ? 1 : 0});
+      }
+    }
+  }
+  apply(); setInterval(apply, 15000);
+  document.getElementById('rebook').addEventListener('click', function(){ fxTrack('ToRebook'); });
   function once(k, fn){ if (!sent[k]) { sent[k] = 1; fn(); } }
   v.addEventListener('play', function(){
     if (started) return; started = true;
@@ -116,9 +190,9 @@ var SHOW_NEXT_BEFORE_END = 270;   // 38:00 から出る（12/25 本人「38分�
     if (!v.duration) return;
     var p = v.currentTime / v.duration * 100;
     [25,50,75,95].forEach(function(m){ if (p >= m) once('p'+m, function(){ fxTrack('VideoProgress',{pct:m}); }); });
-    if (v.duration - v.currentTime <= SHOW_NEXT_BEFORE_END) once('next', function(){ next.classList.add('show'); fxTrack('ConsultShown'); });
+    if (v.duration - v.currentTime <= SHOW_NEXT_BEFORE_END) once('next', function(){ next.classList.add('show'); try { localStorage.setItem('fx_miru_next','1'); } catch(e) {} fxTrack('ConsultShown'); });
   });
-  v.addEventListener('ended', function(){ next.classList.add('show'); once('end', function(){ fxTrack('VideoEnd'); }); });
+  v.addEventListener('ended', function(){ next.classList.add('show'); try { localStorage.setItem('fx_miru_next','1'); } catch(e) {} once('end', function(){ fxTrack('VideoEnd'); }); });
 })();
 document.getElementById('book').addEventListener('click', function(){
   try { fbq('track','Schedule',{content_name:'seminar_douga'}); } catch(e) {}
