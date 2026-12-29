@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://mm738966m-boop.github.io/ai-aibou-shindan/seminar/og_v5.png">
 <meta property="og:site_name" content="金融AIカレッジ">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="build" content="douga-v4-form">
+<meta name="build" content="douga-v4b-form">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -791,6 +791,9 @@ summary:before{background:var(--deep)}summary:after{border-color:var(--deep)}det
 <script>
 /* 動画用（元の形）：ボタンはすべて宴イベントの申込フォームへ。押したら Lead と ToRegister を送る */
 window.SEMINAR_OPEN = true;
+/* 元の形と同じ：流入元（ref）を申込フォームへ渡す。宴の「流入元」で広告ごとの申込を数えるため */
+(function(){ var fxr=''; try{ fxr=window.fxRef||sessionStorage.getItem('fx_ref')||''; }catch(e){} if(!fxr||fxr==='direct')return;
+  document.querySelectorAll('.cta-link').forEach(function(a){ var h=a.getAttribute('href')||''; if(h.indexOf('/event/H7vESM3duHmW/register')>-1&&h.indexOf('ref=')<0){ a.setAttribute('href',h+'?ref='+encodeURIComponent(fxr)); } }); })();
 document.querySelectorAll('.wk-card').forEach(function(a){ a.addEventListener('click', function(){ try{ fxTrack('DateCardTap',{day:a.getAttribute('data-day')}); }catch(e){} }); });
 </script>
 
